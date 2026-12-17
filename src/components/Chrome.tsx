@@ -16,6 +16,7 @@ export function Nav() {
           <li><Link href="/#experience">Experience</Link></li>
           <li><Link href="/#projects">Projects</Link></li>
           <li><Link href="/#about">About</Link></li>
+          <li><Link href="/travel">Travel</Link></li>
           <li><Link href="/#contact">Contact</Link></li>
           {site.resume && (
             <li><a href={site.resume}>Résumé</a></li>

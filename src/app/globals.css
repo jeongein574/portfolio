@@ -670,6 +670,171 @@ details[open] .toggle::after {
   font-size: 16px;
 }
 
+/* ---------- travel ---------- */
+
+.travel {
+  margin-top: clamp(32px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+.travel-map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.land {
+  fill: #d9d3c8;
+  stroke: var(--paper);
+  stroke-width: 0.5;
+}
+.land.visited {
+  fill: var(--taupe);
+}
+.pin {
+  cursor: pointer;
+  outline: none;
+}
+.pin path {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  transition: transform 0.15s;
+  transform-origin: 0 0;
+}
+.pin-dot {
+  fill: var(--paper);
+}
+.pin:hover path,
+.pin:focus-visible path,
+.pin.is-on path {
+  transform: scale(1.3);
+  fill: #b8102a;
+}
+.travel-panel {
+  position: sticky;
+  top: 88px;
+  background: #e6e1d8;
+  border-radius: 22px;
+  padding: 22px;
+}
+.travel-panel h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.travel-panel .muted {
+  font-size: 14px;
+}
+.travel-thumbs {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.travel-thumbs img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+.travel-thumbs span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.travel-empty {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px dashed #b9b1a4;
+  border-radius: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.travel-list {
+  margin-top: 14px;
+  display: grid;
+}
+.travel-list button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.travel-list button:hover {
+  text-decoration: underline;
+}
+.travel-list span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.travel-clear {
+  margin-top: 12px;
+  font: inherit;
+  font-size: 14px;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.travel-gallery-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.gallery-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.gallery-jump a {
+  padding: 6px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.gallery-empty {
+  max-width: 34em;
+  margin-top: 40px;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px var(--gutter);
+}
+.gallery-grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+.gallery-grid figcaption {
+  margin-top: 8px;
+  display: grid;
+  font-size: 14px;
+}
+.gallery-grid time {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 /* ---------- small screens ---------- */
 
 @media (max-width: 760px) {
@@ -695,6 +860,15 @@ details[open] .toggle::after {
   .hello-portrait {
     grid-column: 2 / span 5;
     grid-row: 2;
+  }
+  .travel {
+    grid-template-columns: 1fr;
+  }
+  .travel-panel {
+    position: static;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .thread-cols,
   .tiles,

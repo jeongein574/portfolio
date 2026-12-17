@@ -27,11 +27,23 @@ Everything you read on the site lives in `src/content.ts`.
 - **Photos:** `public/img/portrait.jpg` and `public/img/desk.jpg`.
 - **Logo:** `public/brand/EJ.svg` and `EinJeong.svg`, traced from your EJ marks.
 
+## Travel log
+
+- `src/travel.ts` holds the countries and photos. Each country has an ISO numeric code (shades it on the map), a pin location, a short note and a list of photos.
+- Put photos in `public/travel/<country>/` and list each one with `src`, `date`, `place` and an optional `caption`.
+- `/travel` shows the map: hover over a pin to see that country's photos, click to keep them open.
+- `/travel/gallery` shows every photo, grouped by country, with place and date.
+
+## Intro video
+
+`public/intro.mp4` (4.2 s, 1920×1080) is a re-timed version of the Ein Jeong animation: 정아인 appears, 아 and 인 drift away, the E and J of the 정/EJ mark move apart into "Ein Jeong", and it holds on the full name.
+
 ## Pages
 
 - `/`: laptop, intro, experience, projects, about, contact
 - `/cmu`: campus activities (linked from the CMU sticker)
 - `/research`: the three labs (linked from the labs sticker)
+- `/travel`, `/travel/gallery`: travel map and photo gallery (linked from the globe sticker)
 
 ## Fonts
 
