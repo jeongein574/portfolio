@@ -32,6 +32,7 @@ export const countries: Country[] = [
     lon: 126.98,
     note: "Home. Seoul, where I grew up and interned.",
     photos: [
+      { src: "/travel/korea/kpmg-seoul.jpg", place: "Seoul", date: "Summer 2026", caption: "At KPMG" },
       { src: "/travel/korea/jeju-graduation.jpg", place: "Jeju", date: "Jun 2023", caption: "Graduation at NLCS Jeju" },
       { src: "/travel/korea/jeju-polaroids.jpg", place: "Jeju", date: "Dec 2022", caption: "Christmas polaroids" },
       { src: "/travel/korea/world-ready.jpg", place: "Korea", date: "May 2022" },
@@ -45,7 +46,12 @@ export const countries: Country[] = [
     iso: "392",
     lat: 35.68,
     lon: 139.69,
-    photos: [],
+    photos: [
+      { src: "/travel/japan/shinjuku.jpg", place: "Shinjuku, Tokyo", date: "", caption: "The 3D cat billboard in the rain" },
+      { src: "/travel/japan/tsukemen.jpg", place: "Tokyo", date: "", caption: "Tsukemen" },
+      { src: "/travel/japan/peach-parfait.jpg", place: "Tokyo", date: "", caption: "A whole-peach parfait" },
+      { src: "/travel/japan/manhole.jpg", place: "Tokyo", date: "", caption: "A cherry blossom manhole cover" },
+    ],
   },
   {
     name: "Philippines",
@@ -258,9 +264,14 @@ export const countries: Country[] = [
     lon: -79.99,
     note: "Pittsburgh for CMU, and New York next.",
     photos: [
+      { src: "/travel/us/la-jolla.jpg", place: "La Jolla", date: "Mar 2026", caption: "By the water in La Jolla" },
+      { src: "/travel/us/los-angeles.jpg", place: "Los Angeles", date: "Mar 2026" },
+      { src: "/travel/us/blue-note-la.jpg", place: "Blue Note, Los Angeles", date: "", caption: "Jazz at the Blue Note" },
+      { src: "/travel/us/california-beach.jpg", place: "California", date: "", caption: "Walking into the surf" },
+      { src: "/travel/us/aquarium.jpg", place: "California", date: "", caption: "At an aquarium" },
       { src: "/travel/us/new-york.jpg", place: "New York", date: "", caption: "Top of the Rock at night" },
       { src: "/travel/us/chicago.jpg", place: "Chicago", date: "", caption: "A rainy Michigan Avenue" },
-      { src: "/travel/us/pacific-sunset.jpg", place: "California", date: "Mar 2026", caption: "Sunset over the Pacific" },
+      { src: "/travel/us/pacific-sunset.jpg", place: "La Jolla", date: "Mar 2026", caption: "Sunset over the Pacific" },
     ],
   },
   {
@@ -275,7 +286,11 @@ export const countries: Country[] = [
     iso: "484",
     lat: 19.43,
     lon: -99.13,
-    photos: [],
+    photos: [
+      { src: "/travel/mexico/el-arco-boat.jpg", place: "Cabo San Lucas", date: "", caption: "On a boat by El Arco with friends" },
+      { src: "/travel/mexico/cabo-night.jpg", place: "Cabo San Lucas", date: "", caption: "By the sea at night" },
+      { src: "/travel/mexico/cabo-snorkel.jpg", place: "Cabo San Lucas", date: "", caption: "Ready to snorkel" },
+    ],
   },
 ];
 
