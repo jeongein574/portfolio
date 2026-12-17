@@ -1312,55 +1312,103 @@ a {
 .photos-line a:hover {
   color: var(--pink);
 }
-.strip {
-  margin-top: clamp(70px, 9vw, 140px);
+/* photos on a turning cylinder */
+.cyl {
+  position: relative;
+  margin-top: clamp(60px, 8vw, 120px);
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
   overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
 }
-.strip-track {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(14px, 1.6vw, 24px);
-  width: max-content;
-  padding-left: clamp(14px, 1.6vw, 24px);
-  animation: strip var(--strip-time, 60s) linear infinite;
+.cyl:active {
+  cursor: grabbing;
 }
-.strip:hover .strip-track {
-  animation-play-state: paused;
+.cyl-ring {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform-style: preserve-3d;
 }
-@keyframes strip {
-  to {
-    transform: translateX(-50%);
-  }
+.cyl-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% 0;
+  backface-visibility: hidden;
+  -webkit-user-drag: none;
 }
-.strip-track li:nth-child(3n + 1) img {
-  height: clamp(170px, 17vw, 250px);
-}
-.strip-track li:nth-child(3n + 2) img {
-  height: clamp(130px, 13vw, 190px);
-}
-.strip-track li:nth-child(3n) img {
-  height: clamp(200px, 21vw, 300px);
-}
-.strip-track img {
-  width: auto;
+.cyl-card img {
   display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
   transition: filter 0.3s;
 }
-.strip-track a:hover img {
-  filter: brightness(0.8);
+.cyl-card:hover img {
+  filter: brightness(0.85);
 }
-.strip-track span {
+.cyl-card span {
   display: block;
   margin-top: 10px;
   font-size: 14px;
   color: var(--grey-2);
 }
-@media (prefers-reduced-motion: reduce) {
-  .strip {
-    overflow-x: auto;
-  }
-  .strip-track {
-    animation: none;
+
+/* hobbies: tea and music */
+.hob-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--pad);
+  align-items: center;
+}
+.hob-pair .hob-text p {
+  margin-top: 14px;
+  font-size: clamp(20px, 1.9vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.hob-hint {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--grey);
+}
+.teabags {
+  display: block;
+  width: 100%;
+  height: clamp(250px, 26vw, 330px);
+  touch-action: manipulation;
+}
+.guitar {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.guitar-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 28vw, 380px);
+  touch-action: none;
+}
+.guitar-sound {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .hob-pair {
+    grid-template-columns: 1fr;
   }
 }
 .floaty {

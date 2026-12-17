@@ -310,6 +310,7 @@ export const projects: Project[] = [
       "LLM servers recompute the same prompt prefixes over and over. PrefixCache stores those attention caches across a cluster so a request can fetch one instead of recomputing it. I built the storage layer in Go: a consistent hash ring, replication, rebalancing when nodes join or leave, eviction, and a fetch-or-recompute path. It sits behind my partner’s prefix-affinity router, which sends requests with shared prefixes to the same server.",
     built: "Go, consistent hashing, replication",
     visual: "ring",
+    links: [{ label: "Code", href: "https://github.com/jeongein574/PrefixCache" }],
   },
   {
     slug: "raft",
@@ -322,6 +323,7 @@ export const projects: Project[] = [
       "Leader election, log replication and persistence, tested against network partitions, dropped messages and crashed nodes. Most of the work was making it stay correct when everything around it misbehaves.",
     built: "Go",
     visual: "raft",
+    links: [{ label: "Code", href: "https://github.com/jeongein574/Raft" }],
   },
   {
     slug: "opengym",
@@ -349,6 +351,7 @@ export const projects: Project[] = [
     body:
       "I own the map and navigation, check-ins, user profiles, and café recommendations generated with Gemini Flash.",
     built: "Django, Python, Gemini API",
+    links: [{ label: "Code", href: "https://github.com/jeongein574/sippin" }],
   },
 ];
 
