@@ -11,16 +11,28 @@ npm run dev
 
 Open http://localhost:3000.
 
+## How the home page works
+
+1. **Intro video** (`public/intro.mp4`) plays once per visit. Skip button or Esc ends it. It's skipped for people who turn on reduced motion.
+2. **3D laptop** (`src/components/LaptopScene.tsx`, built with three.js via React Three Fiber). Drag to turn, right-drag to move, + and − to zoom. On phones, "Turn it around" turns on dragging.
+3. **Stickers** are clickable and open a card. They're defined in `stickers` in `src/content.ts` (position, size, tilt, card text, link).
+4. **Scrolling** opens the lid and moves the camera into the screen, then fades into the rest of the site.
+
 ## Updating content
 
-Everything you read on the site lives in `src/content.ts`: work, projects, about, links. Edit that file; no component changes needed.
+Everything you read on the site lives in `src/content.ts`.
 
-- **Résumé:** put the PDF at `public/resume.pdf` and set `resume: "/resume.pdf"` in `src/content.ts`. The Résumé links appear automatically.
-- **Project images:** add to `public/img/` and set `visual: { src, alt }` on the project.
-- **Photos:** `public/img/portrait.jpg` (hero) and `public/img/desk.jpg` (about).
+- **Sticker artwork:** the PNGs in `public/stickers/` are original designs. To use your own artwork (an official logo, say), replace the PNG with a transparent PNG of the same name, and set `aspect` (height ÷ width) on that sticker if the shape changes.
+- **Résumé:** put the PDF at `public/resume.pdf` and set `resume: "/resume.pdf"` in `src/content.ts`.
+- **Photos:** `public/img/portrait.jpg` and `public/img/desk.jpg`.
+- **Logo:** `public/brand/EJ.svg` and `EinJeong.svg`, traced from your EJ marks.
 
-## Design notes
+## Pages
 
-- One typeface: Bricolage Grotesque (variable, self-hosted in `src/fonts`, SIL OFL). Contrast comes from its width and optical-size axes.
-- Colors: white, black, cobalt `#2337E6`, cobalt mist `#E8EAFB`, grey `#5F6370`. Tokens are at the top of `src/app/globals.css`.
-- The hero name is sized to fill the content width exactly (`font-size` divided by 3.84). If you change the name text, adjust that divisor.
+- `/`: laptop, intro, experience, projects, about, contact
+- `/cmu`: campus activities (linked from the CMU sticker)
+- `/research`: the three labs (linked from the labs sticker)
+
+## Fonts
+
+Instrument Sans, self-hosted in `src/fonts` (SIL Open Font License).

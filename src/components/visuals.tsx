@@ -20,8 +20,8 @@ export function HashRing() {
         const [nx, ny] = pt(owner * 60, r);
         return (
           <g key={i}>
-            <line x1={x} y1={y} x2={nx} y2={ny} stroke="var(--cobalt)" strokeWidth="1.25" />
-            <rect x={x - 5} y={y - 5} width="10" height="10" fill="var(--cobalt)" />
+            <line x1={x} y1={y} x2={nx} y2={ny} stroke="var(--accent)" strokeWidth="1.25" />
+            <rect x={x - 5} y={y - 5} width="10" height="10" fill="var(--accent)" />
           </g>
         );
       })}
@@ -61,7 +61,7 @@ export function RaftLogs() {
           </text>
           {Array.from({ length: 9 }, (_, i) => {
             const has = i < row.n;
-            const fill = !has ? "none" : i < row.committed ? "var(--cobalt)" : "var(--mist-strong)";
+            const fill = !has ? "none" : i < row.committed ? "var(--accent)" : "var(--accent-soft)";
             return (
               <rect
                 key={i}
@@ -76,6 +76,25 @@ export function RaftLogs() {
               />
             );
           })}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function MapPins() {
+  const pins = [
+    [70, 90], [190, 60], [250, 150], [120, 190], [300, 80],
+  ];
+  return (
+    <svg viewBox="0 0 360 260" role="img" aria-labelledby="pins-t" className="diagram">
+      <title id="pins-t">A simple street grid with five café pins, one of them highlighted.</title>
+      {[40, 100, 160, 220].map((y) => <line key={y} x1="0" x2="360" y1={y} y2={y} stroke="currentColor" strokeOpacity=".25" />)}
+      {[60, 140, 220, 300].map((x) => <line key={x} y1="0" y2="260" x1={x} x2={x} stroke="currentColor" strokeOpacity=".25" />)}
+      {pins.map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          <path d="M0 0 C-12 -14 -12 -30 0 -30 C12 -30 12 -14 0 0Z" fill={i === 2 ? "var(--accent)" : "currentColor"} />
+          <circle cy="-20" r="4" fill="var(--paper)" />
         </g>
       ))}
     </svg>

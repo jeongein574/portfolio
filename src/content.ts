@@ -20,6 +20,120 @@ export const intro = {
   now: "Joining Surge AI in New York as a Product Operations Manager after graduation. Until then, researching LLM elicitation and steering at CMU CyLab.",
 };
 
+// Stickers on the laptop lid. To use your own artwork (e.g. an official logo),
+// replace the PNG in public/stickers/ with the same name, or change "image".
+// x, z: position on the lid (x: -1.4..1.4 left to right, z: 0.15..2.05 hinge to front edge).
+// size: width in scene units. rot: tilt in degrees.
+export type Sticker = {
+  id: string;
+  image: string;
+  aspect: number; // height / width of the image
+  x: number;
+  z: number;
+  size: number;
+  rot: number;
+  title: string;
+  subtitle: string;
+  lines: string[];
+  link?: { label: string; href: string };
+};
+
+export const stickers: Sticker[] = [
+  {
+    id: "cmu",
+    image: "/stickers/cmu.png",
+    aspect: 1,
+    x: -0.95,
+    z: 0.72,
+    size: 0.95,
+    rot: -8,
+    title: "Carnegie Mellon University",
+    subtitle: "B.S. Business Administration + Computer Science, May 2027",
+    lines: [
+      "Alpha Kappa Psi: President, earlier Class President and Historian",
+      "Business Technology Group: Technical Product Manager (OpenGym)",
+      "American Marketing Association: Campus Marketing Manager",
+    ],
+    link: { label: "My CMU page", href: "/cmu" },
+  },
+  {
+    id: "kpmg",
+    image: "/stickers/kpmg.png",
+    aspect: 0.625,
+    x: 0.55,
+    z: 0.55,
+    size: 1.05,
+    rot: 6,
+    title: "Samjong KPMG",
+    subtitle: "Cyber Security Consulting Intern, Seoul, Summer 2026",
+    lines: [
+      "K-ISMS-P compliance reviews and data center audits for a global cloud service provider.",
+      "Client deliverables on control gaps and remediation.",
+    ],
+    link: { label: "All experience", href: "/#experience" },
+  },
+  {
+    id: "kis",
+    image: "/stickers/kis.png",
+    aspect: 0.5625,
+    x: 0.85,
+    z: 1.55,
+    size: 1.0,
+    rot: -10,
+    title: "Korea Investment & Securities",
+    subtitle: "Quantitative Research Analyst, Seoul, Apr – Jun 2025",
+    lines: [
+      "Estimated cost and time savings of AI adoption by use case.",
+      "Modeled department-level ROI of AI applications.",
+      "Presented Korean real estate trends and 2025–26 asset forecasts.",
+    ],
+    link: { label: "All experience", href: "/#experience" },
+  },
+  {
+    id: "labs",
+    image: "/stickers/labs.png",
+    aspect: 0.786,
+    x: -0.2,
+    z: 1.55,
+    size: 0.9,
+    rot: 4,
+    title: "Research labs",
+    subtitle: "From attacking language models to steering them",
+    lines: [
+      "CMU CyLab: LLM elicitation and steering, Dec 2026 – now",
+      "Prof. Brian Railing’s 15-213 lab: exam data research, 2025",
+      "ISS Lab, Korea University: LLM jailbreaks and backdoors, 2024",
+    ],
+    link: { label: "My research page", href: "/research" },
+  },
+  {
+    id: "jazz",
+    image: "/stickers/jazz.png",
+    aspect: 0.75,
+    x: -1.12,
+    z: 1.62,
+    size: 0.62,
+    rot: 12,
+    title: "Jazz piano",
+    subtitle: "Off the clock",
+    lines: ["I play jazz piano and violin, and also play tennis, swim and take photos."],
+    link: { label: "About me", href: "/#about" },
+  },
+  {
+    id: "ej",
+    image: "/stickers/ej.png",
+    aspect: 1,
+    x: -0.2,
+    z: 0.48,
+    size: 0.4,
+    rot: 0,
+    title: "Ein Jeong",
+    subtitle: "AI, security and operations",
+    lines: ["Joining Surge AI in New York as a Product Operations Manager after graduation."],
+    link: { label: "Get in touch", href: "/#contact" },
+  },
+];
+
 // The storyline: three things I do, each backed by real experience.
 export const thread = [
   {

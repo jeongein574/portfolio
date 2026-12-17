@@ -2,13 +2,14 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/content";
+import { Nav, Footer } from "@/components/Chrome";
 import "./globals.css";
 
-// Bricolage Grotesque (SIL Open Font License), self-hosted. Variable axes: weight, width, optical size.
-const bricolage = localFont({
-  src: "../fonts/bricolage.woff2",
-  variable: "--font-bricolage",
-  weight: "200 800",
+// Instrument Sans (SIL Open Font License), self-hosted variable font.
+const sans = localFont({
+  src: "../fonts/instrument-sans.woff2",
+  variable: "--font-sans",
+  weight: "400 700",
   display: "swap",
 });
 
@@ -28,13 +29,15 @@ export const metadata: Metadata = {
   verification: { google: "_YJlO90eSoye2AQOhbkRAzNbejzCGiTgAD4RNR3NtHc" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#efebe4" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={bricolage.variable}>
+    <html lang="en" className={sans.variable}>
       <body>
+        <Nav />
         {children}
+        <Footer />
         <Analytics />
       </body>
     </html>
