@@ -352,7 +352,7 @@ export const about = {
     { group: "Code", items: "Go, Python, C, SQL, R, Django, React" },
     { group: "Languages", items: "English, Korean, Spanish" },
   ],
-  hobbies: ["Piano", "Violin", "Jazz", "Tennis", "Swimming", "Photography", "Travel"],
+  hobbies: ["Design", "Art", "Guitar", "Piano", "Violin", "Jazz", "Photography", "Cooking", "Korean tea ceremony", "Travel", "Tennis", "Swimming"],
   // Where I've lived, in order.
   places: [
     { place: "Seoul", country: "South Korea", iso: "410", lat: 37.57, lon: 126.98, from: 2005, to: 2017, note: "" },

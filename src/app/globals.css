@@ -1032,42 +1032,81 @@ a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.insta-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--pad);
+/* hobbies photo band: a line of text, then photos drifting right to left */
+.photos-band {
+  margin: clamp(90px, 11vw, 160px) calc(-1 * var(--pad)) 0;
+  padding: clamp(70px, 9vw, 130px) 0 clamp(60px, 7vw, 100px);
+  background: #000;
+  color: #fff;
 }
-.insta-thumb img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+.photos-line {
+  padding: 0 var(--pad);
+  font-size: clamp(20px, 2.2vw, 30px);
+  line-height: 1.15;
+  font-weight: 450;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.photos-line a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.15em;
+  text-transform: none;
+}
+.photos-line a:hover {
+  color: var(--pink);
+}
+.strip {
+  margin-top: clamp(70px, 9vw, 140px);
+  overflow: hidden;
+}
+.strip-track {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(14px, 1.6vw, 24px);
+  width: max-content;
+  padding-left: clamp(14px, 1.6vw, 24px);
+  animation: strip var(--strip-time, 60s) linear infinite;
+}
+.strip:hover .strip-track {
+  animation-play-state: paused;
+}
+@keyframes strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.strip-track li:nth-child(3n + 1) img {
+  height: clamp(170px, 17vw, 250px);
+}
+.strip-track li:nth-child(3n + 2) img {
+  height: clamp(130px, 13vw, 190px);
+}
+.strip-track li:nth-child(3n) img {
+  height: clamp(200px, 21vw, 300px);
+}
+.strip-track img {
+  width: auto;
   display: block;
   transition: filter 0.3s;
 }
-.insta-thumb:hover img {
-  filter: brightness(0.9);
+.strip-track a:hover img {
+  filter: brightness(0.8);
 }
-.insta-embed {
-  width: 100%;
-  aspect-ratio: 4 / 5.6;
-  border: 0;
-  background: #fff;
-  border-radius: 4px;
-}
-.insta-date {
+.strip-track span {
   display: block;
-  margin-top: 6px;
-  font-size: 12px;
-  color: var(--grey);
+  margin-top: 10px;
+  font-size: clamp(16px, 1.5vw, 22px);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
-.insta-more {
-  display: inline-block;
-  margin-top: 24px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    overflow-x: auto;
+  }
+  .strip-track {
+    animation: none;
+  }
 }
 .floaty {
   position: relative;
@@ -1735,11 +1774,6 @@ details[open] .toggle::after {
   .tl-list {
     padding-block: 10vh 30vh;
   }
-  .insta-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--pad);
-}
 .insta-thumb img {
   width: 100%;
   height: auto;
@@ -1750,27 +1784,6 @@ details[open] .toggle::after {
 }
 .insta-thumb:hover img {
   filter: brightness(0.9);
-}
-.insta-embed {
-  width: 100%;
-  aspect-ratio: 4 / 5.6;
-  border: 0;
-  background: #fff;
-  border-radius: 4px;
-}
-.insta-date {
-  display: block;
-  margin-top: 6px;
-  font-size: 12px;
-  color: var(--grey);
-}
-.insta-more {
-  display: inline-block;
-  margin-top: 24px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 .floaty {
     height: auto !important;
@@ -1785,9 +1798,6 @@ details[open] .toggle::after {
     transform: none !important;
     break-inside: avoid;
     margin-bottom: 10px;
-  }
-  .insta-grid {
-    grid-template-columns: 1fr;
   }
   .sec-head,
   .campus-cards,

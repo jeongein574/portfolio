@@ -100,6 +100,9 @@ export default function Hero() {
 
   useEffect(() => {
     document.documentElement.style.overflow = exploring || flicker === "playing" ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
   }, [exploring, flicker]);
 
   // Once the laptop is fully open and the camera is inside the screen, flicker the logo and open the site.

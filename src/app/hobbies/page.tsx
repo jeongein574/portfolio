@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { site } from "@/content";
 import { countries } from "@/travel";
-import Image from "next/image";
 import { photos } from "@/photos";
+import PhotoStrip from "@/components/PhotoStrip";
 import { buildWorldMap, MAP_W, MAP_H } from "@/lib/worldMap";
 import TravelMap from "@/components/TravelMap";
 
@@ -13,7 +13,7 @@ export default function HobbiesPage() {
   return (
     <main className="page pad">
       <h1 className="statement page-title">
-        Hobbies. <span className="grey">Travel and photos.</span>
+        Hobbies. <span className="grey">I enjoy design, art, guitar, photography, cooking and Korean tea ceremony.</span>
       </h1>
 
       <nav className="hob-jump" aria-label="On this page">
@@ -27,30 +27,17 @@ export default function HobbiesPage() {
       </section>
 
 
-      <section id="photos" className="hob-sec" aria-labelledby="photos-h">
-        <h2 id="photos-h" className="statement-h hob-h">Photos</h2>
-        <ul className="insta-grid">
-          {photos.map((p) => (
-            <li key={p.href}>
-              {p.image ? (
-                <a href={p.href} target="_blank" rel="noreferrer" className="insta-thumb">
-                  <Image src={p.image} alt={`Instagram post from ${p.date}`} width={800} height={1000} sizes="(max-width: 760px) 100vw, 33vw" />
-                </a>
-              ) : (
-                <iframe
-                  className="insta-embed"
-                  src={`${p.href}embed`}
-                  title={`Instagram post from ${p.date}`}
-                  loading="lazy"
-                />
-              )}
-              <a href={p.href} target="_blank" rel="noreferrer" className="insta-date">{p.date}</a>
-            </li>
-          ))}
-        </ul>
-        <a className="insta-more" href={site.instagram} target="_blank" rel="noreferrer">
-          More on Instagram, {site.instagramHandle}
-        </a>
+      <section id="photos" className="photos-band" aria-labelledby="photos-h">
+        <h2 id="photos-h" className="photos-line">
+          Photos, drawings and things I cook.
+          <br />
+          See more at{" "}
+          <a href={site.instagram} target="_blank" rel="noreferrer">
+            {site.instagramHandle}
+          </a>
+          .
+        </h2>
+        {photos.length > 0 && <PhotoStrip photos={photos} />}
       </section>
     </main>
   );

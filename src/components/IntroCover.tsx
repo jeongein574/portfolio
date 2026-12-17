@@ -11,11 +11,13 @@ export default function IntroCover() {
   useLayoutEffect(() => {
     let flag = false;
     try {
+      // Cleared only when the intro finishes: in development React runs this effect
+      // twice, and clearing it here left the black cover stuck on screen.
       flag = sessionStorage.getItem("ej-intro") === "1";
-      sessionStorage.removeItem("ej-intro");
     } catch {}
     if (!flag) return;
     window.__ejIntroPending = true;
+    document.documentElement.style.overflow = "";
     window.scrollTo(0, 0);
     setShow(true);
     const ids: number[] = [];
@@ -27,11 +29,16 @@ export default function IntroCover() {
         setInset(`${r.top}px ${window.innerWidth - r.right}px ${window.innerHeight - r.bottom}px ${r.left}px`);
       }, 250),
       window.setTimeout(() => {
+        try {
+          sessionStorage.removeItem("ej-intro");
+        } catch {}
         window.__ejIntroPending = false;
         window.dispatchEvent(new Event("ej:intro-play"));
         setShow(false);
       }, 1150),
     );
+    // Safety net: never leave the cover up.
+    ids.push(window.setTimeout(() => setShow(false), 3000));
     return () => ids.forEach(clearTimeout);
   }, []);
 
