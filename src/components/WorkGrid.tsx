@@ -11,7 +11,7 @@ const FOCUS = ["All", "Systems", "AI", "Product", "Operations", "Web"];
 // what goes on top of each background colour (from the palette card)
 const ON: Record<string, string> = {
   "#df653f": "#95dada", // lagoon on coral
-  "#3a2f2b": "#df653f", // coral on espresso
+  "#3a2f2b": "#f9f6bd", // butter on espresso
   "#95dada": "#3a2f2b", // espresso on lagoon
   "#f9f6bd": "#cfd78c", // citron on butter
   "#cfd78c": "#700143", // purple on citron

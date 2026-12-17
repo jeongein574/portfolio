@@ -21,8 +21,8 @@ export const site = {
 export const intro = {
   statement: "Ein Jeong works on AI security and operations.",
   detail:
-    "I’m a senior at Carnegie Mellon studying Business Administration and Computer Science, and doing research at CMU CyLab on getting language models to show what they know.",
-  now: "After graduation I’m moving to New York to join Surge AI as a Product Operations Manager.",
+    "Senior at Carnegie Mellon studying Business Administration and Computer Science. Research at CMU CyLab on large language model steering.",
+  now: "Joining Surge AI as a Product Operations Manager after graduation, in New York.",
 };
 
 // Stickers on the laptop lid. To use your own artwork (e.g. an official logo),
@@ -106,7 +106,7 @@ export const stickers: Sticker[] = [
     rot: 10,
     title: "Hobbies",
     subtitle: "Piano, violin, jazz, tennis, photography and more",
-    lines: ["What I do when I’m not working."],
+    lines: ["I love exploring new things."],
     link: { label: "See my hobbies", href: "/hobbies" },
   },
   {
@@ -141,17 +141,17 @@ export const stickers: Sticker[] = [
 export const thread = [
   {
     heading: "Research",
-    text: "At Korea University I jailbroke language models and built backdoor attacks. Now at CyLab, I work on drawing out what a model knows and steering how it acts.",
+    text: "Across three different labs, I studied AI security and data evaluation.",
     proof: ["ISS Lab, 2024", "CMU CyLab, now"],
   },
   {
     heading: "Industry",
-    text: "At KPMG I audited data centers and checked compliance for a cloud provider. At Korea Investment & Securities I measured whether AI was actually paying off.",
+    text: "From investment banking to consulting to AI training data. Drawn to high ownership and fast-paced teams.",
     proof: ["Korea Investment & Securities, 2025", "KPMG, 2026"],
   },
   {
     heading: "Leading teams",
-    text: "I ran our AKPsi chapter and helped launch OpenGym with BTG. At Surge AI I’ll run product operations for the data used to train and test AI models.",
+    text: "Served as president, technical product manager, marketing manager and more.",
     proof: ["BTG and Alpha Kappa Psi", "Surge AI, 2027"],
   },
 ];

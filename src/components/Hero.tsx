@@ -219,12 +219,6 @@ export default function Hero() {
           <div className="hero3d-tools">
             {!coarse && (
               <>
-                <button onClick={() => api.current?.zoom(0.8)} aria-label="Zoom in">
-                  +
-                </button>
-                <button onClick={() => api.current?.zoom(1.25)} aria-label="Zoom out">
-                  −
-                </button>
                 <button onClick={() => api.current?.reset()}>Reset view</button>
               </>
             )}
