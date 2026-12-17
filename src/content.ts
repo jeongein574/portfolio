@@ -250,7 +250,7 @@ export const groups: Group[] = [
         title: "President",
         org: "Alpha Kappa Psi",
         place: "Pittsburgh",
-        points: ["Led the chapter. Raised $2,600 in two weeks."],
+        points: ["Led an 80-member chapter.", "Developed the Fall 2025 recruitment strategy and promotional material."],
       },
       {
         when: "2023 – 2024",
@@ -290,7 +290,7 @@ export const projects: Project[] = [
     color: "#ff3b1f",
     name: "PrefixCache",
     what: "A distributed, fault-tolerant KV-cache store for LLM serving.",
-    context: "15-440 Distributed Systems, Fall 2026, with Eugene Hwang",
+    context: "15-440 Distributed Systems, Fall 2026",
     body:
       "LLM servers recompute the same prompt prefixes over and over. PrefixCache stores those attention caches across a cluster so a request can fetch one instead of recomputing it. I built the storage layer in Go: a consistent hash ring, replication, rebalancing when nodes join or leave, eviction, and a fetch-or-recompute path. It sits behind my partner’s prefix-affinity router, which sends requests with shared prefixes to the same server.",
     built: "Go, consistent hashing, replication",
@@ -349,10 +349,10 @@ export const about = {
     when: "2023 – 2027",
   },
   tools: [
-    { group: "Code", items: "Go, Python, C, SQL, R, Django, React" },
-    { group: "Languages", items: "English, Korean, Spanish" },
+    { group: "Technical", items: "C/C++, Python, JavaScript/TypeScript, SML, HTML, CSS, SQL, R Studio, Tableau, Figma" },
+    { group: "Languages", items: "English (Native), Korean (Native), Spanish (Intermediate)" },
   ],
-  hobbies: ["Design", "Art", "Guitar", "Piano", "Violin", "Digital photography", "Cooking", "Drinking tea", "Listening to jazz", "Swimming", "Tennis"],
+  hobbies: ["Design", "Art", "Guitar", "Piano", "Violin", "Digital photography", "Cooking", "Drinking tea", "Travelling", "Listening to jazz", "Swimming", "Tennis"],
   // Where I've lived, in order.
   places: [
     { place: "Seoul", country: "South Korea", iso: "410", lat: 37.57, lon: 126.98, from: 2005, to: 2017, note: "" },

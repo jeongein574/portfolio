@@ -13,7 +13,7 @@ export default function HobbiesPage() {
   return (
     <main className="page pad">
       <h1 className="statement page-title">
-        Hobbies. <span className="grey">I enjoy design, art, guitar, digital photography, cooking and drinking tea.</span>
+        Hobbies. <span className="grey">I enjoy design, art, guitar, digital photography, cooking, drinking tea and travelling.</span>
       </h1>
 
       <nav className="hob-jump" aria-label="On this page">
@@ -29,7 +29,7 @@ export default function HobbiesPage() {
 
       <section id="photos" className="photos-band" aria-labelledby="photos-h">
         <h2 id="photos-h" className="photos-line">
-          Photos, drawings and things I cook.
+          My catalogue raisonné.
           <br />
           See more at{" "}
           <a href={site.instagram} target="_blank" rel="noreferrer">

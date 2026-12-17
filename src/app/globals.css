@@ -132,22 +132,32 @@ a {
   z-index: 90;
   display: grid;
   place-items: center;
-  transition: opacity 0.4s ease;
-}
-.flicker-logo {
-  width: 120px;
-}
-.flicker.is-dark {
   background: #000;
   color: #fff;
+  animation: flicker-in 0.18s ease-out;
 }
-.flicker.is-light {
-  background: #fff;
-  color: #000;
+@keyframes flicker-in {
+  from {
+    opacity: 0;
+  }
 }
-.flicker.is-black {
-  background: #000;
-  color: transparent;
+.flicker-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.13;
+  mix-blend-mode: screen;
+  image-rendering: pixelated;
+  transition: opacity 0.25s;
+}
+.flicker.is-out .flicker-grain {
+  opacity: 0.05;
+}
+.flicker-logo {
+  position: relative;
+  width: 120px;
+  transition: opacity 0.05s;
 }
 .intro-cover {
   position: fixed;
@@ -162,7 +172,7 @@ a {
 /* ---------- 3D laptop stage ---------- */
 
 .hero3d {
-  height: 260vh;
+  height: 190vh;
   background: #e6e6e3;
 }
 .hero3d-stage {

@@ -43,9 +43,8 @@ export default function AboutPage() {
               <dd>{about.education.when}</dd>
             </dl>
           </div>
-          <div className="info-block info-pair">
-            {about.tools.map((t) => (
-              <div key={t.group}>
+          {about.tools.map((t) => (
+              <div key={t.group} className="info-block">
                 <h3>{t.group}</h3>
                 <ul>
                   {t.items.split(",").map((x) => (
@@ -53,16 +52,7 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </div>
-            ))}
-          </div>
-          <div className="info-block">
-            <h3>Off the clock</h3>
-            <ul>
-              {about.hobbies.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-          </div>
+          ))}
         </div>
       </section>
 

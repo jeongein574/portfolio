@@ -86,20 +86,48 @@ export function HeroVideo() {
 
 /** After the laptop opens: the EJ mark flickers black and white, then the screen goes black. */
 export function LogoFlicker({ onDone }: { onDone: () => void }) {
+  // A soft, grainy flicker: film-like noise over the black screen while the
+  // logo stutters a few times and fades out. No white flashes.
+  const canvas = useRef<HTMLCanvasElement>(null);
   const [step, setStep] = useState(0);
   useEffect(() => {
-    const at = (ms: number, fn: () => void) => setTimeout(fn, ms);
+    const c = canvas.current;
+    const ctx = c?.getContext("2d");
+    let raf = 0;
+    if (c && ctx) {
+      c.width = 240;
+      c.height = Math.round((240 * window.innerHeight) / window.innerWidth);
+      const img = ctx.createImageData(c.width, c.height);
+      const draw = () => {
+        const d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = Math.random() * 255;
+          d[i] = d[i + 1] = d[i + 2] = v;
+          d[i + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+        raf = requestAnimationFrame(draw);
+      };
+      draw();
+    }
+    const at = (ms: number, fn: () => void) => window.setTimeout(fn, ms);
     const ids = [
-      ...[110, 200, 300, 380, 470].map((t, i) => at(t, () => setStep(i + 1))),
-      at(560, () => setStep(6)),
-      at(760, onDone),
+      ...[90, 170, 230, 330, 400, 520].map((t, i) => at(t, () => setStep(i + 1))),
+      at(640, () => setStep(7)),
+      at(900, onDone),
     ];
-    return () => ids.forEach(clearTimeout);
+    return () => {
+      cancelAnimationFrame(raf);
+      ids.forEach(clearTimeout);
+    };
   }, [onDone]);
-  const phase = step >= 6 ? "black" : step % 2 === 0 ? "dark" : "light";
+  // logo brightness for each step: dips rather than flashes
+  const logo = [1, 0.35, 0.85, 0.2, 0.7, 0.1, 0.45, 0][step];
+  const jitter = [0, 2, -1, 3, -2, 1, 0, 0][step];
   return (
-    <div className={`flicker is-${phase}`} aria-hidden="true">
-      <span className="logo flicker-logo" />
+    <div className={`flicker ${step >= 7 ? "is-out" : ""}`} aria-hidden="true">
+      <canvas ref={canvas} className="flicker-grain" />
+      <span className="logo flicker-logo" style={{ opacity: logo, transform: `translateX(${jitter}px)` }} />
     </div>
   );
 }

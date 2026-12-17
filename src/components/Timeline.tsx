@@ -6,9 +6,8 @@ import type { Outline } from "@/lib/countryOutlines";
 type Place = { place: string; country: string; from: number; to: number | null; note: string };
 
 const span = (p: Place) => `${p.from} – ${p.to ?? "now"}`;
-const years = (p: Place) => (p.to ? `${p.to - p.from} years` : "Next");
 
-/** Where I've lived. The big name, years and country outline follow the stop you're on. */
+/** Where I've lived. The big name and country outline follow the stop you're on. */
 export default function Timeline({ places, outlines }: { places: Place[]; outlines: Outline[] }) {
   const [current, setCurrent] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
@@ -85,7 +84,7 @@ export default function Timeline({ places, outlines }: { places: Place[]; outlin
               <p className="tl-years">{span(q)}</p>
               <h3>{q.place}</h3>
               <p className="grey">
-                {q.country}, {years(q)}
+                {q.country}
                 {q.note && `, ${q.note}`}
               </p>
             </li>

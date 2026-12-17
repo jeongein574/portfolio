@@ -90,57 +90,49 @@ export default function Hero() {
   const [p, setP] = useState(0);
   const [hovered, setHovered] = useState<Anchor | null>(null);
   const [pinned, setPinned] = useState<Anchor | null>(null);
-  const [exploring, setExploring] = useState(false);
   const coarse = useCoarsePointer();
   const router = useRouter();
   useEffect(() => {
     router.prefetch("/work");
   }, [router]);
-  const [flicker, setFlicker] = useState<"idle" | "playing" | "done">("idle");
+  const [flicker, setFlicker] = useState<"idle" | "locked" | "playing">("idle");
 
   useEffect(() => {
-    document.documentElement.style.overflow = exploring || flicker === "playing" ? "hidden" : "";
+    document.documentElement.style.overflow = flicker !== "idle" ? "hidden" : "";
     return () => {
       document.documentElement.style.overflow = "";
     };
-  }, [exploring, flicker]);
+  }, [flicker]);
 
-  // Once the laptop is fully open and the camera is inside the screen, flicker the logo and open the site.
-  // Remember when the person last scrolled by hand, so jumping to a section link
-  // (which also scrolls past the laptop) doesn't set off the flicker.
-  const lastInput = useRef(0);
-  useEffect(() => {
-    const mark = () => (lastInput.current = performance.now());
-    const keys = (e: KeyboardEvent) => ["ArrowDown", "PageDown", " ", "End", "ArrowUp", "PageUp"].includes(e.key) && mark();
-    window.addEventListener("wheel", mark, { passive: true });
-    window.addEventListener("touchmove", mark, { passive: true });
-    window.addEventListener("keydown", keys);
-    return () => {
-      window.removeEventListener("wheel", mark);
-      window.removeEventListener("touchmove", mark);
-      window.removeEventListener("keydown", keys);
-    };
-  }, []);
-  const prevP = useRef(0);
-  useEffect(() => {
-    const byHand = performance.now() - lastInput.current < 1200;
-    const scrolledThrough = prevP.current > 0.4 && byHand;
-    prevP.current = p;
-    if (p >= 0.97 && flicker === "idle" && !scrolledThrough) {
-      if (p >= 1) setFlicker("done");
+  // Scrolling only opens the lid (the first half of the animation). Once it is fully open,
+  // the page holds for a moment, then zooms into the screen by itself, flickers and opens the site.
+  const auto = useRef(false);
+  const startAuto = useCallback(() => {
+    if (auto.current) return;
+    auto.current = true;
+    setPinned(null);
+    setHovered(null);
+    setFlicker("locked");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      router.push("/work");
       return;
     }
-    if (p >= 0.97 && flicker === "idle") {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) {
-        setFlicker("done");
-        router.push("/work");
-        return;
-      }
-      setFlicker("playing");
-    }
-    if (p < 0.5 && flicker === "done") setFlicker("idle");
-  }, [p, flicker, router]);
+    const HOLD = 550;
+    const ZOOM = 1500;
+    const t0 = performance.now() + HOLD;
+    const from = progress.current;
+    const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const step = (now: number) => {
+      const k = Math.min(1, Math.max(0, (now - t0) / ZOOM));
+      const v = from + (1 - from) * easeInOut(k);
+      progress.current = v;
+      setP(v);
+      if (k < 1) requestAnimationFrame(step);
+      else setFlicker("playing");
+    };
+    requestAnimationFrame(step);
+  }, [router]);
 
   // After the flicker the screen is black: go to the Work page, which closes the black onto the video.
   const finishFlicker = useCallback(() => {
@@ -150,17 +142,21 @@ export default function Hero() {
     router.push("/work");
   }, [router]);
 
-  // Scroll progress through the tall hero wrapper drives the lid, camera and screen video.
+  // Scroll position through the tall hero wrapper opens the lid.
   useEffect(() => {
+    // Coming back to this page always starts with the laptop closed.
+    window.scrollTo(0, 0);
     let raf = 0;
     const update = () => {
       raf = 0;
       const el = wrap.current;
-      if (!el) return;
+      if (!el || auto.current) return;
       const total = el.offsetHeight - window.innerHeight;
-      const v = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total));
+      const s = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total));
+      const v = s * 0.5;
       progress.current = v;
       setP(v);
+      if (s >= 0.97) startAuto();
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -172,7 +168,7 @@ export default function Hero() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [startAuto]);
 
   useEffect(() => {
     if (p > 0.02) {
@@ -194,7 +190,7 @@ export default function Hero() {
     setPinned((cur) => (cur?.id === id ? null : { id, x, y }));
   }, []);
 
-  const interactive = p < 0.015 && (!coarse || exploring);
+  const interactive = p < 0.015 && !coarse;
   const stickersClickable = p < 0.015;
   // A pinned bubble wins; otherwise show the one under the cursor.
   const bubble = pinned ?? hovered;
@@ -202,9 +198,7 @@ export default function Hero() {
   const openLaptop = () => {
     const el = wrap.current;
     if (!el) return;
-    setExploring(false);
-    lastInput.current = performance.now() + 2500; // the button counts as scrolling by hand
-    window.scrollTo({ top: el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.55, behavior: "smooth" });
+    window.scrollTo({ top: el.offsetTop + (el.offsetHeight - window.innerHeight), behavior: "smooth" });
   };
 
   return (
@@ -220,25 +214,20 @@ export default function Hero() {
 
         <div className={`hero3d-ui ${p > 0.02 ? "is-hidden" : ""}`}>
           <p className="hero3d-hint">
-            {coarse
-              ? exploring
-                ? "Drag to turn, pinch with two fingers to move. Tap a sticker."
-                : "Tap a sticker, or scroll to open the laptop."
-              : "Hover over a sticker. Drag to turn, right-drag to move. Scroll to open."}
+            {coarse ? "Tap a sticker, or scroll to open the laptop." : "Hover over a sticker. Drag to turn, right-drag to move. Scroll to open."}
           </p>
           <div className="hero3d-tools">
-            {coarse && (
-              <button onClick={() => setExploring((v) => !v)} aria-pressed={exploring}>
-                {exploring ? "Done" : "Turn it around"}
-              </button>
+            {!coarse && (
+              <>
+                <button onClick={() => api.current?.zoom(0.8)} aria-label="Zoom in">
+                  +
+                </button>
+                <button onClick={() => api.current?.zoom(1.25)} aria-label="Zoom out">
+                  −
+                </button>
+                <button onClick={() => api.current?.reset()}>Reset view</button>
+              </>
             )}
-            <button onClick={() => api.current?.zoom(0.8)} aria-label="Zoom in">
-              +
-            </button>
-            <button onClick={() => api.current?.zoom(1.25)} aria-label="Zoom out">
-              −
-            </button>
-            <button onClick={() => api.current?.reset()}>Reset view</button>
             <button className="primary" onClick={openLaptop}>
               Open laptop
             </button>
