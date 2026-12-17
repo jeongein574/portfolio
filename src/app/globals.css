@@ -20,20 +20,6 @@
   --shadow: rgba(0, 0, 0, 0.16);
   --map-sea: #efefed;
   --map-land: #e2e2df;
-  color-scheme: light;
-}
-html[data-theme="dark"] {
-  --paper: #121212;
-  --ink: #f2f2f0;
-  --grey: #8d8e89;
-  --grey-2: #6c6d68;
-  --pill: #262626;
-  --surface: #1e1e1e;
-  --block: #000;
-  --shadow: rgba(0, 0, 0, 0.6);
-  --map-sea: #1a1a1a;
-  --map-land: #333331;
-  color-scheme: dark;
 }
 
 html {
@@ -136,41 +122,6 @@ a {
 }
 .nav-contact:hover {
   text-decoration: underline;
-}
-.nav-end {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-.theme-toggle .dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
-}
-.theme-toggle:hover {
-  text-decoration: underline;
-}
-.theme-toggle:focus-visible,
-.nav a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-html.theme-anim body,
-html.theme-anim body * {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
 }
 
 /* ---------- logo flicker (after the laptop opens) ---------- */

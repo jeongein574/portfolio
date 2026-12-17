@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import ThemeToggle from "@/components/ThemeToggle";
 import { usePathname } from "next/navigation";
 import { site } from "@/content";
 
@@ -36,10 +35,7 @@ export function Nav() {
           })}
         </ul>
       </nav>
-      <div className="nav-end">
-        <ThemeToggle />
-        <a className="nav-contact" href={`mailto:${site.email}`}>Contact</a>
-      </div>
+      <a className="nav-contact" href={`mailto:${site.email}`}>Contact</a>
     </header>
   );
 }
