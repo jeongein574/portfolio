@@ -304,7 +304,6 @@ export const projects: Project[] = [
     slug: "prefixcache",
     tags: ["Systems", "AI infrastructure", "Go"],
     color: "#df653f",
-    dot: "#95dada",
     name: "PrefixCache",
     what: "A distributed, fault-tolerant KV-cache store for LLM serving.",
     context: "Team project on LLM serving",
@@ -318,7 +317,6 @@ export const projects: Project[] = [
     slug: "raft",
     tags: ["Systems", "Fault tolerance", "Go"],
     color: "#3a2f2b",
-    dot: "#df653f",
     name: "Raft",
     what: "The Raft consensus protocol, implemented from the paper.",
     context: "15-440 Distributed Systems, Fall 2026",
@@ -349,7 +347,6 @@ export const projects: Project[] = [
     slug: "sippin",
     tags: ["Web", "AI", "Django"],
     color: "#700143",
-    dot: "#f9f6bd",
     name: "Sippin",
     what: "A café recommender for Pittsburgh.",
     context: "Team project on a café recommender",
@@ -363,8 +360,7 @@ export const projects: Project[] = [
 export const about = {
   paragraphs: [
     "I’m a senior at Carnegie Mellon studying Business Administration and Computer Science.",
-    "My first taste of security was a summer at Korea University’s security lab, trying to jailbreak language models. It made me curious about how these systems hold up outside the lab, so I went on to audit cloud data centers at KPMG in Seoul.",
-    "Now I’m back in research at CyLab, working on how to draw out what a model knows and how to steer it. After I graduate, I’m moving to New York to join Surge AI.",
+    "I first got into cybersecurity at Korea University’s Information Systems Security Lab in 2024. Since then I’ve built systems projects, done cybersecurity consulting for cloud providers at KPMG, and next I’ll manage AI data and evaluation workflows at Surge AI.",
   ],
 
   education: {

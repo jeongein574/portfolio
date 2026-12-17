@@ -719,6 +719,7 @@ a {
 /* a strip of polka dots across the top of each lab card */
 .lab-card {
   position: relative;
+  padding-top: 64px;
 }
 .lab-card::before {
   content: "";
@@ -1033,7 +1034,7 @@ a {
   background: #888;
 }
 .tl-bar button.is-on .tl-bar-fill {
-  background: var(--red);
+  background: var(--lagoon);
 }
 .tl-bar button:focus-visible {
   outline: 2px solid #fff;
@@ -1052,11 +1053,11 @@ a {
   stroke-width: 1;
 }
 .tl-pin {
-  fill: var(--red);
+  fill: var(--lagoon);
 }
 .tl-pulse {
   fill: none;
-  stroke: var(--red);
+  stroke: var(--lagoon);
   stroke-width: 2;
   transform-box: fill-box;
   transform-origin: center;
@@ -1160,8 +1161,8 @@ a {
   transition: background 0.3s, transform 0.3s;
 }
 .tl-list li.is-on .tl-dot {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--lagoon);
+  border-color: var(--lagoon);
   transform: scale(1.3);
 }
 .tl-list li.is-past .tl-dot {
