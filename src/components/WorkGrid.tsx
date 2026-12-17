@@ -52,7 +52,7 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
               </ul>
               <details className="work-more">
                 <summary>Details</summary>
-                <p className="grey">{p.context}</p>
+                {p.context && <p className="grey">{p.context}</p>}
                 <p>{p.body}</p>
                 {p.links && (
                   <p className="work-links">

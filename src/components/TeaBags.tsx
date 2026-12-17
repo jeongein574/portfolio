@@ -2,53 +2,161 @@
 
 import { useEffect, useRef } from "react";
 
-/** Three pyramid tea bags hanging on strings. Clicking a bag swings it and
- *  shakes the loose tea inside; the leaves fall back under gravity. */
+/** Three glassine tea bags filled with glass beads (flowers, leaves, stars, crystals).
+ *  The beads drop into place once; after that nothing moves until a bag is clicked,
+ *  which swings it and shakes the beads around. */
 
-type Leaf = { x: number; y: number; vx: number; vy: number; r: number; a: number; c: string };
-type Bag = {
-  name: string;
-  px: number; // pivot x as a fraction of the width
-  len: number; // string length
-  th: number; // swing angle
-  om: number; // angular speed
-  leaves: Leaf[];
-  colors: string[];
-};
+type Kind = "round" | "frost" | "flower" | "leaf" | "star" | "bicone" | "pearl";
+type Bead = { x: number; y: number; vx: number; vy: number; r: number; a: number; va: number; kind: Kind; c: string; c2: string };
+type Bag = { name: string; px: number; len: number; th: number; om: number; beads: Bead[]; awake: number };
 
-const BW = 150; // bag width
-const BH = 132; // bag height
-const M = 9; // leaves keep this far from the seams
+const BW = 150;
+const BH = 200;
+const CH = 26; // cut corners at the top
+const M = 7;
 
-const TEAS = [
-  { name: "Green", colors: ["#5f8a3a", "#7da24a", "#46692a", "#93b45c"] },
-  { name: "Earl Grey", colors: ["#3a281d", "#55392a", "#2a1c14", "#6b4a35", "#4b64c4"] },
-  { name: "Chamomile", colors: ["#e9c34a", "#f2d77a", "#f6efd8", "#c99a2e"] },
+const SETS: { name: string; palette: [string, string][]; mix: Kind[] }[] = [
+  {
+    name: "Green tea",
+    palette: [["#6f9a46", "#b9d68a"], ["#3f7a4e", "#8cc49b"], ["#9cc96d", "#e1f0c4"], ["#2f6b3d", "#6fae7f"], ["#f4f6ef", "#ffffff"], ["#cfe6d2", "#ffffff"]],
+    mix: ["round", "round", "frost", "leaf", "leaf", "leaf", "flower", "star", "bicone", "pearl"],
+  },
+  {
+    name: "Cotton candy",
+    palette: [["#f2a7c3", "#ffe1ec"], ["#9cc3ee", "#e3f0ff"], ["#f7d9e6", "#ffffff"], ["#c9a08f", "#f3dcd2"], ["#eef1f6", "#ffffff"], ["#b9d3f4", "#ffffff"]],
+    mix: ["round", "frost", "flower", "flower", "flower", "star", "star", "bicone", "pearl", "pearl"],
+  },
+  {
+    name: "Cherry tomato",
+    palette: [["#d8261f", "#ff8a7a"], ["#b5d43a", "#e9f7a6"], ["#7f9f78", "#c8dcc2"], ["#1f8a43", "#7fd39a"], ["#f3f3ee", "#ffffff"], ["#e23a2f", "#ffb0a6"]],
+    mix: ["round", "round", "round", "frost", "leaf", "leaf", "bicone", "bicone", "star", "pearl"],
+  },
 ];
 
-// Inside the triangle (apex at 0,0; base from (-BW/2, BH) to (BW/2, BH)), shrunk by d.
-function edges(d: number) {
-  const s = Math.hypot(BH, BW / 2);
-  // normals pointing inward
-  return [
-    { nx: BH / s, ny: BW / 2 / s, c: d }, // left edge: from apex down-left
-    { nx: -BH / s, ny: BW / 2 / s, c: d }, // right edge
-    { nx: 0, ny: -1, c: d - BH }, // base
-  ];
-}
-const E = edges(M);
-const inside = (x: number, y: number, pad = 0) =>
-  edges(-pad).every((e) => e.nx * x + e.ny * y - e.c >= 0);
+// inside of the bag: a rectangle with the two top corners cut off (inward normals)
+const s2 = Math.SQRT1_2;
+const WALLS = [
+  { nx: 1, ny: 0, c: -BW / 2 + M },
+  { nx: -1, ny: 0, c: -BW / 2 + M },
+  { nx: 0, ny: -1, c: -BH + M },
+  { nx: 0, ny: 1, c: M + 8 },
+  { nx: s2, ny: s2, c: (-BW / 2 + CH) * s2 + M },
+  { nx: -s2, ny: s2, c: (-BW / 2 + CH) * s2 + M },
+];
+const inBag = (x: number, y: number, pad = 0) =>
+  x > -BW / 2 - pad && x < BW / 2 + pad && y > -pad && y < BH + pad;
 
-function makeLeaves(colors: string[]): Leaf[] {
-  const out: Leaf[] = [];
-  while (out.length < 85) {
-    const x = (Math.random() - 0.5) * BW;
-    const y = BH * (0.45 + Math.random() * 0.55);
-    if (!inside(x, y, -M - 2)) continue;
-    out.push({ x, y, vx: 0, vy: 0, r: 2.6 + Math.random() * 2.2, a: Math.random() * Math.PI, c: colors[(Math.random() * colors.length) | 0] });
+function makeBeads(set: (typeof SETS)[number]): Bead[] {
+  const out: Bead[] = [];
+  for (let i = 0; i < 78; i++) {
+    const kind = set.mix[(Math.random() * set.mix.length) | 0];
+    const [c, c2] = kind === "pearl" ? ["#f1efe8", "#ffffff"] : kind === "bicone" ? ["#dfe7ec", "#ffffff"] : set.palette[(Math.random() * set.palette.length) | 0];
+    const r = kind === "pearl" ? 5 : kind === "star" ? 7.5 : kind === "bicone" ? 8 : kind === "flower" ? 12 : kind === "leaf" ? 11 : 6.5 + Math.random() * 4.5;
+    out.push({
+      x: (Math.random() - 0.5) * (BW - 30),
+      y: 26 + Math.random() * 140,
+      vx: (Math.random() - 0.5) * 40,
+      vy: 0,
+      r,
+      a: Math.random() * Math.PI * 2,
+      va: 0,
+      kind,
+      c,
+      c2,
+    });
   }
   return out;
+}
+
+function drawBead(ctx: CanvasRenderingContext2D, b: Bead) {
+  ctx.save();
+  ctx.translate(b.x, b.y);
+  ctx.rotate(b.a);
+  const r = b.r;
+  const glass = (rr: number) => {
+    const g = ctx.createRadialGradient(-rr * 0.35, -rr * 0.4, rr * 0.1, 0, 0, rr);
+    g.addColorStop(0, b.c2);
+    g.addColorStop(0.55, b.c);
+    g.addColorStop(1, b.c);
+    return g;
+  };
+  ctx.globalAlpha = b.kind === "frost" ? 0.85 : 1;
+  if (b.kind === "round" || b.kind === "frost" || b.kind === "pearl") {
+    ctx.fillStyle = glass(r);
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 0.8;
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.35, -r * 0.42, r * 0.28, r * 0.17, -0.6, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (b.kind === "flower") {
+    ctx.fillStyle = glass(r);
+    for (let i = 0; i < 5; i++) {
+      ctx.save();
+      ctx.rotate((i * Math.PI * 2) / 5);
+      ctx.beginPath();
+      ctx.ellipse(0, -r * 0.55, r * 0.42, r * 0.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#fbfaf5";
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (b.kind === "leaf") {
+    ctx.fillStyle = glass(r);
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.15);
+    ctx.quadraticCurveTo(r * 0.85, -r * 0.2, 0, r * 1.15);
+    ctx.quadraticCurveTo(-r * 0.85, -r * 0.2, 0, -r * 1.15);
+    ctx.fill();
+    ctx.globalAlpha = 0.45;
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(0, -r);
+    ctx.lineTo(0, r);
+    for (const t of [-0.5, 0, 0.5]) {
+      ctx.moveTo(0, t * r);
+      ctx.lineTo(r * 0.45, t * r - r * 0.3);
+      ctx.moveTo(0, t * r);
+      ctx.lineTo(-r * 0.45, t * r - r * 0.3);
+    }
+    ctx.stroke();
+  } else if (b.kind === "star") {
+    ctx.fillStyle = glass(r);
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rr = i % 2 ? r * 0.45 : r;
+      const a = (i * Math.PI) / 5 - Math.PI / 2;
+      ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    ctx.closePath();
+    ctx.fill();
+  } else if (b.kind === "bicone") {
+    ctx.globalAlpha = 0.7;
+    ctx.fillStyle = glass(r);
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.2);
+    ctx.lineTo(r * 0.85, 0);
+    ctx.lineTo(0, r * 1.2);
+    ctx.lineTo(-r * 0.85, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.9)";
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.85, 0);
+    ctx.lineTo(r * 0.85, 0);
+    ctx.moveTo(0, -r * 1.2);
+    ctx.lineTo(r * 0.3, 0);
+    ctx.lineTo(0, r * 1.2);
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 
 export default function TeaBags() {
@@ -57,16 +165,15 @@ export default function TeaBags() {
   useEffect(() => {
     const c = canvas.current!;
     const ctx = c.getContext("2d")!;
-    const bags: Bag[] = TEAS.map((t, i) => ({
-      name: t.name,
-      px: (i + 0.5) / TEAS.length,
-      len: [70, 105, 85][i],
-      th: [0.04, -0.03, 0.02][i],
+    const bags: Bag[] = SETS.map((set, i) => ({
+      name: set.name,
+      px: (i + 0.5) / SETS.length,
+      len: [44, 70, 54][i],
+      th: 0,
       om: 0,
-      leaves: makeLeaves(t.colors),
-      colors: t.colors,
+      beads: makeBeads(set),
+      awake: 1,
     }));
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = 0;
     let H = 0;
     let scale = 1;
@@ -77,16 +184,12 @@ export default function TeaBags() {
       c.width = W * dpr;
       c.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      scale = Math.max(0.72, Math.min(1.12, W / 600));
+      scale = Math.max(0.62, Math.min(1.08, W / 640));
+      draw();
     };
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(c);
 
-    // where a point on the canvas lands in a bag's own coordinates
     const toLocal = (b: Bag, x: number, y: number) => {
-      const px = b.px * W;
-      const dx = (x - px) / scale;
+      const dx = (x - b.px * W) / scale;
       const dy = y / scale;
       const cs = Math.cos(-b.th);
       const sn = Math.sin(-b.th);
@@ -94,7 +197,7 @@ export default function TeaBags() {
     };
     const hit = (x: number, y: number) => bags.find((b) => {
       const p = toLocal(b, x, y);
-      return inside(p.x, p.y, 10);
+      return inBag(p.x, p.y, 6);
     });
 
     const onDown = (e: PointerEvent) => {
@@ -104,11 +207,14 @@ export default function TeaBags() {
       const b = hit(x, y);
       if (!b) return;
       const p = toLocal(b, x, y);
-      b.om += (p.x < 0 ? 1 : -1) * (1.1 + Math.random() * 0.5);
-      for (const l of b.leaves) {
-        l.vx += (Math.random() - 0.5) * 620 - p.x * 2;
-        l.vy -= 260 + Math.random() * 520;
+      b.om += (p.x < 0 ? 1 : -1) * (0.55 + Math.random() * 0.35);
+      for (const d of b.beads) {
+        d.vx += (Math.random() - 0.5) * 560;
+        d.vy -= 220 + Math.random() * 480;
+        d.va += (Math.random() - 0.5) * 14;
       }
+      b.awake = 1;
+      wake();
     };
     const onMove = (e: PointerEvent) => {
       const r = c.getBoundingClientRect();
@@ -117,73 +223,89 @@ export default function TeaBags() {
     c.addEventListener("pointerdown", onDown);
     c.addEventListener("pointermove", onMove);
 
-    const step = (dt: number) => {
-      for (const b of bags) {
-        // pendulum
-        const k = 9.81 / (b.len / 100 + 0.8);
-        b.om += (-k * Math.sin(b.th) - 0.9 * b.om) * dt;
-        b.th += b.om * dt;
-        // gravity seen from inside the swinging bag
-        const g = 1100;
-        const gx = Math.sin(b.th) * g; // tilt pulls the leaves to the low side
-        const gy = Math.cos(b.th) * g;
-        const L = b.leaves;
-        for (const l of L) {
-          l.vx += gx * dt;
-          l.vy += gy * dt;
-          l.vx *= 0.985;
-          l.vy *= 0.985;
-          l.x += l.vx * dt;
-          l.y += l.vy * dt;
-          l.a += l.vx * dt * 0.05;
-        }
-        // leaves push each other apart
-        for (let i = 0; i < L.length; i++) {
-          for (let j = i + 1; j < L.length; j++) {
-            const a = L[i];
-            const o = L[j];
-            const dx = o.x - a.x;
-            const dy = o.y - a.y;
-            const min = a.r + o.r;
-            const d2 = dx * dx + dy * dy;
-            if (d2 > 0 && d2 < min * min) {
-              const d = Math.sqrt(d2);
-              const push = (min - d) / 2;
-              const ux = dx / d;
-              const uy = dy / d;
-              a.x -= ux * push;
-              a.y -= uy * push;
-              o.x += ux * push;
-              o.y += uy * push;
-              const rv = (o.vx - a.vx) * ux + (o.vy - a.vy) * uy;
-              if (rv < 0) {
-                const imp = rv * 0.5;
-                a.vx += ux * imp;
-                a.vy += uy * imp;
-                o.vx -= ux * imp;
-                o.vy -= uy * imp;
-              }
-            }
-          }
-        }
-        // the mesh walls
-        for (const l of L) {
-          for (const e of E) {
-            const d = e.nx * l.x + e.ny * l.y - e.c - l.r;
-            if (d < 0) {
-              l.x -= e.nx * d;
-              l.y -= e.ny * d;
-              const vn = l.vx * e.nx + l.vy * e.ny;
-              if (vn < 0) {
-                l.vx -= 1.35 * vn * e.nx;
-                l.vy -= 1.35 * vn * e.ny;
-                l.vx *= 0.8;
-                l.vy *= 0.8;
-              }
+    const step = (b: Bag, dt: number) => {
+      const k = 9.81 / (b.len / 100 + 0.9);
+      b.om += (-k * Math.sin(b.th) - 1.1 * b.om) * dt;
+      b.th += b.om * dt;
+      const g = 1200;
+      const gx = Math.sin(b.th) * g;
+      const gy = Math.cos(b.th) * g;
+      const L = b.beads;
+      let energy = Math.abs(b.om) * 50 + Math.abs(b.th) * 50;
+      for (const d of L) {
+        d.vx = (d.vx + gx * dt) * 0.985;
+        d.vy = (d.vy + gy * dt) * 0.985;
+        d.va *= 0.96;
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+        d.a += d.va * dt;
+      }
+      for (let i = 0; i < L.length; i++) {
+        for (let j = i + 1; j < L.length; j++) {
+          const a = L[i];
+          const o = L[j];
+          const dx = o.x - a.x;
+          const dy = o.y - a.y;
+          const min = (a.r + o.r) * 0.92;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > 0.0001 && d2 < min * min) {
+            const d = Math.sqrt(d2);
+            const push = (min - d) / 2;
+            const ux = dx / d;
+            const uy = dy / d;
+            a.x -= ux * push;
+            a.y -= uy * push;
+            o.x += ux * push;
+            o.y += uy * push;
+            const rv = (o.vx - a.vx) * ux + (o.vy - a.vy) * uy;
+            if (rv < 0) {
+              const imp = rv * 0.6;
+              a.vx += ux * imp;
+              a.vy += uy * imp;
+              o.vx -= ux * imp;
+              o.vy -= uy * imp;
             }
           }
         }
       }
+      for (const d of L) {
+        for (const w of WALLS) {
+          const dist = w.nx * d.x + w.ny * d.y - w.c - d.r * 0.9;
+          if (dist < 0) {
+            d.x -= w.nx * dist;
+            d.y -= w.ny * dist;
+            const vn = d.vx * w.nx + d.vy * w.ny;
+            if (vn < 0) {
+              d.vx -= 1.3 * vn * w.nx;
+              d.vy -= 1.3 * vn * w.ny;
+              d.vx *= 0.75;
+              d.vy *= 0.75;
+              d.va += d.vx * 0.01;
+            }
+          }
+        }
+        energy += Math.abs(d.vx) + Math.abs(d.vy);
+      }
+      // nothing moves once the bag has settled
+      if (energy / L.length < 6) b.awake = Math.max(0, b.awake - dt * 2);
+      else b.awake = 1;
+      if (!b.awake) {
+        b.th = b.om = 0;
+        for (const d of L) d.vx = d.vy = d.va = 0;
+      }
+    };
+
+    const bagPath = () => {
+      ctx.beginPath();
+      ctx.moveTo(-BW / 2 + CH, 0);
+      ctx.lineTo(BW / 2 - CH, 0);
+      ctx.lineTo(BW / 2, CH);
+      ctx.lineTo(BW / 2, BH - 3);
+      ctx.quadraticCurveTo(BW / 2, BH, BW / 2 - 4, BH);
+      ctx.lineTo(-BW / 2 + 4, BH);
+      ctx.quadraticCurveTo(-BW / 2, BH, -BW / 2, BH - 3);
+      ctx.lineTo(-BW / 2, CH);
+      ctx.closePath();
     };
 
     const drawBag = (b: Bag) => {
@@ -191,122 +313,143 @@ export default function TeaBags() {
       ctx.translate(b.px * W, 0);
       ctx.scale(scale, scale);
       ctx.rotate(b.th);
-      // string
-      ctx.strokeStyle = "#cfc6b3";
-      ctx.lineWidth = 1.4;
+      // string from above
+      ctx.strokeStyle = "#e4e0d6";
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(0, b.len);
       ctx.stroke();
-      // paper tag on the string
-      ctx.save();
-      ctx.translate(0, 26);
-      ctx.fillStyle = "#fbf8f1";
-      ctx.strokeStyle = "#e2dccd";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(-30, 0, 60, 34, 3);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = "#555";
-      ctx.font = "500 11px var(--font-sans), system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(b.name, 0, 17);
-      ctx.restore();
-
       ctx.translate(0, b.len);
-      const tri = () => {
-        ctx.beginPath();
-        ctx.moveTo(0, -4);
-        ctx.quadraticCurveTo(4, 0, BW / 2 - 4, BH - 4);
-        ctx.quadraticCurveTo(BW / 2, BH, BW / 2 - 8, BH + 1);
-        ctx.lineTo(-BW / 2 + 8, BH + 1);
-        ctx.quadraticCurveTo(-BW / 2, BH, -BW / 2 + 4, BH - 4);
-        ctx.quadraticCurveTo(-4, 0, 0, -4);
-        ctx.closePath();
-      };
-      // back of the bag
-      tri();
-      ctx.fillStyle = "rgba(245, 238, 222, 0.92)";
-      ctx.fill();
-      // tea leaves
-      for (const l of b.leaves) {
-        ctx.save();
-        ctx.translate(l.x, l.y);
-        ctx.rotate(l.a);
-        ctx.fillStyle = l.c;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, l.r * 1.35, l.r * 0.75, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-      // the mesh over the top
+      // shadow and back of the bag
       ctx.save();
-      tri();
+      ctx.shadowColor = "rgba(0,0,0,0.10)";
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 6;
+      bagPath();
+      ctx.fillStyle = "rgba(250, 250, 246, 0.95)";
+      ctx.fill();
+      ctx.restore();
+      // beads
+      ctx.save();
+      bagPath();
       ctx.clip();
-      ctx.fillStyle = "rgba(255, 252, 244, 0.28)";
-      ctx.fillRect(-BW, -10, BW * 2, BH + 20);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-      ctx.lineWidth = 0.6;
-      for (let i = -BW; i < BW * 1.5; i += 5) {
-        ctx.beginPath();
-        ctx.moveTo(i, -10);
-        ctx.lineTo(i - BH, BH + 10);
-        ctx.moveTo(i - BW, -10);
-        ctx.lineTo(i - BW + BH, BH + 10);
-        ctx.stroke();
-      }
-      // a soft highlight and the middle fold of the pyramid
-      const g = ctx.createLinearGradient(-BW / 2, 0, BW / 2, BH);
-      g.addColorStop(0, "rgba(255,255,255,0.35)");
-      g.addColorStop(0.5, "rgba(255,255,255,0)");
-      g.addColorStop(1, "rgba(0,0,0,0.06)");
-      ctx.fillStyle = g;
-      ctx.fillRect(-BW, -10, BW * 2, BH + 20);
-      ctx.strokeStyle = "rgba(200, 190, 170, 0.5)";
+      for (const d of b.beads) drawBead(ctx, d);
+      // milky glassine over the beads, with a folded flap at the top
+      ctx.fillStyle = "rgba(255, 255, 252, 0.12)";
+      ctx.fillRect(-BW, 0, BW * 2, BH);
+      ctx.fillStyle = "rgba(255, 255, 252, 0.7)";
+      ctx.fillRect(-BW, 0, BW * 2, 22);
+      ctx.strokeStyle = "rgba(210, 208, 200, 0.6)";
+      ctx.beginPath();
+      ctx.moveTo(-BW / 2, 22);
+      ctx.lineTo(BW / 2, 22);
+      ctx.stroke();
+      ctx.restore();
+      bagPath();
+      ctx.strokeStyle = "rgba(220, 218, 210, 0.9)";
       ctx.lineWidth = 1;
+      ctx.stroke();
+      // the string runs down the front, with a tag and a bow
+      ctx.strokeStyle = "#f3f1ea";
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.lineTo(8, BH);
+      ctx.lineTo(0, BH + 2);
+      ctx.quadraticCurveTo(10, BH + 30, BW * 0.55, BH + 14);
       ctx.stroke();
-      ctx.restore();
-      // seams
-      tri();
-      ctx.strokeStyle = "#ddd3bd";
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#d9d5ca";
+      ctx.lineWidth = 0.6;
       ctx.stroke();
-      ctx.fillStyle = "#e9e1cf";
-      ctx.fillRect(-BW / 2 + 6, BH - 3, BW - 12, 5);
+      // tag (cut corners at the bottom)
+      const tw = 62;
+      const th = 84;
+      const ty = 14;
+      ctx.fillStyle = "#f6f2e6";
+      ctx.strokeStyle = "#e4ddc9";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-tw / 2 + 6, ty);
+      ctx.lineTo(tw / 2 - 6, ty);
+      ctx.lineTo(tw / 2, ty + 6);
+      ctx.lineTo(tw / 2, ty + th - 12);
+      ctx.lineTo(tw / 2 - 12, ty + th);
+      ctx.lineTo(-tw / 2 + 12, ty + th);
+      ctx.lineTo(-tw / 2, ty + th - 12);
+      ctx.lineTo(-tw / 2, ty + 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#dcd5c2";
+      ctx.beginPath();
+      ctx.arc(0, ty + 9, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#f3f1ea";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, ty + 9);
+      ctx.lineTo(0, ty + th);
+      ctx.stroke();
+      // bow
+      ctx.beginPath();
+      ctx.ellipse(-8, ty + 40, 8, 4.5, -0.5, 0, Math.PI * 2);
+      ctx.ellipse(8, ty + 40, 8, 4.5, 0.5, 0, Math.PI * 2);
+      ctx.moveTo(0, ty + 42);
+      ctx.lineTo(-7, ty + 58);
+      ctx.moveTo(0, ty + 42);
+      ctx.lineTo(6, ty + 60);
+      ctx.stroke();
+      ctx.strokeStyle = "#d8d3c6";
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+      ctx.fillStyle = "#9a9588";
+      ctx.font = "500 8.5px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(b.name, 0, ty + th - 14);
       ctx.restore();
     };
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (const b of bags) drawBag(b);
+    }
 
     let raf = 0;
     let last = performance.now();
     let visible = true;
-    const io = new IntersectionObserver(([en]) => (visible = en.isIntersecting));
-    io.observe(c);
-    // settle the leaves before the first frame
-    for (let i = 0; i < 90; i++) step(1 / 60);
     const loop = (t: number) => {
-      raf = requestAnimationFrame(loop);
+      raf = 0;
       const dt = Math.min(0.033, (t - last) / 1000);
       last = t;
-      if (!visible) return;
-      if (!reduce) {
-        step(dt / 2);
-        step(dt / 2);
-      } else {
-        for (const b of bags) {
-          b.th = 0;
-          b.om = 0;
-        }
-        step(dt);
+      let any = false;
+      for (const b of bags) {
+        if (!b.awake) continue;
+        any = true;
+        step(b, dt / 2);
+        step(b, dt / 2);
       }
-      ctx.clearRect(0, 0, W, H);
-      for (const b of bags) drawBag(b);
+      draw();
+      if (any && visible) raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
+    function wake() {
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
+      }
+    }
+    // the first fall happens when the bags come into view
+    let started = false;
+    const io = new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      if (visible && (!started || bags.some((b) => b.awake))) {
+        started = true;
+        wake();
+      }
+    });
+    io.observe(c);
+    const ro = new ResizeObserver(resize);
+    ro.observe(c);
+    resize();
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -316,5 +459,5 @@ export default function TeaBags() {
     };
   }, []);
 
-  return <canvas ref={canvas} className="teabags" aria-label="Three tea bags. Click one to shake the tea leaves inside." role="img" />;
+  return <canvas ref={canvas} className="teabags" aria-label="Three tea bags filled with glass beads. Click one to shake it." role="img" />;
 }

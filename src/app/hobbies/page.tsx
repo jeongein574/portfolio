@@ -34,7 +34,6 @@ export default function HobbiesPage() {
         <TeaBags />
         <div className="hob-text">
           <h2 id="tea-h" className="statement-h hob-h">Tea</h2>
-          <p className="grey">Green, Earl Grey or chamomile.</p>
           <p className="hob-hint">Click a tea bag to shake it.</p>
         </div>
       </section>

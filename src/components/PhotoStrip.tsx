@@ -1,128 +1,175 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useTexture } from "@react-three/drei";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import * as THREE from "three";
 import type { Photo } from "@/photos";
 
-/** The photos standing around a slowly turning cylinder. Drag to spin it;
- *  each photo links to its post. */
-export default function PhotoStrip({ photos }: { photos: Photo[] }) {
-  const ring = useRef<HTMLDivElement>(null);
-  const [h, setH] = useState(260);
+/** The photos wrapped around a slowly turning cylinder, seen a little from above,
+ *  so their tops and bottoms curve with it. Drag to spin; click a photo to open it. */
+
+const H = 1; // photo height in scene units
+const GAP = 0.06;
+
+function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null) => void }) {
+  const group = useRef<THREE.Group>(null!);
+  const textures = useTexture(photos.map((p) => `/photos/${p.file}`));
+  const { gl } = useThree();
+
+  const layout = useMemo(() => {
+    const widths = photos.map((p) => (p.w / p.h) * H);
+    const total = widths.reduce((a, w) => a + w + GAP, 0);
+    const R = total / (2 * Math.PI);
+    let acc = 0;
+    const segs = widths.map((w) => {
+      const start = (acc / total) * Math.PI * 2;
+      const len = (w / total) * Math.PI * 2;
+      acc += w + GAP;
+      return { start, len };
+    });
+    return { R, segs };
+  }, [photos]);
 
   useEffect(() => {
-    const fit = () => setH(window.innerWidth < 760 ? 170 : window.innerWidth < 1100 ? 220 : 260);
-    fit();
-    window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
-  }, []);
+    textures.forEach((t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = gl.capabilities.getMaxAnisotropy();
+      // three's cylinder maps the picture mirrored when seen from outside
+      t.wrapS = THREE.RepeatWrapping;
+      t.repeat.x = -1;
+      t.offset.x = 1;
+      t.needsUpdate = true;
+    });
+  }, [textures, gl]);
 
-  // Each photo takes an arc as wide as the photo, so the ring's size follows the photos.
-  const GAP = h * 0.12;
-  const widths = photos.map((p) => (p.w / p.h) * h);
-  const total = widths.reduce((a, w) => a + w + GAP, 0);
-  const R = total / (2 * Math.PI);
-  let acc = 0;
-  const angles = widths.map((w) => {
-    const mid = acc + w / 2;
-    acc += w + GAP;
-    return (mid / total) * 360;
-  });
-
+  // spin: slow cruise right to left, drag to throw it, slows to a stop on hover
+  const state = useRef({ vel: -0.12, dragging: false, lastX: 0, hover: false, moved: 0 });
   useEffect(() => {
-    const el = ring.current;
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let angle = 0;
-    let vel = reduce ? 0 : -5; // degrees per second, right to left
-    const cruise = vel;
-    let dragging = false;
-    let hover = false;
-    let lastX = 0;
-    let startX = 0;
-    let lastT = 0;
-    let raf = 0;
-    let prev = performance.now();
-    const loop = (t: number) => {
-      raf = requestAnimationFrame(loop);
-      const dt = Math.min(0.05, (t - prev) / 1000);
-      prev = t;
-      if (!dragging) {
-        const target = hover ? 0 : cruise;
-        vel += (target - vel) * Math.min(1, dt * 1.5);
-        angle += vel * dt;
-      }
-      el.style.transform = `translateZ(${-R}px) rotateY(${angle}deg)`;
-    };
-    raf = requestAnimationFrame(loop);
-
-    const stage = el.parentElement!;
+    const el = gl.domElement;
+    const s = state.current;
     const down = (e: PointerEvent) => {
-      dragging = true;
-      lastX = startX = e.clientX;
-      lastT = performance.now();
-      
+      s.dragging = true;
+      s.lastX = e.clientX;
+      s.moved = 0;
     };
     const move = (e: PointerEvent) => {
-      if (!dragging) return;
-      const now = performance.now();
-      const d = ((e.clientX - lastX) / (2 * Math.PI * R)) * 360 * 1.4;
-      angle += d;
-      vel = (d / Math.max(1, now - lastT)) * 1000;
-      lastX = e.clientX;
-      lastT = now;
+      if (!s.dragging) return;
+      const dx = e.clientX - s.lastX;
+      s.lastX = e.clientX;
+      s.moved += Math.abs(dx);
+      const d = (dx / el.clientWidth) * 3.2;
+      group.current.rotation.y += d;
+      s.vel = d * 60;
     };
-    // a drag shouldn't count as a click on a photo
-    const click = (e: MouseEvent) => {
-      if (Math.abs(e.clientX - startX) > 6) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    };
-    stage.addEventListener("click", click, true);
-    const up = () => {
-      dragging = false;
-    };
-    const enter = () => (hover = true);
-    const leave = () => (hover = false);
-    stage.addEventListener("pointerdown", down);
-    stage.addEventListener("pointermove", move);
-    stage.addEventListener("pointerup", up);
-    stage.addEventListener("pointercancel", up);
-    stage.addEventListener("mouseenter", enter);
-    stage.addEventListener("mouseleave", leave);
+    const up = () => (s.dragging = false);
+    el.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
     return () => {
-      cancelAnimationFrame(raf);
-      stage.removeEventListener("pointerdown", down);
-      stage.removeEventListener("pointermove", move);
-      stage.removeEventListener("pointerup", up);
-      stage.removeEventListener("pointercancel", up);
-      stage.removeEventListener("mouseenter", enter);
-      stage.removeEventListener("mouseleave", leave);
-      stage.removeEventListener("click", click, true);
+      el.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
     };
-  }, [R]);
+  }, [gl]);
+
+  const reduce = useMemo(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
+  useFrame((_, dt) => {
+    const s = state.current;
+    if (s.dragging) return;
+    const target = s.hover || reduce ? 0 : -0.12;
+    s.vel += (target - s.vel) * Math.min(1, dt * 1.2);
+    group.current.rotation.y += s.vel * dt;
+  });
 
   return (
-    <div className="cyl" style={{ height: h + 90 }}>
-      <div className="cyl-ring" ref={ring}>
-        {photos.map((p, i) => (
-          <a
-            key={p.file}
-            href={p.href}
-            target="_blank"
-            rel="noreferrer"
-            className="cyl-card"
-            draggable={false}
-            style={{ width: widths[i], height: h, transform: `rotateY(${angles[i]}deg) translateZ(${R}px)` }}
-          >
-            <Image src={`/photos/${p.file}`} alt={p.label} width={p.w} height={p.h} sizes="320px" draggable={false} />
-            <span>
-              {String(i + 1).padStart(2, "0")} {p.label}
-            </span>
-          </a>
+    <group ref={group} rotation={[0, 0, 0]}>
+      {photos.map((p, i) => {
+        const { start, len } = layout.segs[i];
+        return (
+          <group key={p.file}>
+            {/* outside: the photo */}
+            <mesh
+              onPointerOver={(e) => {
+                e.stopPropagation();
+                state.current.hover = true;
+                onHover(i);
+                document.body.style.cursor = "pointer";
+              }}
+              onPointerOut={() => {
+                state.current.hover = false;
+                onHover(null);
+                document.body.style.cursor = "";
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (state.current.moved < 6) window.open(p.href, "_blank", "noopener");
+              }}
+            >
+              <cylinderGeometry args={[layout.R, layout.R, H, 48, 1, true, start, len]} />
+              <meshBasicMaterial map={textures[i]} side={THREE.FrontSide} toneMapped={false} />
+            </mesh>
+            {/* inside, seen through the gaps on the far side: dimmed */}
+            <mesh raycast={() => null}>
+              <cylinderGeometry args={[layout.R * 0.999, layout.R * 0.999, H, 48, 1, true, start, len]} />
+              <meshBasicMaterial map={textures[i]} side={THREE.BackSide} color="#3a3a3a" toneMapped={false} />
+            </mesh>
+          </group>
+        );
+      })}
+    </group>
+  );
+}
+
+function Rig({ R }: { R: number }) {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    // stand back far enough to see the whole drum, a little above it
+    const cam = camera as THREE.PerspectiveCamera;
+    const narrow = size.width < 760;
+    const dist = R * (narrow ? 2.2 : 1.78) + 1.3;
+    cam.position.set(0, dist * 0.32, dist);
+    cam.lookAt(0, -0.12, 0);
+    cam.updateProjectionMatrix();
+  }, [camera, size, R]);
+  return null;
+}
+
+export default function PhotoStrip({ photos }: { photos: Photo[] }) {
+  const [hover, setHover] = useState<number | null>(null);
+  const [inView, setInView] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const R = useMemo(() => photos.reduce((a, p) => a + (p.w / p.h) * H + GAP, 0) / (2 * Math.PI), [photos]);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(([en]) => setInView(en.isIntersecting), { rootMargin: "200px" });
+    if (wrap.current) io.observe(wrap.current);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div className="cyl" ref={wrap}>
+      <Canvas
+        frameloop={inView ? "always" : "never"}
+        dpr={[1, 2]}
+        camera={{ fov: 30, near: 0.1, far: 100 }}
+        gl={{ antialias: true, alpha: true }}
+      >
+        <Suspense fallback={null}>
+          <Ring photos={photos} onHover={setHover} />
+        </Suspense>
+        <Rig R={R} />
+      </Canvas>
+      <p className="cyl-label" aria-live="polite">
+        {hover !== null ? `${String(hover + 1).padStart(2, "0")} ${photos[hover].label}` : "Drag to spin"}
+      </p>
+      <ul className="sr-only">
+        {photos.map((p) => (
+          <li key={p.file}>
+            <a href={p.href}>{p.label}</a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

@@ -19,6 +19,7 @@ export default function Envelopes({ roles }: { roles: Role[] }) {
               <span className="env-flap" aria-hidden="true" />
               <span className="lab-when">{r.when}</span>
               <h3>{r.org}</h3>
+              <p className="env-role">{r.title}</p>
               <ul className="lab-points">
                 {r.points.map((pt) => (
                   <li key={pt}>{pt}</li>
@@ -32,7 +33,9 @@ export default function Envelopes({ roles }: { roles: Role[] }) {
                   aria-label={isOpen ? `Put the ${r.org} photos back` : `Open ${r.org} photos`}
                   onClick={() => setOpen((o) => ({ ...o, [r.org]: !o[r.org] }))}
                 >
-                  <span aria-hidden="true">↓</span>
+                  <svg viewBox="0 0 12 8" aria-hidden="true">
+                    <path d="M0 0h12L6 8z" fill="currentColor" />
+                  </svg>
                 </button>
               )}
             </div>
