@@ -134,30 +134,51 @@ a {
   place-items: center;
   background: #000;
   color: #fff;
-  animation: flicker-in 0.18s ease-out;
+  animation: flicker-in 0.3s ease-out;
 }
 @keyframes flicker-in {
   from {
     opacity: 0;
   }
 }
-.flicker-grain {
-  position: absolute;
+.grain {
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.13;
+  pointer-events: none;
   mix-blend-mode: screen;
-  image-rendering: pixelated;
-  transition: opacity 0.25s;
 }
-.flicker.is-out .flicker-grain {
-  opacity: 0.05;
+.grain-flicker {
+  opacity: 0.09;
+}
+.grain-intro {
+  z-index: 91;
+  opacity: 0.09;
+  transition: opacity 1.6s ease;
+}
+.grain-intro.is-shrinking {
+  transition: clip-path 0.62s cubic-bezier(0.7, 0, 0.2, 1), opacity 1.6s ease;
+}
+.grain-intro.is-fading {
+  opacity: 0;
+}
+.flicker-logo-wrap {
+  position: relative;
+  display: grid;
+  transition: opacity 0.06s;
+}
+.flicker-logo-wrap > * {
+  grid-area: 1 / 1;
 }
 .flicker-logo {
-  position: relative;
   width: 120px;
-  transition: opacity 0.05s;
+}
+/* a thin band of the logo slips sideways, like a worn tape */
+.flicker-tear {
+  clip-path: inset(38% 0 44% 0);
+  transform: translateX(7px);
+  opacity: 0.85;
 }
 .intro-cover {
   position: fixed;
@@ -782,6 +803,135 @@ a {
   line-height: 0.95;
   letter-spacing: -0.035em;
   font-weight: 450;
+}
+/* At CMU envelopes */
+.envelopes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pad);
+  align-items: start;
+}
+.env {
+  position: relative;
+  --c: var(--surface);
+  --flap: #e6e6e3;
+  --ink-c: var(--ink);
+}
+.env.k0 {
+  --c: var(--red);
+  --flap: #e03219;
+  --ink-c: #000;
+}
+.env.k1 {
+  --c: var(--green);
+  --flap: #184a25;
+  --ink-c: #fff;
+}
+.env-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(280px, 27vw, 380px);
+  padding: 20px;
+  padding-top: clamp(90px, 8vw, 120px);
+  border-radius: 4px;
+  background: var(--c);
+  color: var(--ink-c);
+  overflow: hidden;
+}
+/* the flap: a folded triangle across the top */
+.env-flap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: clamp(80px, 7vw, 108px);
+  background: var(--flap);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.env.is-open .env-flap {
+  transform: scaleY(-0.15);
+}
+.env-body h3 {
+  margin-top: 8px;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-weight: 450;
+}
+.env-toggle {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: auto;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.4s, background 0.2s;
+}
+.env-toggle:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.env.is-open .env-toggle {
+  transform: rotate(180deg);
+}
+.env-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+/* postcards sit tucked inside, then slide out below and fan */
+.env-cards {
+  position: relative;
+  z-index: 1;
+  height: 0;
+  transition: height 0.6s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.env.is-open .env-cards {
+  height: calc(clamp(170px, 17vw, 240px) + 50px);
+}
+.postcard {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 62%;
+  margin: 0;
+  padding: 7px 7px 22px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  transform: translate(-50%, -70%) rotate(0deg);
+  opacity: 0;
+  transition:
+    transform 0.7s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--j) * 90ms),
+    opacity 0.3s calc(var(--j) * 90ms);
+}
+.postcard img {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 12vw, 170px);
+  object-fit: cover;
+}
+.env.is-open .postcard {
+  opacity: 1;
+  transform: translate(calc(-50% + (var(--j) - (var(--n) - 1) / 2) * 34%), 30px)
+    rotate(calc((var(--j) - (var(--n) - 1) / 2) * 6deg));
+}
+.env.is-open .postcard:hover {
+  z-index: 3;
+  transform: translate(calc(-50% + (var(--j) - (var(--n) - 1) / 2) * 34%), 18px) rotate(0deg) scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .postcard,
+  .env-cards,
+  .env-flap {
+    transition: none;
+  }
 }
 .campus-extra {
   display: grid;
@@ -1906,6 +2056,7 @@ details[open] .toggle::after {
   }
   .sec-head,
   .campus-cards,
+  .envelopes,
   .campus-extra,
   .music-cards,
   .lab-cards {

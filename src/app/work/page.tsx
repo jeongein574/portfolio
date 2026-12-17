@@ -1,4 +1,5 @@
 import { intro, thread, groups, projects } from "@/content";
+import Envelopes from "@/components/Envelopes";
 import IntroCover from "@/components/IntroCover";
 import WorkGrid from "@/components/WorkGrid";
 import { HeroVideo } from "@/components/Motion";
@@ -19,7 +20,7 @@ export default function Work() {
 
         <section className="pad statement-block" aria-label="Introduction">
           <h1 className="statement">
-            Ein Jeong works where AI, security and operations meet.{" "}
+            {intro.statement}{" "}
             <span className="grey">
               {intro.detail} {intro.now}
             </span>
@@ -99,20 +100,7 @@ export default function Work() {
             <h2 id="campus-h" className="statement-h">At CMU</h2>
             <p className="grey">Business Administration and Computer Science, class of 2027.</p>
           </div>
-          <ol className="campus-cards">
-            {campus.roles.map((r, i) => (
-              <li key={r.org} className={`campus-card k${i}`}>
-                <span className="lab-when">{r.when}</span>
-                <h3>{r.org}</h3>
-                <p className="lab-role">{r.title}</p>
-                <ul className="lab-points">
-                  {r.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
+          <Envelopes roles={campus.roles} />
         </section>
       </div>
     </main>

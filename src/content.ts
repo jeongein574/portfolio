@@ -15,14 +15,14 @@ export const site = {
   // e.g. "https://open.spotify.com/embed/playlist/..." or "https://www.youtube.com/embed/videoseries?list=..."
   jazzEmbed: null as string | null,
   description:
-    "Ein Jeong works where AI, security and operations meet. Incoming Product Operations Manager at Surge AI; researching LLM elicitation and steering at CMU CyLab.",
+    "Ein Jeong works on AI security and operations. Senior at Carnegie Mellon, researching at CMU CyLab, joining Surge AI as a Product Operations Manager.",
 };
 
 export const intro = {
-  statement: "I work where AI, security and operations meet.",
+  statement: "Ein Jeong works on AI security and operations.",
   detail:
-    "I study how language models leak and misbehave, and how the teams behind them keep that in check. Senior at Carnegie Mellon in Business Administration and Computer Science, graduating in 2027.",
-  now: "Joining Surge AI in New York as a Product Operations Manager after graduation. Until then, researching LLM elicitation and steering at CMU CyLab.",
+    "I’m a senior at Carnegie Mellon studying Business Administration and Computer Science, and doing research at CMU CyLab on getting language models to show what they know.",
+  now: "After graduation I’m moving to New York to join Surge AI as a Product Operations Manager.",
 };
 
 // Stickers on the laptop lid. To use your own artwork (e.g. an official logo),
@@ -54,7 +54,7 @@ export const stickers: Sticker[] = [
     rot: -8,
     title: "Carnegie Mellon University",
     subtitle: "BS in Business Administration, Computer Science, 2023 – 2027",
-    lines: ["Alpha Kappa Psi, President", "Business Technology Group", "American Marketing Association"],
+    lines: ["Alpha Kappa Psi", "Business Technology Group", "American Marketing Association"],
     link: { label: "See my CMU activities", href: "/work#campus" },
   },
   {
@@ -93,7 +93,7 @@ export const stickers: Sticker[] = [
     rot: 4,
     title: "Research labs",
     subtitle: "From attacking language models to steering them",
-    lines: ["CyLab, CMU", "Computer Systems Lab, CMU", "Information System Security Lab, KU"],
+    lines: ["CyLab", "SystemsLab", "ISSLab"],
     link: { label: "See my research", href: "/work#labs" },
   },
   {
@@ -104,9 +104,9 @@ export const stickers: Sticker[] = [
     z: 1.62,
     size: 0.6,
     rot: 10,
-    title: "Piano + violin",
-    subtitle: "Playing both for over ten years",
-    lines: ["I also listen to a lot of jazz."],
+    title: "Music",
+    subtitle: "Piano and violin, for over ten years",
+    lines: ["Music is my passion. I especially love jazz."],
     link: { label: "About me", href: "/about" },
   },
   {
@@ -140,18 +140,18 @@ export const stickers: Sticker[] = [
 // The storyline: three things I do, each backed by real experience.
 export const thread = [
   {
-    heading: "Find where AI breaks",
-    text: "Security research on large language models: jailbreaks and backdoors at Korea University, elicitation and steering at CyLab.",
+    heading: "Research",
+    text: "At Korea University I jailbroke language models and built backdoor attacks. Now at CyLab, I work on drawing out what a model knows and steering how it acts.",
     proof: ["ISS Lab, 2024", "CMU CyLab, now"],
   },
   {
-    heading: "Turn risk into decisions",
-    text: "Translating technical findings into what an organization should do: compliance audits at KPMG, AI adoption ROI at Korea Investment & Securities.",
+    heading: "Industry",
+    text: "At KPMG I audited data centers and checked compliance for a cloud provider. At Korea Investment & Securities I measured whether AI was actually paying off.",
     proof: ["Korea Investment & Securities, 2025", "KPMG, 2026"],
   },
   {
-    heading: "Run the operation",
-    text: "Making the work itself run well: leading product and teams on campus, and next, product operations for the human data that trains and evaluates AI models.",
+    heading: "Leading teams",
+    text: "I ran our AKPsi chapter and helped launch OpenGym with BTG. At Surge AI I’ll run product operations for the data used to train and test AI models.",
     proof: ["BTG and Alpha Kappa Psi", "Surge AI, 2027"],
   },
 ];
@@ -167,6 +167,8 @@ export type Role = {
   points: string[];
   link?: { label: string; href: string };
   upcoming?: boolean;
+  // postcards that slide out of the At CMU envelopes
+  photos?: { src: string; w: number; h: number; alt: string; href?: string }[];
 };
 
 export type Group = { id: string; heading: string; blurb: string; roles: Role[] };
@@ -209,7 +211,7 @@ export const groups: Group[] = [
     blurb: "Three labs, from attacking language models to steering them.",
     roles: [
       {
-        when: "Dec 2026 – now",
+        when: "Nov 2026 – now",
         title: "Undergraduate Researcher",
         org: "CyLab",
         school: "CMU",
@@ -251,6 +253,11 @@ export const groups: Group[] = [
         org: "Alpha Kappa Psi",
         place: "Pittsburgh",
         points: ["Led an 80-member chapter.", "Developed the Fall 2025 recruitment strategy and promotional material."],
+        photos: [
+          { src: "/campus/akpsi-2.jpg", w: 1400, h: 933, alt: "Alpha Kappa Psi chapter photo" },
+          { src: "/campus/akpsi-recruitment.jpg", w: 960, h: 960, alt: "Recruitment calendar I designed for CMU AKPsi", href: "https://www.instagram.com/p/DFIRdFLJAyS/" },
+          { src: "/campus/akpsi-1.jpg", w: 1400, h: 933, alt: "Alpha Kappa Psi executive board" },
+        ],
       },
       {
         when: "2023 – 2024",
@@ -258,13 +265,21 @@ export const groups: Group[] = [
         org: "Business Technology Group",
         place: "Pittsburgh",
         points: ["Launched OpenGym, live gym occupancy for CMU."],
+        photos: [
+          { src: "/campus/opengym-1.jpg", w: 800, h: 380, alt: "OpenGym home page", href: "https://cmuopengym.com/" },
+          { src: "/campus/opengym-3.jpg", w: 780, h: 1080, alt: "OpenGym on a phone", href: "https://cmuopengym.com/" },
+          { src: "/campus/opengym-2.jpg", w: 800, h: 380, alt: "OpenGym in dark mode", href: "https://cmuopengym.com/" },
+        ],
       },
       {
         when: "2023 – 2024",
         title: "Campus Marketing Manager",
         org: "American Marketing Association",
         place: "Pittsburgh",
-        points: ["Marketing for Spring Carnival."],
+        points: ["Designed the Spring Carnival 2024 materials."],
+        photos: [
+          { src: "/campus/ama-carnival.jpg", w: 1440, h: 1440, alt: "Spring Carnival 2024 arcade poster I designed", href: "https://www.instagram.com/p/C3Q6dWsR9Mb/" },
+        ],
       },
     ],
   },
@@ -340,7 +355,8 @@ export const projects: Project[] = [
 export const about = {
   paragraphs: [
     "I’m a senior at Carnegie Mellon studying Business Administration and Computer Science.",
-    "I got into security through research, jailbreaking language models at Korea University, then audited cloud infrastructure at KPMG. Now I study how to elicit and steer language models at CyLab, and after graduation I’m joining Surge AI in New York.",
+    "My first taste of security was a summer at Korea University’s security lab, trying to jailbreak language models. It made me curious about how these systems hold up outside the lab, so I went on to audit cloud data centers at KPMG in Seoul.",
+    "Now I’m back in research at CyLab, working on how to draw out what a model knows and how to steer it. After I graduate, I’m moving to New York to join Surge AI.",
   ],
 
   education: {
