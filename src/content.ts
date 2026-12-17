@@ -132,7 +132,7 @@ export const stickers: Sticker[] = [
     rot: 0,
     title: "Ein Jeong",
     subtitle: "AI, security and operations",
-    lines: ["Joining Surge AI in New York after graduation."],
+    lines: ["Business + CS student at Carnegie Mellon University."],
     link: { label: "About me", href: "/about" },
   },
 ];
