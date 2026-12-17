@@ -200,7 +200,68 @@ a {
   margin-bottom: clamp(28px, 4vw, 56px);
 }
 
-/* ---------- work ---------- */
+/* ---------- through line ---------- */
+
+.thread {
+  margin-top: clamp(96px, 12vw, 180px);
+  background: var(--mist);
+  padding-block: clamp(56px, 7vw, 104px);
+}
+.thread-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+}
+.thread-col {
+  border-top: 2px solid var(--ink);
+  padding-top: 20px;
+}
+.thread-col h3 {
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 72, "wdth" 90;
+  text-wrap: balance;
+}
+.thread-col p {
+  margin-top: 14px;
+  max-width: 30em;
+}
+.thread-col ul {
+  margin-top: 18px;
+  display: grid;
+  gap: 4px;
+  color: var(--cobalt);
+  font-weight: 500;
+}
+
+/* ---------- experience ---------- */
+
+.group + .group {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 24px;
+  row-gap: 6px;
+  margin-bottom: 18px;
+}
+.group-head h3 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.group-head p {
+  color: var(--grey);
+}
+.when.upcoming {
+  color: var(--cobalt);
+  font-weight: 600;
+}
+
 
 .roles {
   border-top: 2px solid var(--ink);
@@ -516,6 +577,7 @@ details[open] .toggle::after {
   .role-body {
     padding-left: 0;
   }
+  .thread-cols,
   .project,
   .about {
     grid-template-columns: 1fr;
