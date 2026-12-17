@@ -807,33 +807,60 @@ a {
   margin-bottom: clamp(32px, 4vw, 56px);
 }
 .tl-bar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
   display: flex;
-  gap: 2px;
-  margin-bottom: 28px;
-  height: 34px;
+  gap: 3px;
+  padding: 60px 0 14px;
+  background: #000;
 }
-.tl-bar span {
-  position: relative;
-  background: #1c1c1c;
+.tl-bar button {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tl-bar-label {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+.tl-bar-label em {
+  font-style: normal;
+  color: var(--grey);
+}
+.tl-bar-fill {
+  height: 6px;
+  background: #2a2a2a;
   transition: background 0.4s;
 }
-.tl-bar span.is-past {
-  background: #3a3a3a;
+.tl-bar button:hover .tl-bar-label,
+.tl-bar button.is-on .tl-bar-label {
+  opacity: 1;
 }
-.tl-bar span.is-on {
+.tl-bar button.is-past .tl-bar-fill {
+  background: #555;
+}
+.tl-bar button:hover .tl-bar-fill {
+  background: #888;
+}
+.tl-bar button.is-on .tl-bar-fill {
   background: var(--red);
 }
-.tl-bar em {
-  position: absolute;
-  left: 6px;
-  bottom: 6px;
-  font-style: normal;
-  font-size: 11px;
-  color: #fff;
-  opacity: 0.8;
-}
-.tl-bar-end {
-  display: none;
+.tl-bar button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 .tl-outline {
   position: absolute;
@@ -892,8 +919,8 @@ a {
 }
 .tl-sticky {
   position: sticky;
-  top: 0;
-  height: 100vh;
+  top: 104px;
+  height: calc(100vh - 104px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1032,6 +1059,72 @@ a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+/* about: a long information column, like a studio info page */
+.info-long {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--pad);
+  margin-top: clamp(100px, 12vw, 180px);
+  padding-top: clamp(28px, 3vw, 40px);
+  border-top: 1px solid #333;
+}
+.info-long-h {
+  align-self: start;
+  position: sticky;
+  top: 80px;
+  font-size: clamp(44px, 5.4vw, 84px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+.info-block {
+  padding-bottom: clamp(70px, 9vw, 130px);
+}
+.info-block + .info-block {
+  padding-top: clamp(28px, 3vw, 40px);
+  border-top: 1px solid #333;
+}
+.info-block h3 {
+  margin-bottom: clamp(24px, 2.6vw, 36px);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.info-block dl,
+.info-block ul {
+  font-size: clamp(20px, 1.8vw, 27px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 450;
+}
+.info-block dt {
+  color: #fff;
+}
+.info-block dd {
+  color: var(--grey);
+}
+.info-block dd + dt {
+  margin-top: clamp(16px, 1.8vw, 24px);
+}
+.info-block li {
+  color: var(--grey);
+}
+.info-block a {
+  transition: color 0.2s;
+}
+.info-block a:hover {
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .info-long {
+    grid-template-columns: 1fr;
+  }
+  .info-long-h {
+    position: static;
+    margin-bottom: 24px;
+  }
+}
+
 /* hobbies photo band: a line of text, then photos drifting right to left */
 .photos-band {
   margin: clamp(90px, 11vw, 160px) calc(-1 * var(--pad)) 0;
@@ -1767,7 +1860,7 @@ details[open] .toggle::after {
   }
   .tl-sticky {
     height: 40vh;
-    top: 50px;
+    top: 100px;
     z-index: 1;
     background: #000;
   }

@@ -21,46 +21,50 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className="pad">
-        <div className="info-grid about-info">
-          <h2 className="statement-h">Information</h2>
-          <div className="info-col">
+      <section className="pad info-long" aria-labelledby="info-h">
+        <h2 id="info-h" className="info-long-h">Information</h2>
+        <div className="info-long-body">
+          <div className="info-block">
             <h3>Contact</h3>
-            <ul>
-              <li><a href={`mailto:${site.email}`}>Mail</a></li>
-              <li><a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
-              <li><a href={site.github} target="_blank" rel="noreferrer">GitHub</a></li>
-              <li><a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a></li>
-            </ul>
+            <dl>
+              <dt>Mail</dt>
+              <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+              <dt>LinkedIn</dt>
+              <dd><a href={site.linkedin} target="_blank" rel="noreferrer">{site.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></dd>
+              <dt>GitHub</dt>
+              <dd><a href={site.github} target="_blank" rel="noreferrer">{site.github.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></dd>
+              <dt>Instagram</dt>
+              <dd><a href={site.instagram} target="_blank" rel="noreferrer">{site.instagramHandle}</a></dd>
+            </dl>
           </div>
-          <div className="info-col">
+          <div className="info-block">
             <h3>Education</h3>
-            <ul>
-              <li>{about.education.school}</li>
-              <li className="grey">{about.education.degree}</li>
-              <li className="grey">{about.education.when}</li>
-            </ul>
+            <dl>
+              <dt>{about.education.school}</dt>
+              <dd>{about.education.degree}</dd>
+              <dd>{about.education.when}</dd>
+            </dl>
           </div>
           {about.tools.map((t) => (
-            <div key={t.group} className="info-col">
+            <div key={t.group} className="info-block">
               <h3>{t.group}</h3>
               <ul>
                 {t.items.split(",").map((x) => (
-                  <li key={x} className="grey">{x.trim()}</li>
+                  <li key={x}>{x.trim()}</li>
                 ))}
               </ul>
             </div>
           ))}
-          <div className="info-col">
+          <div className="info-block">
             <h3>Off the clock</h3>
             <ul>
               {about.hobbies.map((x) => (
-                <li key={x} className="grey">{x}</li>
+                <li key={x}>{x}</li>
               ))}
             </ul>
           </div>
         </div>
-      </div>
+      </section>
 
       <Timeline places={about.places} outlines={outlines} />
     </main>

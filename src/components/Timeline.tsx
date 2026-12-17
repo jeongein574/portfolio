@@ -28,26 +28,30 @@ export default function Timeline({ places, outlines }: { places: Place[]; outlin
 
   const p = places[current];
   const o = outlines[current];
-  const first = places[0].from;
   const last = places[places.length - 1].from + 2;
 
   return (
     <section className="timeline pad" aria-labelledby="tl-h">
       <h2 id="tl-h" className="statement-h tl-h">Where I’ve lived</h2>
 
-      {/* a strip showing the whole span, with the current stop lit */}
-      <div className="tl-bar" aria-hidden="true">
+      {/* stays at the top while you scroll; the lit box follows where you are, and each box jumps there */}
+      <nav className="tl-bar" aria-label="Jump to a place">
         {places.map((q, i) => (
-          <span
+          <button
             key={q.place}
+            type="button"
             className={i === current ? "is-on" : i < current ? "is-past" : ""}
             style={{ flexGrow: (q.to ?? last) - q.from }}
+            onClick={() => refs.current[i]?.scrollIntoView({ block: "center" })}
+            aria-current={i === current ? "true" : undefined}
           >
-            <em>{q.from}</em>
-          </span>
+            <span className="tl-bar-label">
+              {q.place} <em>{q.from}</em>
+            </span>
+            <span className="tl-bar-fill" />
+          </button>
         ))}
-        <span className="tl-bar-end">{first === 0 ? "" : ""}</span>
-      </div>
+      </nav>
 
       <div className="tl-grid">
         <div className="tl-sticky" aria-hidden="true">

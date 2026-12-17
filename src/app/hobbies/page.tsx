@@ -13,7 +13,7 @@ export default function HobbiesPage() {
   return (
     <main className="page pad">
       <h1 className="statement page-title">
-        Hobbies. <span className="grey">I enjoy design, art, guitar, photography, cooking and Korean tea ceremony.</span>
+        Hobbies. <span className="grey">I enjoy design, art, guitar, digital photography, cooking and drinking tea.</span>
       </h1>
 
       <nav className="hob-jump" aria-label="On this page">
