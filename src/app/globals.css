@@ -1334,7 +1334,7 @@ a {
 .cyl {
   position: relative;
   margin-top: clamp(40px, 5vw, 80px);
-  height: clamp(360px, 40vw, 600px);
+  height: clamp(420px, 48vw, 720px);
   cursor: grab;
 
   touch-action: pan-y;

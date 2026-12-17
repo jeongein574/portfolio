@@ -330,7 +330,6 @@ export const projects: Project[] = [
     slug: "opengym",
     tags: ["Product", "Operations", "Hardware"],
     color: "#cfd78c",
-    dot: "#700143",
     name: "OpenGym",
     what: "Live gym occupancy for CMU students.",
     context: "Business Technology Group, 2023–24, product manager",

@@ -183,8 +183,8 @@ export default function PhotoStrip({ photos: list }: { photos: Photo[] }) {
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
   }, []);
-  // on wide screens every photo goes around five times, which makes the drum much bigger
-  const photos = useMemo(() => (wide ? Array.from({ length: 5 }, () => list).flat() : list), [list, wide]);
+  // on wide screens every photo goes around three times, which makes the drum much bigger
+  const photos = useMemo(() => (wide ? Array.from({ length: 3 }, () => list).flat() : list), [list, wide]);
   const R = useMemo(() => photos.reduce((a, p) => a + (p.w / p.h) * H + GAP, 0) / (2 * Math.PI), [photos]);
 
   useEffect(() => {
