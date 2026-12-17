@@ -16,16 +16,19 @@ const lens = { value: 0.32 };
 // A fish-eye lens, done per vertex: points far from the centre of the frame
 // are pulled in, so straight edges bow and the middle of the drum bulges.
 function fisheye(m: THREE.Material) {
+  m.customProgramCacheKey = () => "fisheye";
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uLens = lens;
     shader.vertexShader = "uniform float uLens;\n" + shader.vertexShader;
     shader.vertexShader = shader.vertexShader.replace(
-      "#include project_vertex",
-      `#include project_vertex
+      "#include <project_vertex>",
+      `#include <project_vertex>
       {
         vec2 ndc = gl_Position.xy / gl_Position.w;
         float r2 = dot(ndc, ndc);
         ndc *= 1.0 / (1.0 + uLens * r2);
+        // and squeeze the height toward the sides, so the middle is tall and the ends are short
+        ndc.y *= 1.0 / (1.0 + uLens * 3.0 * ndc.x * ndc.x);
         gl_Position.xy = ndc * gl_Position.w;
       }`,
     );
@@ -38,6 +41,17 @@ function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null
   const group = useRef<THREE.Group>(null!);
   const textures = useTexture(photos.map((p) => `/photos/${p.file}`));
   const { gl } = useThree();
+
+  // materials made with the lens built in from the start
+  const mats = useMemo(
+    () =>
+      textures.map((t) => ({
+        front: fisheye(new THREE.MeshBasicMaterial({ map: t, side: THREE.FrontSide, toneMapped: false })),
+        back: fisheye(new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, color: "#3a3a3a", toneMapped: false })),
+      })),
+    [textures],
+  );
+  useEffect(() => () => mats.forEach((m) => (m.front.dispose(), m.back.dispose())), [mats]);
 
   const layout = useMemo(() => {
     const widths = photos.map((p) => (p.w / p.h) * H);
@@ -125,12 +139,12 @@ function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null
               }}
             >
               <cylinderGeometry args={[layout.R, layout.R, H, 48, 12, true, start, len]} />
-              <meshBasicMaterial ref={(m) => { if (m && !m.userData.fe) { fisheye(m); m.userData.fe = true; m.needsUpdate = true; } }} map={textures[i]} side={THREE.FrontSide} toneMapped={false} />
+              <primitive object={mats[i].front} attach="material" />
             </mesh>
             {/* inside, seen through the gaps on the far side: dimmed */}
             <mesh raycast={() => null}>
               <cylinderGeometry args={[layout.R * 0.999, layout.R * 0.999, H, 48, 12, true, start, len]} />
-              <meshBasicMaterial ref={(m) => { if (m && !m.userData.fe) { fisheye(m); m.userData.fe = true; m.needsUpdate = true; } }} map={textures[i]} side={THREE.BackSide} color="#3a3a3a" toneMapped={false} />
+              <primitive object={mats[i].back} attach="material" />
             </mesh>
           </group>
         );
@@ -147,9 +161,9 @@ function Rig({ R }: { R: number }) {
     const cam = camera as THREE.PerspectiveCamera;
     const aspect = size.width / size.height;
     // stand back by a set amount, then pick the lens so the drum's ends stay just outside the frame
-    lens.value = aspect < 1.4 ? 0.32 : 0.62;
+    lens.value = aspect < 1.4 ? 0.1 : 0.16;
     const dist = R * (aspect < 1.4 ? 1.55 : 1.3);
-    const tanH = R / (dist * 1.08 * (1 + lens.value * 0.8));
+    const tanH = R / (dist * 1.02 * (1 + lens.value));
     cam.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanH / aspect));
     cam.position.set(0, 0, dist);
     cam.lookAt(0, 0, 0);

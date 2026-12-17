@@ -286,6 +286,7 @@ export const groups: Group[] = [
 ];
 
 export type Project = {
+  dot?: string; // polka dot colour on the tile
   slug: string;
   name: string;
   what: string;
@@ -302,7 +303,8 @@ export const projects: Project[] = [
   {
     slug: "prefixcache",
     tags: ["Systems", "AI infrastructure", "Go"],
-    color: "#b2382a",
+    color: "#df653f",
+    dot: "#95dada",
     name: "PrefixCache",
     what: "A distributed, fault-tolerant KV-cache store for LLM serving.",
     context: "Team project on LLM serving",
@@ -315,7 +317,8 @@ export const projects: Project[] = [
   {
     slug: "raft",
     tags: ["Systems", "Fault tolerance", "Go"],
-    color: "#000000",
+    color: "#3a2f2b",
+    dot: "#df653f",
     name: "Raft",
     what: "The Raft consensus protocol, implemented from the paper.",
     context: "15-440 Distributed Systems, Fall 2026",
@@ -328,7 +331,8 @@ export const projects: Project[] = [
   {
     slug: "opengym",
     tags: ["Product", "Operations", "Hardware"],
-    color: "#4e5a2c",
+    color: "#cfd78c",
+    dot: "#700143",
     name: "OpenGym",
     what: "Live gym occupancy for CMU students.",
     context: "Business Technology Group, 2023–24, product manager",
@@ -344,7 +348,8 @@ export const projects: Project[] = [
   {
     slug: "sippin",
     tags: ["Web", "AI", "Django"],
-    color: "#6d2b1d",
+    color: "#700143",
+    dot: "#f9f6bd",
     name: "Sippin",
     what: "A café recommender for Pittsburgh.",
     context: "Team project on a café recommender",

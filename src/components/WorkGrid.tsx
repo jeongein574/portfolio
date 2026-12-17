@@ -33,7 +33,7 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
         {shown.map((p, i) => (
           <article key={p.slug} className={`work-item w${i % 4}`}>
             <Reveal className="work-media" >
-              <div className={`work-tile ${typeof p.visual === "object" ? "is-shot" : ""}`} style={{ background: p.color }}>
+              <div className={`work-tile ${typeof p.visual === "object" ? "is-shot" : ""}`} style={{ backgroundColor: p.color, ["--dot" as string]: p.dot }}>
                 {p.visual === "ring" && <HashRing />}
                 {p.visual === "raft" && <RaftLogs />}
                 {!p.visual && <MapPins />}

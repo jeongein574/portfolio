@@ -8,15 +8,21 @@
   --grey: #767773;
   --grey-2: #9b9c96;
   --pill: #ebebea;
-  /* palette: carmine red, salvia blue, madder brown, olive, mint sage, butter, lemon */
-  --red: #b2382a;
-  --pink: #d3d13f;
-  --blue: #9dbadb;
-  --green: #4e5a2c;
-  --brown: #6d2b1d;
-  --sage: #a8c7a2;
-  --butter: #e4d9a3;
-  --burgundy: #5a2a30;
+  /* palette: burnt coral, lagoon mist, espresso brown, butter, citron, royal purple */
+  --coral: #df653f;
+  --lagoon: #95dada;
+  --espresso: #3a2f2b;
+  --butter: #f9f6bd;
+  --citron: #cfd78c;
+  --purple: #700143;
+  /* older names, now pointing at the palette */
+  --red: var(--coral);
+  --pink: var(--butter);
+  --blue: var(--lagoon);
+  --green: var(--citron);
+  --brown: var(--purple);
+  --sage: var(--lagoon);
+  --burgundy: var(--purple);
   --accent: var(--red);
   --accent-soft: rgba(255, 255, 255, 0.35);
   --pad: clamp(16px, 2.6vw, 36px);
@@ -53,7 +59,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brown);
+  outline: 2px solid var(--purple);
   outline-offset: 3px;
 }
 
@@ -490,6 +496,10 @@ a {
   overflow: hidden;
 }
 .work-tile {
+  background-image: radial-gradient(circle, var(--dot, transparent) 0 5px, transparent 5.5px),
+    radial-gradient(circle, var(--dot, transparent) 0 5px, transparent 5.5px);
+  background-size: 46px 46px;
+  background-position: 8px 8px, 31px 31px;
   aspect-ratio: 4 / 3;
   display: grid;
   place-items: center;
@@ -696,15 +706,40 @@ a {
   color: #000;
 }
 .lab-card.c0 {
-  background: var(--pink);
+  background: var(--butter);
 }
 .lab-card.c1 {
   background: var(--surface);
   color: var(--ink);
 }
 .lab-card.c2 {
-  background: var(--brown);
-  color: #fff;
+  background: var(--purple);
+  color: var(--butter);
+}
+/* a strip of polka dots across the top of each lab card */
+.lab-card {
+  position: relative;
+}
+.lab-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 46px;
+  background-image: radial-gradient(circle, var(--dot) 0 4px, transparent 4.5px),
+    radial-gradient(circle, var(--dot) 0 4px, transparent 4.5px);
+  background-size: 34px 34px;
+  background-position: 6px 6px, 23px 23px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.lab-card.c0 {
+  --dot: var(--citron);
+}
+.lab-card.c1 {
+  --dot: var(--lagoon);
+}
+.lab-card.c2 {
+  --dot: var(--coral);
 }
 .lab-when {
   font-size: 12px;
@@ -782,18 +817,21 @@ a {
 .env {
   position: relative;
   --c: var(--surface);
-  --flap: #e6e6e3;
+  --flap: var(--lagoon);
+  --flap-dot: var(--espresso);
   --ink-c: var(--ink);
 }
 .env.k0 {
-  --c: var(--red);
-  --flap: #93291d;
-  --ink-c: #fff;
+  --c: var(--coral);
+  --flap: #c4512e;
+  --flap-dot: var(--lagoon);
+  --ink-c: var(--espresso);
 }
 .env.k1 {
-  --c: var(--green);
-  --flap: #3c461f;
-  --ink-c: #fff;
+  --c: var(--citron);
+  --flap: #b8c16f;
+  --flap-dot: var(--purple);
+  --ink-c: var(--purple);
 }
 .env-body {
   position: relative;
@@ -813,7 +851,12 @@ a {
   position: absolute;
   inset: 0 0 auto 0;
   height: clamp(80px, 7vw, 108px);
-  background: var(--flap);
+  background-color: var(--flap);
+  /* polka dots on the flap */
+  background-image: radial-gradient(circle, var(--flap-dot) 0 4px, transparent 4.5px),
+    radial-gradient(circle, var(--flap-dot) 0 4px, transparent 4.5px);
+  background-size: 30px 30px;
+  background-position: 4px 4px, 19px 19px;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top;
   transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1);
@@ -1292,9 +1335,7 @@ a {
   margin-top: clamp(40px, 5vw, 80px);
   height: clamp(360px, 40vw, 600px);
   cursor: grab;
-  /* the drum fades into the black at both sides */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+
   touch-action: pan-y;
 }
 .cyl:active {
@@ -2057,6 +2098,9 @@ details[open] .toggle::after {
   }
   .about-portrait {
     width: 70%;
+  }
+  .star-text {
+    margin-top: 150px;
   }
   .tl-sticky {
     height: 40vh;
