@@ -4,9 +4,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      { source: "/experience", destination: "/#experience", permanent: false },
-      { source: "/research", destination: "/#labs", permanent: false },
-      { source: "/cmu", destination: "/#campus", permanent: false },
+      { source: "/experience", destination: "/work#experience", permanent: false },
+      { source: "/research", destination: "/work#labs", permanent: false },
+      { source: "/cmu", destination: "/work#campus", permanent: false },
       { source: "/travel", destination: "/hobbies#travel", permanent: false },
       { source: "/travel/gallery", destination: "/hobbies#photos", permanent: false },
     ];

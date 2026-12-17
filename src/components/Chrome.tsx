@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 import { usePathname } from "next/navigation";
 import { site } from "@/content";
 
@@ -9,7 +10,7 @@ export function Logo({ className = "", word = false }: { className?: string; wor
 }
 
 const links = [
-  { label: "Work", href: "/" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Hobbies", href: "/hobbies" },
 ];
@@ -24,7 +25,7 @@ export function Nav() {
       <nav aria-label="Main">
         <ul>
           {links.map((l) => {
-            const active = l.href === "/" ? path === "/" : path.startsWith(l.href);
+            const active = path.startsWith(l.href);
             return (
               <li key={l.href}>
                 <Link href={l.href} className={active ? "is-active" : ""} aria-current={active ? "page" : undefined}>
@@ -35,12 +36,17 @@ export function Nav() {
           })}
         </ul>
       </nav>
-      <a className="nav-contact" href={`mailto:${site.email}`}>Contact</a>
+      <div className="nav-end">
+        <ThemeToggle />
+        <a className="nav-contact" href={`mailto:${site.email}`}>Contact</a>
+      </div>
     </header>
   );
 }
 
 export function Footer() {
+  const path = usePathname();
+  if (path === "/") return null; // the laptop page has no footer
   return (
     <footer id="contact" className="footer">
       <div className="footer-cols">
@@ -54,7 +60,6 @@ export function Footer() {
         </ul>
         <ul>
           <li>Pittsburgh, PA</li>
-          <li className="grey">New York, NY from 2027</li>
         </ul>
       </div>
       <Logo word className="footer-word" />

@@ -64,3 +64,15 @@ The "Where I've lived" timeline comes from `about.places` in `src/content.ts`. A
 ## Fonts
 
 Inter Tight, self-hosted in `src/fonts` (SIL Open Font License).
+
+## Instagram photos on the Hobbies page
+
+The Hobbies page shows the 3 newest posts from @catraisonne. To make it update on its own:
+
+1. In the Instagram app, switch @catraisonne to a professional (Creator) account. It's free and stays public.
+2. Go to developers.facebook.com, create an app, and add the "Instagram" product (Instagram API with Instagram login).
+3. Under API setup, add @catraisonne and click "Generate token". Copy the token.
+4. In Vercel → the portfolio project → Settings → Environment Variables, add `INSTAGRAM_TOKEN` with that token, and `CRON_SECRET` with any random text. Redeploy.
+
+New posts then appear within an hour. A weekly job (`vercel.json`) refreshes the token so it doesn't expire.
+Without a token, the page shows the posts listed in `src/photos.ts`.

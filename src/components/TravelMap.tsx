@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { site } from "@/content";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Country } from "@/travel";
 
 export type MapShape = { id: string; d: string };
 export type MapPin = { name: string; x: number; y: number; region: string };
+type Box = [number, number, number, number];
 
 type Props = {
   width: number;
@@ -15,29 +15,166 @@ type Props = {
   visited: string[];
   pins: MapPin[];
   countries: Country[];
-  regions: Record<string, [number, number, number, number]>;
+  regions: Record<string, Box>;
 };
 
+const MIN_W = 70; // most zoomed-in view width, in map units
+
 export default function TravelMap({ width, height, shapes, visited, pins, countries, regions }: Props) {
-  const [region, setRegion] = useState("World");
-  const vb = regions[region] ?? [0, 0, width, height];
-  const pinScale = (vb[2] / width) * 1.1; // pins shrink with the zoom so neighbours don't overlap
-  const regionOf = (name: string) => pins.find((p) => p.name === name)?.region ?? "World";
+  const aspect = width / height;
+  const world: Box = [0, 0, width, height];
+
+  // keep every view the map's shape, centred on the requested box, inside the map
+  const fit = useCallback(
+    (b: Box): Box => {
+      let [x, y, w, h] = b;
+      if (w / h > aspect) h = w / aspect;
+      else w = h * aspect;
+      w = Math.min(width, Math.max(MIN_W, w));
+      h = w / aspect;
+      const cx = b[0] + b[2] / 2;
+      const cy = b[1] + b[3] / 2;
+      x = Math.min(width - w, Math.max(0, cx - w / 2));
+      y = Math.min(height - h, Math.max(0, cy - h / 2));
+      return [x, y, w, h];
+    },
+    [aspect, width, height],
+  );
+
+  const [vb, setVb] = useState<Box>(world);
+  const vbRef = useRef<Box>(world);
+  const anim = useRef(0);
+  const svg = useRef<SVGSVGElement>(null);
+
+  const show = useCallback((b: Box, animate = true) => {
+    cancelAnimationFrame(anim.current);
+    const from = vbRef.current;
+    if (!animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      vbRef.current = b;
+      setVb(b);
+      return;
+    }
+    const t0 = performance.now();
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / 550);
+      const e = 1 - Math.pow(1 - k, 3);
+      const cur = from.map((v, i) => v + (b[i] - v) * e) as Box;
+      vbRef.current = cur;
+      setVb(cur);
+      if (k < 1) anim.current = requestAnimationFrame(step);
+    };
+    anim.current = requestAnimationFrame(step);
+  }, []);
+
+  const zoomAt = useCallback(
+    (factor: number, px?: number, py?: number, animate = true) => {
+      const [x, y, w, h] = vbRef.current;
+      const cx = px ?? x + w / 2;
+      const cy = py ?? y + h / 2;
+      const nw = Math.min(width, Math.max(MIN_W, w * factor));
+      const nh = nw / aspect;
+      // keep the point under the cursor in place
+      const nx = cx - ((cx - x) / w) * nw;
+      const ny = cy - ((cy - y) / h) * nh;
+      show(fit([nx, ny, nw, nh]), animate);
+    },
+    [aspect, width, fit, show],
+  );
+
+  const toMap = (clientX: number, clientY: number) => {
+    const el = svg.current!;
+    const r = el.getBoundingClientRect();
+    const [x, y, w, h] = vbRef.current;
+    return [x + ((clientX - r.left) / r.width) * w, y + ((clientY - r.top) / r.height) * h];
+  };
+
+  // pinch on a trackpad (ctrl + wheel) or ctrl/cmd + scroll zooms; plain scrolling still scrolls the page
+  useEffect(() => {
+    const el = svg.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const [mx, my] = toMap(e.clientX, e.clientY);
+      zoomAt(Math.exp(e.deltaY * 0.01), mx, my, false);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  });
+
+  // drag to move
+  const drag = useRef<{ x: number; y: number; vb: Box; moved: boolean } | null>(null);
+  const onPointerDown = (e: React.PointerEvent) => {
+    drag.current = { x: e.clientX, y: e.clientY, vb: vbRef.current, moved: false };
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d || !svg.current) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!d.moved && Math.hypot(dx, dy) < 4) return;
+    if (!d.moved) svg.current.setPointerCapture(e.pointerId);
+    d.moved = true;
+    const r = svg.current.getBoundingClientRect();
+    const [x, y, w, h] = d.vb;
+    const nb = fit([x - (dx / r.width) * w, y - (dy / r.height) * h, w, h]);
+    cancelAnimationFrame(anim.current);
+    vbRef.current = nb;
+    setVb(nb);
+  };
+  const onPointerUp = () => {
+    setTimeout(() => (drag.current = null), 0);
+  };
+
+  const zoomed = vb[2] < width * 0.7;
+  const regionNow =
+    Object.keys(regions).find((r) => {
+      const t = fit(regions[r]);
+      return Math.abs(t[0] - vb[0]) < 2 && Math.abs(t[2] - vb[2]) < 2;
+    }) ?? null;
+  const pinScale = (vb[2] / width) * 1.1;
+
   const [active, setActive] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
   const current = countries.find((c) => c.name === (pinned ?? active));
+  const focus = (name: string) => {
+    const p = pins.find((q) => q.name === name);
+    if (p) show(fit([p.x - 60, p.y - 30, 120, 60]));
+    setPinned(name);
+  };
 
   return (
     <div className="travel">
       <div className="travel-map">
-        <div className="travel-regions" role="group" aria-label="Zoom the map">
-          {Object.keys(regions).map((r) => (
-            <button key={r} className={r === region ? "is-on" : ""} aria-pressed={r === region} onClick={() => setRegion(r)}>
-              {r}
-            </button>
-          ))}
+        <div className="travel-tools">
+          <div className="travel-regions" role="group" aria-label="Jump to a region">
+            {Object.keys(regions).map((r) => (
+              <button key={r} className={r === regionNow ? "is-on" : ""} aria-pressed={r === regionNow} onClick={() => show(fit(regions[r]))}>
+                {r}
+              </button>
+            ))}
+          </div>
+          <div className="travel-zoom" role="group" aria-label="Zoom">
+            <button onClick={() => zoomAt(0.6)} aria-label="Zoom in">+</button>
+            <button onClick={() => zoomAt(1 / 0.6)} aria-label="Zoom out">−</button>
+          </div>
         </div>
-        <svg viewBox={vb.join(" ")} style={{ aspectRatio: `${width} / ${height}` }} preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map with a pin on each country I have visited">
+        <svg
+          ref={svg}
+          viewBox={vb.join(" ")}
+          style={{ aspectRatio: `${width} / ${height}` }}
+          role="img"
+          aria-label="World map with a pin on each country I have visited"
+          className="travel-svg"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          onDoubleClick={(e) => {
+            const [mx, my] = toMap(e.clientX, e.clientY);
+            zoomAt(0.5, mx, my);
+          }}
+        >
           <g>
             {shapes.map((s) => (
               <path key={s.id} d={s.d} className={visited.includes(s.id) ? "land visited" : "land"} />
@@ -45,12 +182,12 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
           </g>
           {pins.map((p) => {
             const on = (pinned ?? active) === p.name;
-            const world = region === "World";
-            // In the world view crowded areas (Europe) are dots that zoom in when clicked.
-            const crowded = world && p.region !== "World" && pins.filter((q) => q.region === p.region).length > 3;
+            // zoomed out, crowded areas (Europe) are dots that zoom in when clicked
+            const crowded = !zoomed && p.region !== "World" && pins.filter((q) => q.region === p.region).length > 3;
             const choose = () => {
+              if (drag.current?.moved) return;
               if (crowded) {
-                setRegion(p.region);
+                show(fit(regions[p.region]));
                 setPinned(p.name);
               } else setPinned((cur) => (cur === p.name ? null : p.name));
             };
@@ -61,7 +198,7 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
                 transform={`translate(${p.x} ${p.y})`}
                 tabIndex={0}
                 role="button"
-                aria-label={crowded ? `${p.name}: zoom to ${p.region}` : `${p.name}: show photos`}
+                aria-label={p.name}
                 aria-pressed={pinned === p.name}
                 onMouseEnter={() => setActive(p.name)}
                 onMouseLeave={() => setActive(null)}
@@ -75,7 +212,7 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
                   }
                 }}
               >
-                {world ? (
+                {!zoomed ? (
                   <>
                     <circle r={8} className="pin-hit" />
                     <circle r={on ? 4.2 : 3.2} className="pin-dot-world" />
@@ -97,7 +234,7 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
         {current ? (
           <>
             <h2>{current.name}</h2>
-            {current.photos.length > 0 ? (
+            {current.photos.length > 0 && (
               <ul className="travel-thumbs">
                 {current.photos.map((ph) => (
                   <li key={ph.src}>
@@ -108,8 +245,6 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="travel-empty">No photos yet.</p>
             )}
             {pinned && (
               <button className="travel-clear" onClick={() => setPinned(null)}>
@@ -121,21 +256,11 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
           <ul className="travel-chips">
             {countries.map((c) => (
               <li key={c.name}>
-                <button
-                  onClick={() => {
-                    setRegion(regionOf(c.name));
-                    setPinned(c.name);
-                  }}
-                >
-                  {c.name}
-                </button>
+                <button onClick={() => focus(c.name)}>{c.name}</button>
               </li>
             ))}
           </ul>
         )}
-        <a href={site.instagram} target="_blank" rel="noreferrer" className="travel-gallery-link">
-          Instagram
-        </a>
       </aside>
     </div>
   );

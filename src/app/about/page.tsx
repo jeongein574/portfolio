@@ -1,29 +1,25 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { about, site } from "@/content";
-import { Reveal } from "@/components/Motion";
 import Timeline from "@/components/Timeline";
+import { placeOutlines } from "@/lib/countryOutlines";
 
 export const metadata: Metadata = { title: "About | Ein Jeong" };
 
 export default function AboutPage() {
+  const outlines = placeOutlines(about.places);
   return (
     <main className="page dark about-page">
-      <div className="pad">
-        <h1 className="statement about-statement">
-          <span className="about-name">Ein Jeong</span>
-          <span className="about-inline" aria-hidden="true">
-            <Image src="/img/portrait.jpg" alt="" width={1100} height={1650} sizes="140px" />
-          </span>{" "}
-          {about.paragraphs[0]} <span className="grey">{about.paragraphs[1]}</span>
-        </h1>
-
-        <Reveal className="about-photo">
-          <Image src="/img/desk.jpg" alt="Ein working at a desk with notes and a laptop" width={1400} height={1120} sizes="(max-width: 760px) 100vw, 40vw" />
-        </Reveal>
+      <div className="pad about-hero">
+        <figure className="about-portrait">
+          <Image src="/img/portrait.jpg" alt="Portrait of Ein Jeong" width={1100} height={1650} priority sizes="(max-width: 760px) 70vw, 30vw" />
+        </figure>
+        <div>
+          <h1 className="statement about-statement">
+            Ein Jeong. {about.paragraphs[0]} <span className="grey">{about.paragraphs[1]}</span>
+          </h1>
+        </div>
       </div>
-
-      <Timeline places={about.places} />
 
       <div className="pad">
         <div className="info-grid about-info">
@@ -65,6 +61,8 @@ export default function AboutPage() {
           </div>
         </div>
       </div>
+
+      <Timeline places={about.places} outlines={outlines} />
     </main>
   );
 }

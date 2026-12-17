@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { stickers } from "@/content";
 import type { SceneApi } from "./LaptopScene";
@@ -91,6 +92,10 @@ export default function Hero() {
   const [pinned, setPinned] = useState<Anchor | null>(null);
   const [exploring, setExploring] = useState(false);
   const coarse = useCoarsePointer();
+  const router = useRouter();
+  useEffect(() => {
+    router.prefetch("/work");
+  }, [router]);
   const [flicker, setFlicker] = useState<"idle" | "playing" | "done">("idle");
 
   useEffect(() => {
@@ -126,22 +131,21 @@ export default function Hero() {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) {
         setFlicker("done");
+        router.push("/work");
         return;
       }
-      window.__ejIntroPending = true;
       setFlicker("playing");
     }
     if (p < 0.5 && flicker === "done") setFlicker("idle");
-  }, [p, flicker]);
+  }, [p, flicker, router]);
 
-  const prepareSite = useCallback(() => {
-    const site = document.getElementById("site");
-    if (site) window.scrollTo({ top: site.offsetTop, behavior: "instant" as ScrollBehavior });
-  }, []);
+  // After the flicker the screen is black: go to the Work page, which closes the black onto the video.
   const finishFlicker = useCallback(() => {
-    window.__ejIntroPending = false;
-    setFlicker("done");
-  }, []);
+    try {
+      sessionStorage.setItem("ej-intro", "1");
+    } catch {}
+    router.push("/work");
+  }, [router]);
 
   // Scroll progress through the tall hero wrapper drives the lid, camera and screen video.
   useEffect(() => {
@@ -241,7 +245,7 @@ export default function Hero() {
         {bubble && <StickerBubble key={bubble.id + (pinned ? "-pin" : "")} anchor={bubble} pinned={!!pinned} onClose={() => setPinned(null)} />}
 
         <div className="hero3d-fade" style={{ opacity: Math.max(0, (p - 0.86) / 0.12) }} aria-hidden="true" />
-        {flicker === "playing" && <LogoFlicker onPrepare={prepareSite} onDone={finishFlicker} />}
+        {flicker === "playing" && <LogoFlicker onDone={finishFlicker} />}
       </div>
     </div>
   );

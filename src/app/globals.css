@@ -15,6 +15,25 @@
   --accent: var(--red);
   --accent-soft: rgba(255, 255, 255, 0.35);
   --pad: clamp(16px, 2.6vw, 36px);
+  --surface: #fff; /* cards, bubbles, panels */
+  --block: #000; /* solid black sections */
+  --shadow: rgba(0, 0, 0, 0.16);
+  --map-sea: #efefed;
+  --map-land: #e2e2df;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  --paper: #121212;
+  --ink: #f2f2f0;
+  --grey: #8d8e89;
+  --grey-2: #6c6d68;
+  --pill: #262626;
+  --surface: #1e1e1e;
+  --block: #000;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --map-sea: #1a1a1a;
+  --map-land: #333331;
+  color-scheme: dark;
 }
 
 html {
@@ -56,7 +75,7 @@ a {
 }
 
 .dark {
-  background: var(--ink);
+  background: var(--block);
   color: #fff;
 }
 .dark .grey {
@@ -118,6 +137,41 @@ a {
 .nav-contact:hover {
   text-decoration: underline;
 }
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.theme-toggle .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.theme-toggle:hover {
+  text-decoration: underline;
+}
+.theme-toggle:focus-visible,
+.nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+html.theme-anim body,
+html.theme-anim body * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
 
 /* ---------- logo flicker (after the laptop opens) ---------- */
 
@@ -144,7 +198,13 @@ a {
   background: #000;
   color: transparent;
 }
-.flicker.is-shrinking {
+.intro-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #000;
+}
+.intro-cover.is-shrinking {
   transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
@@ -192,7 +252,8 @@ a {
   padding: 0 12px;
   border: 0;
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -200,8 +261,8 @@ a {
 .hero3d-tools button:hover,
 .hero3d-tools button[aria-pressed="true"],
 .hero3d-tools .primary {
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
 }
 .hero3d-fade {
   position: absolute;
@@ -215,10 +276,11 @@ a {
   position: fixed;
   z-index: 30;
   width: min(320px, calc(100vw - 24px));
-  background: #fff;
+  background: var(--surface);
+  color: var(--ink);
   border-radius: 24px;
   padding: 18px 20px 16px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 16px 40px var(--shadow);
   pointer-events: none;
   opacity: 0;
   transform: scale(0.92);
@@ -243,7 +305,7 @@ a {
   top: calc(var(--tail-y) - 9px);
   width: 18px;
   height: 18px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 3px;
   transform: rotate(45deg);
 }
@@ -291,8 +353,8 @@ a {
   margin-top: 14px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
   font-size: 13px;
   font-weight: 500;
 }
@@ -687,7 +749,8 @@ a {
   background: var(--pink);
 }
 .lab-card.c1 {
-  background: #fff;
+  background: var(--surface);
+  color: var(--ink);
 }
 .lab-card.c2 {
   background: var(--blue);
@@ -697,7 +760,7 @@ a {
   font-size: 12px;
 }
 .lab-card h3 {
-  margin-top: auto;
+  margin-top: 8px;
   font-size: clamp(24px, 2.4vw, 34px);
   line-height: 0.95;
   letter-spacing: -0.035em;
@@ -708,10 +771,16 @@ a {
   font-size: 13px;
   font-weight: 500;
 }
+.lab-pi {
+  margin-top: 6px;
+  font-size: 13px;
+  opacity: 0.75;
+}
 .lab-points {
   display: grid;
   gap: 4px;
-  margin-top: 8px;
+  margin-top: auto;
+  padding-top: 24px;
   font-size: 13px;
   opacity: 0.8;
 }
@@ -736,7 +805,7 @@ a {
   min-height: clamp(280px, 27vw, 380px);
   padding: 20px;
   border-radius: 4px;
-  background: #fff;
+  background: var(--surface);
 }
 .campus-card.k0 {
   background: var(--red);
@@ -747,7 +816,7 @@ a {
   color: #fff;
 }
 .campus-card h3 {
-  margin-top: auto;
+  margin-top: 8px;
   font-size: clamp(24px, 2.4vw, 34px);
   line-height: 0.95;
   letter-spacing: -0.035em;
@@ -786,6 +855,84 @@ a {
 .tl-h {
   margin-bottom: clamp(32px, 4vw, 56px);
 }
+.tl-bar {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 28px;
+  height: 34px;
+}
+.tl-bar span {
+  position: relative;
+  background: #1c1c1c;
+  transition: background 0.4s;
+}
+.tl-bar span.is-past {
+  background: #3a3a3a;
+}
+.tl-bar span.is-on {
+  background: var(--red);
+}
+.tl-bar em {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  font-style: normal;
+  font-size: 11px;
+  color: #fff;
+  opacity: 0.8;
+}
+.tl-bar-end {
+  display: none;
+}
+.tl-outline {
+  position: absolute;
+  inset: 8% 4% 8% 0;
+  width: 100%;
+  height: 84%;
+  animation: tl-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tl-outline path {
+  fill: #1a1a1a;
+  stroke: #3d3d3d;
+  stroke-width: 1;
+}
+.tl-pin {
+  fill: var(--red);
+}
+.tl-pulse {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tl-pulse 1.8s ease-out infinite;
+}
+@keyframes tl-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+.tl-text {
+  position: relative;
+  display: grid;
+  animation: tl-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tl-meta {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--grey);
+}
+.tl-years {
+  font-size: 13px;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+}
 .tl-grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -801,6 +948,9 @@ a {
   justify-content: center;
   overflow: hidden;
 }
+.timeline {
+  padding-bottom: clamp(60px, 8vw, 120px);
+}
 .tl-count {
   font-size: 13px;
   color: var(--grey);
@@ -811,7 +961,6 @@ a {
   line-height: 0.88;
   letter-spacing: -0.05em;
   font-weight: 450;
-  animation: tl-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 @keyframes tl-in {
   from {
@@ -895,7 +1044,7 @@ a {
 }
 .travel-chips button:hover {
   background: var(--blue);
-  color: #fff;
+  color: var(--paper);
 }
 .music-years {
   position: relative;
@@ -927,6 +1076,43 @@ a {
   gap: 20px;
 }
 .insta-link {
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pad);
+}
+.insta-thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.3s;
+}
+.insta-thumb:hover img {
+  filter: brightness(0.9);
+}
+.insta-embed {
+  width: 100%;
+  aspect-ratio: 4 / 5.6;
+  border: 0;
+  background: #fff;
+  border-radius: 4px;
+}
+.insta-date {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--grey);
+}
+.insta-more {
+  display: inline-block;
+  margin-top: 24px;
   font-size: 14px;
   font-weight: 500;
   text-decoration: underline;
@@ -970,8 +1156,8 @@ a {
   font-size: 12px;
 }
 .hob-jump a:hover {
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
 }
 .hob-sec {
   margin-top: clamp(90px, 11vw, 160px);
@@ -1055,8 +1241,8 @@ a {
   border-radius: 999px;
 }
 .insta:hover .insta-cta {
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 /* ---------- information blocks (black, like a studio info page) ---------- */
@@ -1269,8 +1455,22 @@ details[open] .toggle::after {
 .about-page {
   padding-bottom: clamp(80px, 10vw, 150px);
 }
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--pad);
+  align-items: end;
+}
+.about-portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  display: block;
+}
 .about-statement {
-  max-width: 28em;
+  max-width: 20em;
 }
 .about-name {
   display: block;
@@ -1299,7 +1499,7 @@ details[open] .toggle::after {
   display: block;
 }
 .about-info {
-  margin-top: clamp(80px, 10vw, 140px);
+  margin-top: clamp(64px, 8vw, 110px);
   grid-template-columns: minmax(0, 3fr) repeat(5, minmax(0, 2fr));
 }
 .about-info .statement-h {
@@ -1314,10 +1514,41 @@ details[open] .toggle::after {
   gap: var(--pad);
   align-items: start;
 }
-.travel-regions {
+.travel-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.travel-regions,
+.travel-zoom {
   display: flex;
   gap: 4px;
-  margin-bottom: 12px;
+}
+.travel-zoom button {
+  width: 28px;
+  height: 26px;
+  background: var(--pill);
+  border: 0;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.travel-zoom button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.travel-svg {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  background: var(--map-sea);
+  border-radius: 4px;
+}
+.travel-svg:active {
+  cursor: grabbing;
 }
 .travel-regions button,
 .gallery-jump a {
@@ -1332,8 +1563,8 @@ details[open] .toggle::after {
 .travel-regions button.is-on,
 .travel-regions button:hover,
 .gallery-jump a:hover {
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
 }
 .travel-map svg {
   width: 100%;
@@ -1341,7 +1572,7 @@ details[open] .toggle::after {
   display: block;
 }
 .land {
-  fill: #e2e2df;
+  fill: var(--map-land);
   stroke: var(--paper);
   stroke-width: 0.4;
 }
@@ -1354,7 +1585,7 @@ details[open] .toggle::after {
 }
 .pin path {
   fill: var(--red);
-  stroke: #fff;
+  stroke: var(--paper);
   stroke-width: 1.5;
 }
 .pin-hit {
@@ -1362,26 +1593,26 @@ details[open] .toggle::after {
 }
 .pin-dot-world {
   fill: var(--red);
-  stroke: #fff;
+  stroke: var(--paper);
   stroke-width: 1;
 }
 .pin:hover .pin-dot-world,
 .pin:focus-visible .pin-dot-world,
 .pin.is-on .pin-dot-world {
-  fill: #000;
+  fill: var(--ink);
 }
 .pin-dot {
-  fill: #fff;
+  fill: var(--paper);
 }
 .pin:hover path,
 .pin:focus-visible path,
 .pin.is-on path {
-  fill: #000;
+  fill: var(--ink);
 }
 .travel-panel {
   position: sticky;
   top: 72px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 20px;
   padding: 20px;
 }
@@ -1537,8 +1768,12 @@ details[open] .toggle::after {
   .top-media {
     padding: 0;
   }
-  .tl-grid {
+  .tl-grid,
+  .about-hero {
     grid-template-columns: 1fr;
+  }
+  .about-portrait {
+    width: 70%;
   }
   .tl-sticky {
     height: 40vh;
@@ -1549,7 +1784,44 @@ details[open] .toggle::after {
   .tl-list {
     padding-block: 10vh 30vh;
   }
-  .floaty {
+  .insta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pad);
+}
+.insta-thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.3s;
+}
+.insta-thumb:hover img {
+  filter: brightness(0.9);
+}
+.insta-embed {
+  width: 100%;
+  aspect-ratio: 4 / 5.6;
+  border: 0;
+  background: #fff;
+  border-radius: 4px;
+}
+.insta-date {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--grey);
+}
+.insta-more {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.floaty {
     height: auto !important;
     columns: 2;
     column-gap: 10px;
@@ -1562,6 +1834,9 @@ details[open] .toggle::after {
     transform: none !important;
     break-inside: avoid;
     margin-bottom: 10px;
+  }
+  .insta-grid {
+    grid-template-columns: 1fr;
   }
   .sec-head,
   .campus-cards,

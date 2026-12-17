@@ -21,7 +21,7 @@ export const site = {
 export const intro = {
   statement: "I work where AI, security and operations meet.",
   detail:
-    "I study how language models leak and misbehave, and how the teams behind them keep that in check. Senior at Carnegie Mellon in Business Administration and Computer Science, graduating May 2027.",
+    "I study how language models leak and misbehave, and how the teams behind them keep that in check. Senior at Carnegie Mellon in Business Administration and Computer Science, graduating in 2027.",
   now: "Joining Surge AI in New York as a Product Operations Manager after graduation. Until then, researching LLM elicitation and steering at CMU CyLab.",
 };
 
@@ -53,9 +53,9 @@ export const stickers: Sticker[] = [
     size: 0.95,
     rot: -8,
     title: "Carnegie Mellon University",
-    subtitle: "B.S. Business Administration + Computer Science, May 2027",
+    subtitle: "BS in Business Administration, Computer Science, 2023 – 2027",
     lines: ["Alpha Kappa Psi, President", "Business Technology Group", "American Marketing Association"],
-    link: { label: "See my CMU activities", href: "/#campus" },
+    link: { label: "See my CMU activities", href: "/work#campus" },
   },
   {
     id: "kpmg",
@@ -68,7 +68,7 @@ export const stickers: Sticker[] = [
     title: "KPMG",
     subtitle: "Cyber Security Consulting Intern, Summer 2026",
     lines: ["Compliance reviews and data center audits."],
-    link: { label: "See my experience", href: "/#experience" },
+    link: { label: "See my experience", href: "/work#experience" },
   },
   {
     id: "kis",
@@ -81,7 +81,7 @@ export const stickers: Sticker[] = [
     title: "Korea Investment & Securities",
     subtitle: "Quantitative Research Analyst, 2025",
     lines: ["Measured the return on AI adoption."],
-    link: { label: "See my experience", href: "/#experience" },
+    link: { label: "See my experience", href: "/work#experience" },
   },
   {
     id: "labs",
@@ -94,7 +94,7 @@ export const stickers: Sticker[] = [
     title: "Research labs",
     subtitle: "From attacking language models to steering them",
     lines: ["CyLab, CMU", "Computer Systems Lab, CMU", "Information System Security Lab, KU"],
-    link: { label: "See my research", href: "/#labs" },
+    link: { label: "See my research", href: "/work#labs" },
   },
   {
     id: "music",
@@ -107,7 +107,7 @@ export const stickers: Sticker[] = [
     title: "Piano + violin",
     subtitle: "Playing both for over ten years",
     lines: ["I also listen to a lot of jazz."],
-    link: { label: "My hobbies", href: "/hobbies#music" },
+    link: { label: "About me", href: "/about" },
   },
   {
     id: "travel",
@@ -162,6 +162,7 @@ export type Role = {
   org: string;
   orgHref?: string;
   school?: string; // shown small next to a lab's name
+  pi?: string; // lab lead
   place: string;
   points: string[];
   link?: { label: string; href: string };
@@ -212,17 +213,19 @@ export const groups: Group[] = [
         title: "Undergraduate Researcher",
         org: "CyLab",
         school: "CMU",
+        pi: "Prof. Sarah Scheffler",
         orgHref: "https://www.cylab.cmu.edu/",
         place: "Pittsburgh",
-        points: ["LLM elicitation and steering."],
+        points: ["Eliciting what language models know.", "Steering how they behave."],
       },
       {
         when: "May – Jun 2025",
         title: "Data Researcher",
         org: "Computer Systems Lab",
         school: "CMU",
+        pi: "Prof. Brian Railing",
         place: "Pittsburgh",
-        points: ["Analyzed 170,000+ exam records from 15-213."],
+        points: ["Analyzed 170,000+ exam records from 15-213.", "Found where extra study time stops raising scores."],
         link: { label: "Read the report", href: "/computer-systems-research.pdf" },
       },
       {
@@ -230,9 +233,10 @@ export const groups: Group[] = [
         title: "Security Research Intern",
         org: "Information System Security Lab",
         school: "KU",
+        pi: "Prof. Junbeom Hur",
         orgHref: "https://issl.korea.ac.kr/",
         place: "Seoul",
-        points: ["LLM jailbreaks and backdoor attacks."],
+        points: ["Studied jailbreak methods for language models.", "Built backdoor attacks for federated unlearning."],
       },
     ],
   },
@@ -335,26 +339,27 @@ export const projects: Project[] = [
 
 export const about = {
   paragraphs: [
-    "I grew up in South Korea and have studied in several countries, which is part of why I like translating between the people who build systems and the people who decide what to do about them.",
-    "I came to security through research: jailbreaks and backdoors at Korea University’s security lab, then compliance and audits at KPMG, where the question was always what a technical gap means for the client. Now I’m studying how to elicit and steer language models at CyLab, and next I’ll be running product operations at Surge AI.",
-    "Off the clock I play piano and violin, listen to a lot of jazz, play tennis, swim and take photos.",
+    "I’m a senior at Carnegie Mellon studying Business Administration and Computer Science.",
+    "I got into security through research, jailbreaking language models at Korea University, then audited cloud infrastructure at KPMG. Now I study how to elicit and steer language models at CyLab, and after graduation I’m joining Surge AI in New York.",
   ],
+
   education: {
     school: "Carnegie Mellon University",
-    degree: "B.S. Business Administration, additional major in Computer Science",
-    when: "2023 – May 2027",
+    degree: "BS in Business Administration, Computer Science",
+    when: "2023 – 2027",
   },
   tools: [
     { group: "Code", items: "Go, Python, C, SQL, R, Django, React" },
-    { group: "Languages", items: "English, Korean, Spanish (intermediate)" },
+    { group: "Languages", items: "English, Korean, Spanish" },
   ],
-  hobbies: ["Piano", "Violin", "Listening to jazz", "Tennis", "Swimming", "Photography", "Travel"],
-  // Where I've lived, in order. Add years in "when" if you like.
+  hobbies: ["Piano", "Violin", "Jazz", "Tennis", "Swimming", "Photography", "Travel"],
+  // Where I've lived, in order.
   places: [
-    { place: "Seoul", country: "South Korea", when: "", note: "" },
-    { place: "Netherlands", country: "", when: "", note: "" },
-    { place: "Jeju", country: "South Korea", when: "", note: "" },
-    { place: "Pittsburgh", country: "United States", when: "2023 – 2027", note: "Carnegie Mellon" },
-    { place: "New York", country: "United States", when: "From 2027", note: "Surge AI" },
-  ],
+    { place: "Seoul", country: "South Korea", iso: "410", lat: 37.57, lon: 126.98, from: 2005, to: 2017, note: "" },
+    { place: "Wassenaar", country: "Netherlands", iso: "528", lat: 52.14, lon: 4.4, from: 2017, to: 2021, note: "" },
+    { place: "Jeju", country: "South Korea", iso: "410", lat: 33.5, lon: 126.53, from: 2021, to: 2023, note: "" },
+    { place: "Pittsburgh", country: "United States", iso: "840", lat: 40.44, lon: -79.99, from: 2023, to: 2027, note: "Carnegie Mellon" },
+    { place: "New York", country: "United States", iso: "840", lat: 40.71, lon: -74.0, from: 2027, to: null, note: "Surge AI" },
+  ] as { place: string; country: string; iso: string; lat: number; lon: number; from: number; to: number | null; note: string }[],
+
 };

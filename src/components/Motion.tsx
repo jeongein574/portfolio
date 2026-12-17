@@ -84,44 +84,21 @@ export function HeroVideo() {
   );
 }
 
-/** After the laptop opens: the EJ mark flickers black and white, the screen goes black,
- *  then the black screen closes down onto the video's frame and the film plays. */
-export function LogoFlicker({ onPrepare, onDone }: { onPrepare: () => void; onDone: () => void }) {
+/** After the laptop opens: the EJ mark flickers black and white, then the screen goes black. */
+export function LogoFlicker({ onDone }: { onDone: () => void }) {
   const [step, setStep] = useState(0);
-  const [inset, setInset] = useState<string | null>(null);
   useEffect(() => {
     const at = (ms: number, fn: () => void) => setTimeout(fn, ms);
     const ids = [
-      // hard black/white flicker
       ...[110, 200, 300, 380, 470].map((t, i) => at(t, () => setStep(i + 1))),
-      // logo gone, solid black
       at(560, () => setStep(6)),
-      // put the site in place behind the black, then shrink onto the video frame
-      at(780, () => {
-        onPrepare();
-        requestAnimationFrame(() => {
-          const v = document.querySelector("[data-hero-video]");
-          if (!v) return;
-          const r = v.getBoundingClientRect();
-          const vw = window.innerWidth;
-          const vh = window.innerHeight;
-          setInset(`${r.top}px ${vw - r.right}px ${vh - r.bottom}px ${r.left}px`);
-        });
-      }),
-      at(1580, () => {
-        window.dispatchEvent(new Event("ej:intro-play"));
-        onDone();
-      }),
+      at(760, onDone),
     ];
     return () => ids.forEach(clearTimeout);
-  }, [onPrepare, onDone]);
+  }, [onDone]);
   const phase = step >= 6 ? "black" : step % 2 === 0 ? "dark" : "light";
   return (
-    <div
-      className={`flicker is-${phase} ${inset ? "is-shrinking" : ""}`}
-      style={{ clipPath: `inset(${inset ?? "0px 0px 0px 0px"})` }}
-      aria-hidden="true"
-    >
+    <div className={`flicker is-${phase}`} aria-hidden="true">
       <span className="logo flicker-logo" />
     </div>
   );
