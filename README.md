@@ -1,18 +1,26 @@
-This is Ein's personal portfolio website built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.  
-This site showcases my projects, research experience, and background with smooth scroll animations and responsive design.
+# einjeong.com
 
-## Features
+Personal site of Ein Jeong. Next.js (App Router), TypeScript, Tailwind v4 for the reset, hand-written CSS for everything else. Deployed on Vercel.
 
-- **Responsive Design** — works on all screen sizes
-- **Framer Motion Animations** — smooth scroll and reveal transitions
-- **Dynamic Experience Timeline** — scroll-linked icons with progress animation
-- **SEO Optimized** — metadata configured for better visibility
-- **Dark Mode Support** — theme toggling using Tailwind’s dark class
+## Run locally
 
-## Tech Stack
+```bash
+npm install
+npm run dev
+```
 
-- **Framework:** [Next.js 14](https://nextjs.org)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS
-- **Animation:** Framer Motion
-- **Deployment:** Vercel / GitHub Pages
+Open http://localhost:3000.
+
+## Updating content
+
+Everything you read on the site lives in `src/content.ts`: work, projects, about, links. Edit that file; no component changes needed.
+
+- **Résumé:** put the PDF at `public/resume.pdf` and set `resume: "/resume.pdf"` in `src/content.ts`. The Résumé links appear automatically.
+- **Project images:** add to `public/img/` and set `visual: { src, alt }` on the project.
+- **Photos:** `public/img/portrait.jpg` (hero) and `public/img/desk.jpg` (about).
+
+## Design notes
+
+- One typeface: Bricolage Grotesque (variable, self-hosted in `src/fonts`, SIL OFL). Contrast comes from its width and optical-size axes.
+- Colors: white, black, cobalt `#2337E6`, cobalt mist `#E8EAFB`, grey `#5F6370`. Tokens are at the top of `src/app/globals.css`.
+- The hero name is sized to fill the content width exactly (`font-size` divided by 3.84). If you change the name text, adjust that divisor.

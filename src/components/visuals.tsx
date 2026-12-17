@@ -1,0 +1,83 @@
+// Small hand-drawn diagrams for projects that have no screenshot.
+
+export function HashRing() {
+  const nodes = 6;
+  const r = 120;
+  const keys = [18, 77, 131, 205, 262, 318];
+  const pt = (deg: number, rad = r) => {
+    const a = ((deg - 90) * Math.PI) / 180;
+    return [160 + rad * Math.cos(a), 160 + rad * Math.sin(a)];
+  };
+  return (
+    <svg viewBox="0 0 320 320" role="img" aria-labelledby="ring-t" className="diagram">
+      <title id="ring-t">
+        A consistent hash ring: six storage nodes on a circle, with cache entries mapped to the next node clockwise and copied to the one after it.
+      </title>
+      <circle cx="160" cy="160" r={r} fill="none" stroke="currentColor" strokeWidth="1.5" />
+      {keys.map((k, i) => {
+        const [x, y] = pt(k, r - 34);
+        const owner = Math.ceil((k / 360) * nodes) % nodes;
+        const [nx, ny] = pt(owner * 60, r);
+        return (
+          <g key={i}>
+            <line x1={x} y1={y} x2={nx} y2={ny} stroke="var(--cobalt)" strokeWidth="1.25" />
+            <rect x={x - 5} y={y - 5} width="10" height="10" fill="var(--cobalt)" />
+          </g>
+        );
+      })}
+      {Array.from({ length: nodes }, (_, i) => {
+        const [x, y] = pt(i * 60);
+        return (
+          <g key={i}>
+            <circle cx={x} cy={y} r="15" fill="var(--paper)" stroke="currentColor" strokeWidth="1.5" />
+            <text x={x} y={y + 4.5} textAnchor="middle" fontSize="13" fill="currentColor">
+              {String.fromCharCode(65 + i)}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function RaftLogs() {
+  const rows = [
+    { name: "Leader", n: 9, committed: 7 },
+    { name: "Follower", n: 8, committed: 7 },
+    { name: "Follower", n: 7, committed: 7 },
+    { name: "Follower", n: 4, committed: 4 },
+    { name: "Follower", n: 9, committed: 7 },
+  ];
+  const w = 26;
+  return (
+    <svg viewBox="0 0 340 220" role="img" aria-labelledby="raft-t" className="diagram">
+      <title id="raft-t">
+        Five Raft servers. The leader&apos;s log has nine entries; seven are committed because a majority of servers have them. One follower is behind and catching up.
+      </title>
+      {rows.map((row, r) => (
+        <g key={r} transform={`translate(0 ${12 + r * 42})`}>
+          <text x="0" y="19" fontSize="13" fill="currentColor" fontWeight={r === 0 ? 700 : 400}>
+            {row.name}
+          </text>
+          {Array.from({ length: 9 }, (_, i) => {
+            const has = i < row.n;
+            const fill = !has ? "none" : i < row.committed ? "var(--cobalt)" : "var(--mist-strong)";
+            return (
+              <rect
+                key={i}
+                x={92 + i * (w + 2)}
+                y="2"
+                width={w}
+                height={w}
+                fill={fill}
+                stroke={has ? "none" : "currentColor"}
+                strokeDasharray={has ? undefined : "3 3"}
+                strokeWidth="1"
+              />
+            );
+          })}
+        </g>
+      ))}
+    </svg>
+  );
+}
