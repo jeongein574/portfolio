@@ -27,7 +27,7 @@ export default function IntroCover() {
         if (!v) return;
         const r = v.getBoundingClientRect();
         setInset(`${r.top}px ${window.innerWidth - r.right}px ${window.innerHeight - r.bottom}px ${r.left}px`);
-      }, 120),
+      }, 40),
       window.setTimeout(() => {
         try {
           sessionStorage.removeItem("ej-intro");
@@ -35,7 +35,7 @@ export default function IntroCover() {
         window.__ejIntroPending = false;
         window.dispatchEvent(new Event("ej:intro-play"));
         setShow(false);
-      }, 760),
+      }, 520),
 
     );
     // Safety net: never leave the cover up.

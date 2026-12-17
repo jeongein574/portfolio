@@ -8,10 +8,15 @@
   --grey: #767773;
   --grey-2: #9b9c96;
   --pill: #ebebea;
-  --red: #ff3b1f;
-  --pink: #ff4fb8;
-  --blue: #2340ff;
-  --green: #1f5a2e;
+  /* palette: carmine red, salvia blue, madder brown, olive, mint sage, butter, lemon */
+  --red: #b2382a;
+  --pink: #d3d13f;
+  --blue: #9dbadb;
+  --green: #4e5a2c;
+  --brown: #6d2b1d;
+  --sage: #a8c7a2;
+  --butter: #e4d9a3;
+  --burgundy: #5a2a30;
   --accent: var(--red);
   --accent-soft: rgba(255, 255, 255, 0.35);
   --pad: clamp(16px, 2.6vw, 36px);
@@ -48,7 +53,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--brown);
   outline-offset: 3px;
 }
 
@@ -150,7 +155,7 @@ a {
   background: #000;
 }
 .intro-cover.is-shrinking {
-  transition: clip-path 0.62s cubic-bezier(0.7, 0, 0.2, 1);
+  transition: clip-path 0.46s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 /* ---------- 3D laptop stage ---------- */
@@ -698,7 +703,7 @@ a {
   color: var(--ink);
 }
 .lab-card.c2 {
-  background: var(--blue);
+  background: var(--brown);
   color: #fff;
 }
 .lab-when {
@@ -782,12 +787,12 @@ a {
 }
 .env.k0 {
   --c: var(--red);
-  --flap: #e03219;
-  --ink-c: #000;
+  --flap: #93291d;
+  --ink-c: #fff;
 }
 .env.k1 {
   --c: var(--green);
-  --flap: #184a25;
+  --flap: #3c461f;
   --ink-c: #fff;
 }
 .env-body {
@@ -1150,7 +1155,7 @@ a {
   cursor: pointer;
 }
 .travel-chips button:hover {
-  background: var(--blue);
+  background: var(--brown);
   color: var(--paper);
 }
 .music-years {
@@ -1287,6 +1292,9 @@ a {
   margin-top: clamp(40px, 5vw, 80px);
   height: clamp(360px, 40vw, 600px);
   cursor: grab;
+  /* the drum fades into the black at both sides */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
   touch-action: pan-y;
 }
 .cyl:active {
@@ -1294,7 +1302,8 @@ a {
 }
 .cyl-label {
   position: absolute;
-  left: var(--pad);
+  left: 50%;
+  translate: -50% 0;
   bottom: 0;
   font-size: 14px;
   color: var(--grey-2);
@@ -1719,6 +1728,22 @@ details[open] .toggle::after {
   gap: var(--pad);
   align-items: end;
 }
+.star-cut {
+  position: relative;
+}
+.about-portrait {
+  position: relative;
+}
+.star-hole {
+  position: absolute;
+  background: #000;
+}
+.star-piece {
+  position: absolute;
+  z-index: 2;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
 .about-portrait img {
   width: 100%;
   height: auto;
@@ -1835,7 +1860,7 @@ details[open] .toggle::after {
   stroke-width: 0.4;
 }
 .land.visited {
-  fill: var(--blue);
+  fill: var(--sage);
 }
 .pin {
   cursor: pointer;
@@ -1928,7 +1953,7 @@ details[open] .toggle::after {
   cursor: pointer;
 }
 .travel-list button:hover {
-  color: var(--blue);
+  color: var(--brown);
 }
 .travel-list span {
   color: var(--grey-2);

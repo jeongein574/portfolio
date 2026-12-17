@@ -91,18 +91,18 @@ export function LogoFlicker({ onDone }: { onDone: () => void }) {
   const STEPS: [number, number, number][] = [
     // [at ms, opacity, fade ms]
     [0, 1, 0],
-    [40, 0, 620],
-    [820, 1, 0],
-    [880, 0, 0],
-    [1000, 0.85, 0],
-    [1050, 0, 0],
-    [1140, 0.5, 0],
-    [1180, 0, 0],
+    [30, 0, 380],
+    [480, 1, 0],
+    [530, 0, 0],
+    [610, 0.85, 0],
+    [650, 0, 0],
+    [710, 0.5, 0],
+    [740, 0, 0],
   ];
   const [s, setS] = useState({ o: 1, t: 0 });
   useEffect(() => {
     const ids = STEPS.map(([at, o, t]) => window.setTimeout(() => setS({ o, t }), at));
-    ids.push(window.setTimeout(onDone, 1320));
+    ids.push(window.setTimeout(onDone, 820));
     return () => ids.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onDone]);

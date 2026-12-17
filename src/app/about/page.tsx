@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import StarCutout from "@/components/StarCutout";
 import { about, site } from "@/content";
 import Timeline from "@/components/Timeline";
 import { placeOutlines } from "@/lib/countryOutlines";
@@ -10,16 +10,11 @@ export default function AboutPage() {
   const outlines = placeOutlines(about.places);
   return (
     <main className="page dark about-page">
-      <div className="pad about-hero">
-        <figure className="about-portrait">
-          <Image src="/img/portrait.jpg" alt="Portrait of Ein Jeong" width={1100} height={1650} priority sizes="(max-width: 760px) 70vw, 30vw" />
-        </figure>
-        <div>
-          <h1 className="statement about-statement">
-            Ein Jeong. {about.paragraphs[0]} <span className="grey">{about.paragraphs[1]}</span>
-          </h1>
-        </div>
-      </div>
+      <StarCutout src="/img/portrait.jpg" alt="Portrait of Ein Jeong">
+        <h1 className="statement about-statement">
+          Ein Jeong. {about.paragraphs[0]} <span className="grey">{about.paragraphs[1]}</span>
+        </h1>
+      </StarCutout>
 
       <section className="pad info-long" aria-labelledby="info-h">
         <h2 id="info-h" className="info-long-h">Information</h2>

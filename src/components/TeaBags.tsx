@@ -70,92 +70,52 @@ function makeBeads(set: (typeof SETS)[number]): Bead[] {
 }
 
 function drawBead(ctx: CanvasRenderingContext2D, b: Bead) {
+  // flat shapes with one small highlight, to match the minimal guitar
   ctx.save();
   ctx.translate(b.x, b.y);
   ctx.rotate(b.a);
   const r = b.r;
-  const glass = (rr: number) => {
-    const g = ctx.createRadialGradient(-rr * 0.35, -rr * 0.4, rr * 0.1, 0, 0, rr);
-    g.addColorStop(0, b.c2);
-    g.addColorStop(0.55, b.c);
-    g.addColorStop(1, b.c);
-    return g;
-  };
-  ctx.globalAlpha = b.kind === "frost" ? 0.85 : 1;
-  if (b.kind === "round" || b.kind === "frost" || b.kind === "pearl") {
-    ctx.fillStyle = glass(r);
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 0.8;
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.ellipse(-r * 0.35, -r * 0.42, r * 0.28, r * 0.17, -0.6, 0, Math.PI * 2);
-    ctx.fill();
-  } else if (b.kind === "flower") {
-    ctx.fillStyle = glass(r);
+  ctx.fillStyle = b.c;
+  ctx.globalAlpha = b.kind === "frost" || b.kind === "bicone" ? 0.8 : 1;
+  ctx.beginPath();
+  if (b.kind === "flower") {
     for (let i = 0; i < 5; i++) {
-      ctx.save();
-      ctx.rotate((i * Math.PI * 2) / 5);
-      ctx.beginPath();
-      ctx.ellipse(0, -r * 0.55, r * 0.42, r * 0.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      const a = (i * Math.PI * 2) / 5;
+      ctx.moveTo(Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55);
+      ctx.arc(Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55, r * 0.45, 0, Math.PI * 2);
     }
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = "#fbfaf5";
-    ctx.beginPath();
-    ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
-    ctx.fill();
   } else if (b.kind === "leaf") {
-    ctx.fillStyle = glass(r);
-    ctx.beginPath();
-    ctx.moveTo(0, -r * 1.15);
-    ctx.quadraticCurveTo(r * 0.85, -r * 0.2, 0, r * 1.15);
-    ctx.quadraticCurveTo(-r * 0.85, -r * 0.2, 0, -r * 1.15);
-    ctx.fill();
-    ctx.globalAlpha = 0.45;
-    ctx.strokeStyle = "#fff";
-    ctx.lineWidth = 0.9;
-    ctx.beginPath();
-    ctx.moveTo(0, -r);
-    ctx.lineTo(0, r);
-    for (const t of [-0.5, 0, 0.5]) {
-      ctx.moveTo(0, t * r);
-      ctx.lineTo(r * 0.45, t * r - r * 0.3);
-      ctx.moveTo(0, t * r);
-      ctx.lineTo(-r * 0.45, t * r - r * 0.3);
-    }
-    ctx.stroke();
+    ctx.moveTo(0, -r * 1.1);
+    ctx.quadraticCurveTo(r * 0.8, 0, 0, r * 1.1);
+    ctx.quadraticCurveTo(-r * 0.8, 0, 0, -r * 1.1);
   } else if (b.kind === "star") {
-    ctx.fillStyle = glass(r);
-    ctx.beginPath();
     for (let i = 0; i < 10; i++) {
-      const rr = i % 2 ? r * 0.45 : r;
+      const rr = i % 2 ? r * 0.48 : r;
       const a = (i * Math.PI) / 5 - Math.PI / 2;
       ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
     }
     ctx.closePath();
-    ctx.fill();
   } else if (b.kind === "bicone") {
-    ctx.globalAlpha = 0.7;
-    ctx.fillStyle = glass(r);
-    ctx.beginPath();
-    ctx.moveTo(0, -r * 1.2);
-    ctx.lineTo(r * 0.85, 0);
-    ctx.lineTo(0, r * 1.2);
-    ctx.lineTo(-r * 0.85, 0);
+    ctx.moveTo(0, -r * 1.15);
+    ctx.lineTo(r * 0.8, 0);
+    ctx.lineTo(0, r * 1.15);
+    ctx.lineTo(-r * 0.8, 0);
     ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.9)";
-    ctx.lineWidth = 0.8;
+  } else {
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+  }
+  ctx.fill();
+  if (b.kind === "flower") {
+    ctx.fillStyle = "#fffdf6";
     ctx.beginPath();
-    ctx.moveTo(-r * 0.85, 0);
-    ctx.lineTo(r * 0.85, 0);
-    ctx.moveTo(0, -r * 1.2);
-    ctx.lineTo(r * 0.3, 0);
-    ctx.lineTo(0, r * 1.2);
-    ctx.stroke();
+    ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (b.kind !== "star") {
+    ctx.globalAlpha = 0.7;
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.arc(-r * 0.32, -r * 0.34, r * 0.18, 0, Math.PI * 2);
+    ctx.fill();
   }
   ctx.restore();
 }
@@ -182,34 +142,6 @@ export default function TeaBags() {
     let W = 0;
     let H = 0;
     let scale = 1;
-    // glassine paper: milky, with fine fibres, made once
-    const paper = document.createElement("canvas");
-    paper.width = BW * 2;
-    paper.height = BH * 2;
-    {
-      const p = paper.getContext("2d")!;
-      const img = p.createImageData(paper.width, paper.height);
-      for (let i = 0; i < img.data.length; i += 4) {
-        const v = 238 + Math.random() * 17;
-        img.data[i] = v;
-        img.data[i + 1] = v;
-        img.data[i + 2] = v - 3;
-        img.data[i + 3] = 40 + Math.random() * 30;
-      }
-      p.putImageData(img, 0, 0);
-      p.strokeStyle = "rgba(255,255,255,0.5)";
-      p.lineWidth = 0.8;
-      for (let i = 0; i < 260; i++) {
-        const x = Math.random() * paper.width;
-        const y = Math.random() * paper.height;
-        const a = Math.random() * Math.PI;
-        const l = 6 + Math.random() * 22;
-        p.beginPath();
-        p.moveTo(x, y);
-        p.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + 3, y + Math.sin(a) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l);
-        p.stroke();
-      }
-    }
     const resize = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       W = c.clientWidth;
@@ -235,10 +167,16 @@ export default function TeaBags() {
 
     // a few glassy notes, like a wind chime
     let ac: AudioContext | null = null;
-    const chime = () => {
+    // each bag rings in its own register
+    const SCALES = [
+      [880, 987.8, 1174.7, 1318.5, 1480],
+      [1318.5, 1568, 1760, 2093, 2349.3],
+      [2093, 2349.3, 2637, 3136, 3520],
+    ];
+    const chime = (bag: number) => {
       if (!soundRef.current) return;
       ac = ac ?? new AudioContext();
-      const scale = [1318.5, 1568, 1760, 2093, 2349.3, 2637, 3136];
+      const scale = SCALES[bag];
       const n = 3 + ((Math.random() * 3) | 0);
       for (let k = 0; k < n; k++) {
         const t0 = ac.currentTime + k * (0.05 + Math.random() * 0.09);
@@ -265,15 +203,15 @@ export default function TeaBags() {
       const b = hit(x, y);
       if (!b) return;
       const p = toLocal(b, x, y);
-      b.om += (p.x < 0 ? 1 : -1) * (0.3 + Math.random() * 0.2);
+      b.om += (p.x < 0 ? 1 : -1) * (0.45 + Math.random() * 0.25);
       for (const d of b.beads) {
-        d.vx += (Math.random() - 0.5) * 220;
-        d.vy -= 90 + Math.random() * 220;
-        d.va += (Math.random() - 0.5) * 5;
+        d.vx += (Math.random() - 0.5) * 520;
+        d.vy -= 260 + Math.random() * 460;
+        d.va += (Math.random() - 0.5) * 9;
       }
-      chime();
+      chime(bags.indexOf(b));
       b.awake = 1;
-      b.left = 3.4;
+      b.left = 2.8;
       wake();
     };
     const onMove = (e: PointerEvent) => {
@@ -293,8 +231,10 @@ export default function TeaBags() {
       const L = b.beads;
       let energy = Math.abs(b.om) * 50 + Math.abs(b.th) * 50;
       for (const d of L) {
-        d.vx = (d.vx + gx * dt) * 0.975;
-        d.vy = (d.vy + gy * dt) * 0.975;
+        // lively right after a click, then heavier damping so the fall is soft
+        const damp = b.left > 2.1 ? 0.99 : b.left > 1.4 ? 0.96 : 0.92;
+        d.vx = (d.vx + gx * dt) * damp;
+        d.vy = (d.vy + gy * dt) * damp;
         d.va *= 0.96;
         d.x += d.vx * dt;
         d.y += d.vy * dt;
@@ -336,10 +276,11 @@ export default function TeaBags() {
             d.y -= w.ny * dist;
             const vn = d.vx * w.nx + d.vy * w.ny;
             if (vn < 0) {
-              d.vx -= 1.3 * vn * w.nx;
-              d.vy -= 1.3 * vn * w.ny;
-              d.vx *= 0.75;
-              d.vy *= 0.75;
+              const bounce = b.left > 2.1 ? 1.45 : 1.05;
+              d.vx -= bounce * vn * w.nx;
+              d.vy -= bounce * vn * w.ny;
+              d.vx *= 0.7;
+              d.vy *= 0.7;
               d.va += d.vx * 0.01;
             }
           }
@@ -394,9 +335,9 @@ export default function TeaBags() {
       ctx.translate(0, b.len);
       // shadow and back of the bag
       ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.10)";
-      ctx.shadowBlur = 14;
-      ctx.shadowOffsetY = 6;
+      ctx.shadowColor = "rgba(0,0,0,0.06)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 4;
       bagPath();
       ctx.fillStyle = "rgba(250, 250, 246, 0.95)";
       ctx.fill();
@@ -405,19 +346,9 @@ export default function TeaBags() {
       ctx.save();
       bagPath();
       ctx.clip();
-      ctx.save();
-      ctx.shadowColor = "rgba(40, 50, 40, 0.28)";
-      ctx.shadowBlur = 3;
-      ctx.shadowOffsetY = 1.5;
       for (const d of b.beads) drawBead(ctx, d);
-      ctx.restore();
-      // milky glassine over the beads, with a folded flap at the top
-      ctx.drawImage(paper, -BW / 2, 0, BW, BH);
-      const lightG = ctx.createLinearGradient(-BW / 2, 0, BW / 2, BH);
-      lightG.addColorStop(0, "rgba(255,255,255,0.28)");
-      lightG.addColorStop(0.45, "rgba(255,255,255,0.04)");
-      lightG.addColorStop(1, "rgba(220,220,214,0.18)");
-      ctx.fillStyle = lightG;
+      // a light veil of paper over the beads, with a folded flap at the top
+      ctx.fillStyle = "rgba(250, 249, 245, 0.16)";
       ctx.fillRect(-BW, 0, BW * 2, BH);
       ctx.fillStyle = "rgba(255, 255, 252, 0.7)";
       ctx.fillRect(-BW, 0, BW * 2, 22);
@@ -470,18 +401,6 @@ export default function TeaBags() {
       ctx.beginPath();
       ctx.moveTo(0, ty + 9);
       ctx.lineTo(0, ty + th);
-      ctx.stroke();
-      // bow
-      ctx.beginPath();
-      ctx.ellipse(-8, ty + 40, 8, 4.5, -0.5, 0, Math.PI * 2);
-      ctx.ellipse(8, ty + 40, 8, 4.5, 0.5, 0, Math.PI * 2);
-      ctx.moveTo(0, ty + 42);
-      ctx.lineTo(-7, ty + 58);
-      ctx.moveTo(0, ty + 42);
-      ctx.lineTo(6, ty + 60);
-      ctx.stroke();
-      ctx.strokeStyle = "#d8d3c6";
-      ctx.lineWidth = 0.6;
       ctx.stroke();
       ctx.restore();
     };

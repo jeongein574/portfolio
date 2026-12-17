@@ -61,7 +61,7 @@ export function RaftLogs() {
           </text>
           {Array.from({ length: 9 }, (_, i) => {
             const has = i < row.n;
-            const fill = !has ? "none" : i < row.committed ? "#ff4fb8" : "rgba(255,255,255,0.35)";
+            const fill = !has ? "none" : i < row.committed ? "#d3d13f" : "rgba(255,255,255,0.35)";
             return (
               <rect
                 key={i}
@@ -93,8 +93,8 @@ export function MapPins() {
       {[60, 140, 220, 300].map((x) => <line key={x} y1="0" y2="260" x1={x} x2={x} stroke="currentColor" strokeOpacity=".25" />)}
       {pins.map(([x, y], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
-          <path d="M0 0 C-12 -14 -12 -30 0 -30 C12 -30 12 -14 0 0Z" fill={i === 2 ? "#ff3b1f" : "currentColor"} />
-          <circle cy="-20" r="4" fill="#2340ff" />
+          <path d="M0 0 C-12 -14 -12 -30 0 -30 C12 -30 12 -14 0 0Z" fill={i === 2 ? "#b2382a" : "currentColor"} />
+          <circle cy="-20" r="4" fill="#9dbadb" />
         </g>
       ))}
     </svg>

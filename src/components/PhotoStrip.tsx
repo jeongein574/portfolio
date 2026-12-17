@@ -10,19 +10,22 @@ import type { Photo } from "@/photos";
  *  so their tops and bottoms curve with it. Drag to spin; click a photo to open it. */
 
 const H = 1; // photo height in scene units
-const FISHEYE = 0.32; // how strongly the edges of the frame bend
+// how strongly the edges of the frame bend; set per screen shape in Rig
+const lens = { value: 0.32 };
 
 // A fish-eye lens, done per vertex: points far from the centre of the frame
 // are pulled in, so straight edges bow and the middle of the drum bulges.
 function fisheye(m: THREE.Material) {
   m.onBeforeCompile = (shader) => {
+    shader.uniforms.uLens = lens;
+    shader.vertexShader = "uniform float uLens;\n" + shader.vertexShader;
     shader.vertexShader = shader.vertexShader.replace(
       "#include project_vertex",
       `#include project_vertex
       {
         vec2 ndc = gl_Position.xy / gl_Position.w;
         float r2 = dot(ndc, ndc);
-        ndc *= 1.0 / (1.0 + ${FISHEYE.toFixed(3)} * r2);
+        ndc *= 1.0 / (1.0 + uLens * r2);
         gl_Position.xy = ndc * gl_Position.w;
       }`,
     );
@@ -59,7 +62,7 @@ function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null
   }, [textures, gl]);
 
   // spin: slow cruise right to left, drag to throw it, slows to a stop on hover
-  const state = useRef({ vel: -0.12, dragging: false, lastX: 0, hover: false, moved: 0 });
+  const state = useRef({ vel: -0.07, dragging: false, lastX: 0, hover: false, moved: 0 });
   useEffect(() => {
     const el = gl.domElement;
     const s = state.current;
@@ -73,9 +76,9 @@ function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null
       const dx = e.clientX - s.lastX;
       s.lastX = e.clientX;
       s.moved += Math.abs(dx);
-      const d = (dx / el.clientWidth) * 3.2;
+      const d = (dx / el.clientWidth) * 1.3;
       group.current.rotation.y += d;
-      s.vel = d * 60;
+      s.vel = Math.max(-1.2, Math.min(1.2, d * 40));
     };
     const up = () => (s.dragging = false);
     el.addEventListener("pointerdown", down);
@@ -92,8 +95,8 @@ function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null
   useFrame((_, dt) => {
     const s = state.current;
     if (s.dragging) return;
-    const target = s.hover || reduce ? 0 : -0.12;
-    s.vel += (target - s.vel) * Math.min(1, dt * 1.2);
+    const target = s.hover || reduce ? 0 : -0.07;
+    s.vel += (target - s.vel) * Math.min(1, dt * 0.9);
     group.current.rotation.y += s.vel * dt;
   });
 
@@ -144,8 +147,9 @@ function Rig({ R }: { R: number }) {
     const cam = camera as THREE.PerspectiveCamera;
     const aspect = size.width / size.height;
     // stand back by a set amount, then pick the lens so the drum's ends stay just outside the frame
+    lens.value = aspect < 1.4 ? 0.32 : 0.62;
     const dist = R * (aspect < 1.4 ? 1.55 : 1.3);
-    const tanH = R / (dist * 1.08 * (1 + FISHEYE * 0.8));
+    const tanH = R / (dist * 1.08 * (1 + lens.value * 0.8));
     cam.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanH / aspect));
     cam.position.set(0, 0, dist);
     cam.lookAt(0, 0, 0);

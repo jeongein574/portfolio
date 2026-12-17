@@ -302,7 +302,7 @@ export const projects: Project[] = [
   {
     slug: "prefixcache",
     tags: ["Systems", "AI infrastructure", "Go"],
-    color: "#ff3b1f",
+    color: "#b2382a",
     name: "PrefixCache",
     what: "A distributed, fault-tolerant KV-cache store for LLM serving.",
     context: "Team project on LLM serving",
@@ -328,7 +328,7 @@ export const projects: Project[] = [
   {
     slug: "opengym",
     tags: ["Product", "Operations", "Hardware"],
-    color: "#1f5a2e",
+    color: "#4e5a2c",
     name: "OpenGym",
     what: "Live gym occupancy for CMU students.",
     context: "Business Technology Group, 2023–24, product manager",
@@ -344,7 +344,7 @@ export const projects: Project[] = [
   {
     slug: "sippin",
     tags: ["Web", "AI", "Django"],
-    color: "#2340ff",
+    color: "#6d2b1d",
     name: "Sippin",
     what: "A café recommender for Pittsburgh.",
     context: "Team project on a café recommender",
