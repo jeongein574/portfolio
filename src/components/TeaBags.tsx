@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import SoundButton from "./SoundButton";
 
 /** Three glassine tea bags filled with glass beads (flowers, leaves, stars, crystals).
  *  The beads drop into place once; after that nothing moves until a bag is clicked,
@@ -161,6 +162,9 @@ function drawBead(ctx: CanvasRenderingContext2D, b: Bead) {
 
 export default function TeaBags() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const [sound, setSound] = useState(true);
+  const soundRef = useRef(true);
+  soundRef.current = sound;
 
   useEffect(() => {
     const c = canvas.current!;
@@ -178,6 +182,34 @@ export default function TeaBags() {
     let W = 0;
     let H = 0;
     let scale = 1;
+    // glassine paper: milky, with fine fibres, made once
+    const paper = document.createElement("canvas");
+    paper.width = BW * 2;
+    paper.height = BH * 2;
+    {
+      const p = paper.getContext("2d")!;
+      const img = p.createImageData(paper.width, paper.height);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = 238 + Math.random() * 17;
+        img.data[i] = v;
+        img.data[i + 1] = v;
+        img.data[i + 2] = v - 3;
+        img.data[i + 3] = 40 + Math.random() * 30;
+      }
+      p.putImageData(img, 0, 0);
+      p.strokeStyle = "rgba(255,255,255,0.5)";
+      p.lineWidth = 0.8;
+      for (let i = 0; i < 260; i++) {
+        const x = Math.random() * paper.width;
+        const y = Math.random() * paper.height;
+        const a = Math.random() * Math.PI;
+        const l = 6 + Math.random() * 22;
+        p.beginPath();
+        p.moveTo(x, y);
+        p.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + 3, y + Math.sin(a) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l);
+        p.stroke();
+      }
+    }
     const resize = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       W = c.clientWidth;
@@ -201,6 +233,31 @@ export default function TeaBags() {
       return inBag(p.x, p.y, 6);
     });
 
+    // a few glassy notes, like a wind chime
+    let ac: AudioContext | null = null;
+    const chime = () => {
+      if (!soundRef.current) return;
+      ac = ac ?? new AudioContext();
+      const scale = [1318.5, 1568, 1760, 2093, 2349.3, 2637, 3136];
+      const n = 3 + ((Math.random() * 3) | 0);
+      for (let k = 0; k < n; k++) {
+        const t0 = ac.currentTime + k * (0.05 + Math.random() * 0.09);
+        const f = scale[(Math.random() * scale.length) | 0];
+        for (const [ratio, amp, decay] of [[1, 0.08, 1.4], [2.76, 0.03, 0.6], [5.4, 0.015, 0.3]]) {
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          o.type = "sine";
+          o.frequency.value = f * ratio;
+          g.gain.setValueAtTime(0, t0);
+          g.gain.linearRampToValueAtTime(amp, t0 + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + decay);
+          o.connect(g).connect(ac.destination);
+          o.start(t0);
+          o.stop(t0 + decay + 0.05);
+        }
+      }
+    };
+
     const onDown = (e: PointerEvent) => {
       const r = c.getBoundingClientRect();
       const x = e.clientX - r.left;
@@ -208,14 +265,15 @@ export default function TeaBags() {
       const b = hit(x, y);
       if (!b) return;
       const p = toLocal(b, x, y);
-      b.om += (p.x < 0 ? 1 : -1) * (0.55 + Math.random() * 0.35);
+      b.om += (p.x < 0 ? 1 : -1) * (0.3 + Math.random() * 0.2);
       for (const d of b.beads) {
-        d.vx += (Math.random() - 0.5) * 560;
-        d.vy -= 220 + Math.random() * 480;
-        d.va += (Math.random() - 0.5) * 14;
+        d.vx += (Math.random() - 0.5) * 220;
+        d.vy -= 90 + Math.random() * 220;
+        d.va += (Math.random() - 0.5) * 5;
       }
+      chime();
       b.awake = 1;
-      b.left = 3;
+      b.left = 3.4;
       wake();
     };
     const onMove = (e: PointerEvent) => {
@@ -229,14 +287,14 @@ export default function TeaBags() {
       const k = 9.81 / (b.len / 100 + 0.9);
       b.om += (-k * Math.sin(b.th) - 1.1 * b.om) * dt;
       b.th += b.om * dt;
-      const g = 1200;
+      const g = 700;
       const gx = Math.sin(b.th) * g;
       const gy = Math.cos(b.th) * g;
       const L = b.beads;
       let energy = Math.abs(b.om) * 50 + Math.abs(b.th) * 50;
       for (const d of L) {
-        d.vx = (d.vx + gx * dt) * 0.985;
-        d.vy = (d.vy + gy * dt) * 0.985;
+        d.vx = (d.vx + gx * dt) * 0.975;
+        d.vy = (d.vy + gy * dt) * 0.975;
         d.va *= 0.96;
         d.x += d.vx * dt;
         d.y += d.vy * dt;
@@ -347,9 +405,19 @@ export default function TeaBags() {
       ctx.save();
       bagPath();
       ctx.clip();
+      ctx.save();
+      ctx.shadowColor = "rgba(40, 50, 40, 0.28)";
+      ctx.shadowBlur = 3;
+      ctx.shadowOffsetY = 1.5;
       for (const d of b.beads) drawBead(ctx, d);
+      ctx.restore();
       // milky glassine over the beads, with a folded flap at the top
-      ctx.fillStyle = "rgba(255, 255, 252, 0.12)";
+      ctx.drawImage(paper, -BW / 2, 0, BW, BH);
+      const lightG = ctx.createLinearGradient(-BW / 2, 0, BW / 2, BH);
+      lightG.addColorStop(0, "rgba(255,255,255,0.28)");
+      lightG.addColorStop(0.45, "rgba(255,255,255,0.04)");
+      lightG.addColorStop(1, "rgba(220,220,214,0.18)");
+      ctx.fillStyle = lightG;
       ctx.fillRect(-BW, 0, BW * 2, BH);
       ctx.fillStyle = "rgba(255, 255, 252, 0.7)";
       ctx.fillRect(-BW, 0, BW * 2, 22);
@@ -468,5 +536,10 @@ export default function TeaBags() {
     };
   }, []);
 
-  return <canvas ref={canvas} className="teabags" aria-label="Three tea bags filled with glass beads. Click one to shake it." role="img" />;
+  return (
+    <div className="teabags-wrap">
+      <canvas ref={canvas} className="teabags" aria-label="Three tea bags filled with glass beads. Click one to shake it." role="img" />
+      <SoundButton on={sound} onClick={() => setSound((v) => !v)} />
+    </div>
+  );
 }

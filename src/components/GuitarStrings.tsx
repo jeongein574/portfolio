@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import SoundButton from "./SoundButton";
 
 /** A close-up of an electric guitar: pickups, bridge, end of the fingerboard and six strings.
  *  Click a string, or drag across them to strum. Each string bounces and plays its note. */
@@ -59,12 +60,12 @@ export default function GuitarStrings() {
       bg.height = H * dpr;
       const g = bg.getContext("2d")!;
       g.scale(dpr, dpr);
-      // a plain, matte body
-      g.fillStyle = "#ebe8e1";
+      // a plain, matte red body
+      g.fillStyle = "#c8281e";
       g.fillRect(0, 0, W, H);
-      const soft = g.createRadialGradient(W * 0.55, H * 0.45, 0, W * 0.55, H * 0.45, W * 0.7);
-      soft.addColorStop(0, "rgba(255,255,255,0.55)");
-      soft.addColorStop(1, "rgba(0,0,0,0.04)");
+      const soft = g.createRadialGradient(W * 0.55, H * 0.4, 0, W * 0.55, H * 0.45, W * 0.75);
+      soft.addColorStop(0, "rgba(255,255,255,0.14)");
+      soft.addColorStop(1, "rgba(0,0,0,0.18)");
       g.fillStyle = soft;
       g.fillRect(0, 0, W, H);
       const Y = ys();
@@ -92,12 +93,12 @@ export default function GuitarStrings() {
       pick(W * 0.42);
       pick(W * 0.6);
       // a thin bridge
-      g.fillStyle = "#b7b4ad";
+      g.fillStyle = "#e8e4dc";
       g.beginPath();
       g.roundRect(W * 0.8, Y[0] - 18, 6, Y[5] - Y[0] + 36, 3);
       g.fill();
       // one small volume knob
-      g.strokeStyle = "#151515";
+      g.strokeStyle = "#f1ede6";
       g.lineWidth = 1.5;
       g.beginPath();
       g.arc(W * 0.9, H * 0.82, 11, 0, Math.PI * 2);
@@ -214,7 +215,7 @@ export default function GuitarStrings() {
         const wob = s.amp * Math.cos(2 * Math.PI * s.f * s.t);
         const wob2 = s.amp * 0.35 * Math.cos(2 * Math.PI * s.f * 2.01 * s.t);
         // shadow on the wood
-        ctx.strokeStyle = "rgba(0, 0, 0, 0.08)";
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.18)";
         ctx.lineWidth = WIDTH[i] + 1;
         ctx.beginPath();
         for (let x = 0; x <= SL; x += 6) {
@@ -227,11 +228,11 @@ export default function GuitarStrings() {
         // the string
         const grad = ctx.createLinearGradient(0, y0 - WIDTH[i], 0, y0 + WIDTH[i]);
         if (WOUND[i]) {
-          grad.addColorStop(0, "#9a9a9a");
-          grad.addColorStop(1, "#4a4a4a");
+          grad.addColorStop(0, "#f4f1ea");
+          grad.addColorStop(1, "#a9a49b");
         } else {
-          grad.addColorStop(0, "#a8a8a8");
-          grad.addColorStop(1, "#5c5c5c");
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(1, "#b9b5ad");
         }
         ctx.strokeStyle = grad;
         ctx.lineWidth = WIDTH[i];
@@ -261,9 +262,7 @@ export default function GuitarStrings() {
   return (
     <div className="guitar">
       <canvas ref={canvas} className="guitar-canvas" role="img" aria-label="Close-up of an electric guitar. Click a string or drag across them to strum." />
-      <button type="button" className="guitar-sound" onClick={() => setSound((s) => !s)} aria-pressed={sound}>
-        Sound {sound ? "on" : "off"}
-      </button>
+      <SoundButton on={sound} onClick={() => setSound((s) => !s)} className="on-dark" />
     </div>
   );
 }

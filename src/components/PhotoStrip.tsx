@@ -10,6 +10,25 @@ import type { Photo } from "@/photos";
  *  so their tops and bottoms curve with it. Drag to spin; click a photo to open it. */
 
 const H = 1; // photo height in scene units
+const FISHEYE = 0.32; // how strongly the edges of the frame bend
+
+// A fish-eye lens, done per vertex: points far from the centre of the frame
+// are pulled in, so straight edges bow and the middle of the drum bulges.
+function fisheye(m: THREE.Material) {
+  m.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace(
+      "#include project_vertex",
+      `#include project_vertex
+      {
+        vec2 ndc = gl_Position.xy / gl_Position.w;
+        float r2 = dot(ndc, ndc);
+        ndc *= 1.0 / (1.0 + ${FISHEYE.toFixed(3)} * r2);
+        gl_Position.xy = ndc * gl_Position.w;
+      }`,
+    );
+  };
+  return m;
+}
 const GAP = 0.06;
 
 function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null) => void }) {
@@ -102,13 +121,13 @@ function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null
                 if (state.current.moved < 6) window.open(p.href, "_blank", "noopener");
               }}
             >
-              <cylinderGeometry args={[layout.R, layout.R, H, 48, 1, true, start, len]} />
-              <meshBasicMaterial map={textures[i]} side={THREE.FrontSide} toneMapped={false} />
+              <cylinderGeometry args={[layout.R, layout.R, H, 48, 12, true, start, len]} />
+              <meshBasicMaterial ref={(m) => { if (m && !m.userData.fe) { fisheye(m); m.userData.fe = true; m.needsUpdate = true; } }} map={textures[i]} side={THREE.FrontSide} toneMapped={false} />
             </mesh>
             {/* inside, seen through the gaps on the far side: dimmed */}
             <mesh raycast={() => null}>
-              <cylinderGeometry args={[layout.R * 0.999, layout.R * 0.999, H, 48, 1, true, start, len]} />
-              <meshBasicMaterial map={textures[i]} side={THREE.BackSide} color="#3a3a3a" toneMapped={false} />
+              <cylinderGeometry args={[layout.R * 0.999, layout.R * 0.999, H, 48, 12, true, start, len]} />
+              <meshBasicMaterial ref={(m) => { if (m && !m.userData.fe) { fisheye(m); m.userData.fe = true; m.needsUpdate = true; } }} map={textures[i]} side={THREE.BackSide} color="#3a3a3a" toneMapped={false} />
             </mesh>
           </group>
         );
@@ -120,14 +139,16 @@ function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null
 function Rig({ R }: { R: number }) {
   const { camera, size } = useThree();
   useEffect(() => {
-    // close enough that the drum is wider than the frame, so its ends never show
+    // eye level with the middle of the drum and a wide lens, so it bulges toward you;
+    // close enough that the drum is wider than the frame and its ends never show
     const cam = camera as THREE.PerspectiveCamera;
     const aspect = size.width / size.height;
-    cam.fov = aspect < 1.4 ? 46 : 30;
-    const tanH = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * aspect;
-    const dist = R / (tanH * 1.1);
-    cam.position.set(0, dist * 0.12, dist);
-    cam.lookAt(0, -1.25, 0);
+    // stand back by a set amount, then pick the lens so the drum's ends stay just outside the frame
+    const dist = R * (aspect < 1.4 ? 1.55 : 1.3);
+    const tanH = R / (dist * 1.08 * (1 + FISHEYE * 0.8));
+    cam.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanH / aspect));
+    cam.position.set(0, 0, dist);
+    cam.lookAt(0, 0, 0);
     cam.updateProjectionMatrix();
   }, [camera, size, R]);
   return null;
@@ -144,8 +165,8 @@ export default function PhotoStrip({ photos: list }: { photos: Photo[] }) {
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
   }, []);
-  // on wide screens every photo goes around three times, which makes the drum much bigger
-  const photos = useMemo(() => (wide ? [...list, ...list, ...list] : list), [list, wide]);
+  // on wide screens every photo goes around five times, which makes the drum much bigger
+  const photos = useMemo(() => (wide ? Array.from({ length: 5 }, () => list).flat() : list), [list, wide]);
   const R = useMemo(() => photos.reduce((a, p) => a + (p.w / p.h) * H + GAP, 0) / (2 * Math.PI), [photos]);
 
   useEffect(() => {

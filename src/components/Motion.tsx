@@ -85,57 +85,30 @@ export function HeroVideo() {
 }
 
 /** After the laptop opens: the EJ mark flickers black and white, then the screen goes black. */
-const POOL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ&ÆŒÞabdefghjkqrß";
-const FACES = [
-  "Georgia, serif",
-  "'Times New Roman', Times, serif",
-  "Didot, 'Bodoni 72', 'Bodoni MT', serif",
-  "Baskerville, 'Baskerville Old Face', serif",
-  "Garamond, 'EB Garamond', serif",
-  "'Hoefler Text', 'Palatino Linotype', Palatino, serif",
-];
-type Glyph = { ch: string; face: number; italic: boolean };
-const rand = (locked?: string): Glyph => ({
-  ch: locked ?? POOL[(Math.random() * POOL.length) | 0],
-  face: (Math.random() * FACES.length) | 0,
-  italic: Math.random() < 0.4,
-});
-
 export function LogoFlicker({ onDone }: { onDone: () => void }) {
-  // The logo on the laptop screen breaks into a jumble of serif letters,
-  // they settle on E and J, turn back into the EJ logo, and the screen goes black.
-  const [glyphs, setGlyphs] = useState<[Glyph, Glyph]>(() => [rand(), rand()]);
-  const [phase, setPhase] = useState<"jumble" | "logo" | "out">("jumble");
+  // The open laptop's EJ slowly fades into black, flashes back a couple of times,
+  // and the screen settles on black before the Work page closes it onto the video.
+  const STEPS: [number, number, number][] = [
+    // [at ms, opacity, fade ms]
+    [0, 1, 0],
+    [40, 0, 620],
+    [820, 1, 0],
+    [880, 0, 0],
+    [1000, 0.85, 0],
+    [1050, 0, 0],
+    [1140, 0.5, 0],
+    [1180, 0, 0],
+  ];
+  const [s, setS] = useState({ o: 1, t: 0 });
   useEffect(() => {
-    const t0 = performance.now();
-    const tick = window.setInterval(() => {
-      const t = performance.now() - t0;
-      setGlyphs(([a, b]) => [
-        t > 430 ? { ch: "E", face: a.ch === "E" ? a.face : 0, italic: false } : rand(),
-        t > 560 ? { ch: "J", face: b.ch === "J" ? b.face : 0, italic: false } : rand(),
-      ]);
-    }, 55);
-    const ids = [
-      window.setTimeout(() => window.clearInterval(tick), 620),
-      window.setTimeout(() => setPhase("logo"), 760),
-      window.setTimeout(() => setPhase("out"), 1180),
-      window.setTimeout(onDone, 1450),
-    ];
-    return () => {
-      window.clearInterval(tick);
-      ids.forEach(clearTimeout);
-    };
+    const ids = STEPS.map(([at, o, t]) => window.setTimeout(() => setS({ o, t }), at));
+    ids.push(window.setTimeout(onDone, 1320));
+    return () => ids.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onDone]);
   return (
-    <div className={`flicker is-${phase}`} aria-hidden="true">
-      <span className="jumble">
-        {glyphs.map((g, i) => (
-          <span key={i} style={{ fontFamily: FACES[g.face], fontStyle: g.italic ? "italic" : "normal" }}>
-            {g.ch}
-          </span>
-        ))}
-      </span>
-      <span className="logo flicker-logo" />
+    <div className="flicker" aria-hidden="true">
+      <span className="logo flicker-logo" style={{ opacity: s.o, transition: `opacity ${s.t}ms ease-in-out` }} />
     </div>
   );
 }

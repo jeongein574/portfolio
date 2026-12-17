@@ -34,7 +34,7 @@ export default function HobbiesPage() {
         <TeaBags />
         <div className="hob-text">
           <h2 id="tea-h" className="statement-h hob-h">Tea</h2>
-          <p className="hob-hint">Click a tea bag to shake it.</p>
+          <p className="hob-hint">Click to shake.</p>
         </div>
       </section>
 
@@ -42,8 +42,8 @@ export default function HobbiesPage() {
         <GuitarStrings />
         <div className="hob-text">
           <h2 id="music-h" className="statement-h hob-h">Music</h2>
-          <p className="grey">Piano and violin, now guitar. Jazz bars.</p>
-          <p className="hob-hint">Click a string, or drag across them to strum.</p>
+          <p className="grey">Piano and violin, now guitar.</p>
+          <p className="hob-hint">Click or strum.</p>
         </div>
       </section>
 

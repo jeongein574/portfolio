@@ -134,46 +134,14 @@ a {
   place-items: center;
   background: #000;
   color: #fff;
-  animation: flicker-in 0.3s ease-out;
 }
 @keyframes flicker-in {
   from {
     opacity: 0;
   }
 }
-.jumble,
-.flicker-logo {
-  grid-area: 1 / 1;
-  transition: opacity 0.35s ease;
-}
-.flicker {
-  grid-template-areas: "c";
-}
-.jumble {
-  display: flex;
-  gap: 0.04em;
-  font-size: clamp(72px, 9vw, 120px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-.jumble span {
-  display: inline-block;
-  min-width: 0.62em;
-  text-align: center;
-}
 .flicker-logo {
   width: 120px;
-  opacity: 0;
-}
-.flicker.is-logo .jumble,
-.flicker.is-out .jumble {
-  opacity: 0;
-}
-.flicker.is-logo .flicker-logo {
-  opacity: 1;
-}
-.flicker.is-out .flicker-logo {
-  opacity: 0;
 }
 .intro-cover {
   position: fixed;
@@ -827,7 +795,7 @@ a {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  min-height: clamp(280px, 27vw, 380px);
+  height: clamp(330px, 28vw, 400px);
   padding: 20px;
   padding-top: clamp(90px, 8vw, 120px);
   border-radius: 4px;
@@ -893,7 +861,7 @@ a {
   position: relative;
   z-index: 1;
   height: 0;
-  transition: height 0.6s cubic-bezier(0.6, 0, 0.2, 1);
+  transition: height 0.8s cubic-bezier(0.45, 0, 0.15, 1);
 }
 .env.is-open .env-cards {
   height: calc(clamp(170px, 17vw, 240px) + 50px);
@@ -907,11 +875,9 @@ a {
   padding: 7px 7px 22px;
   background: #fff;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
-  transform: translate(-50%, -70%) rotate(0deg);
-  opacity: 0;
-  transition:
-    transform 0.7s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--j) * 90ms),
-    opacity 0.3s calc(var(--j) * 90ms);
+  /* tucked fully inside the envelope */
+  transform: translate(-50%, -112%) rotate(0deg);
+  transition: transform 0.9s cubic-bezier(0.45, 0, 0.15, 1) calc(var(--j) * 110ms);
 }
 .postcard img {
   display: block;
@@ -919,14 +885,15 @@ a {
   height: clamp(120px, 12vw, 170px);
   object-fit: cover;
 }
+/* slide straight down out of the envelope, then fan */
 .env.is-open .postcard {
-  opacity: 1;
   transform: translate(calc(-50% + (var(--j) - (var(--n) - 1) / 2) * 34%), 30px)
     rotate(calc((var(--j) - (var(--n) - 1) / 2) * 6deg));
 }
 .env.is-open .postcard:hover {
   z-index: 3;
   transform: translate(calc(-50% + (var(--j) - (var(--n) - 1) / 2) * 34%), 18px) rotate(0deg) scale(1.04);
+  transition-delay: 0s;
 }
 @media (prefers-reduced-motion: reduce) {
   .postcard,
@@ -1318,7 +1285,7 @@ a {
 .cyl {
   position: relative;
   margin-top: clamp(40px, 5vw, 80px);
-  height: clamp(380px, 46vw, 680px);
+  height: clamp(360px, 40vw, 600px);
   cursor: grab;
   touch-action: pan-y;
 }
@@ -1359,6 +1326,33 @@ a {
   font-size: 13px;
   color: var(--grey);
 }
+.teabags-wrap,
+.guitar {
+  position: relative;
+}
+.sound-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--grey);
+  cursor: pointer;
+}
+.sound-btn.on-dark {
+  color: rgba(255, 255, 255, 0.8);
+}
+.sound-btn:hover {
+  color: var(--ink);
+}
+.sound-btn.on-dark:hover {
+  color: #fff;
+}
 .teabags {
   display: block;
   width: 100%;
@@ -1376,19 +1370,6 @@ a {
   width: 100%;
   height: clamp(260px, 28vw, 380px);
   touch-action: none;
-}
-.guitar-sound {
-  position: absolute;
-  right: 12px;
-  top: 12px;
-  padding: 6px 12px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--grey);
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
 }
 @media (max-width: 760px) {
   .hob-pair {
