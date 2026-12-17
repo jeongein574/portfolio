@@ -13,6 +13,7 @@ export type Photo = {
   date: string; // e.g. "2025-07-14" or "July 2025"
   place: string; // e.g. "Kyoto"
   caption?: string;
+  focus?: string; // which part of the photo the thumbnail keeps, e.g. "50% 20%" (left-right, top-bottom)
 };
 
 export type Country = {
@@ -32,10 +33,10 @@ export const countries: Country[] = [
     lon: 126.98,
     note: "Home. Seoul, where I grew up and interned.",
     photos: [
-      { src: "/travel/korea/kpmg-seoul.jpg", place: "Seoul", date: "Summer 2026", caption: "At KPMG" },
-      { src: "/travel/korea/jeju-graduation.jpg", place: "Jeju", date: "Jun 2023", caption: "Graduation at NLCS Jeju" },
+      { src: "/travel/korea/kpmg-seoul.jpg", place: "Seoul", date: "Summer 2026", caption: "At KPMG", focus: "50% 15%" },
+      { src: "/travel/korea/jeju-graduation.jpg", place: "Jeju", date: "Jun 2023", caption: "Graduation at NLCS Jeju", focus: "50% 30%" },
       { src: "/travel/korea/jeju-polaroids.jpg", place: "Jeju", date: "Dec 2022", caption: "Christmas polaroids" },
-      { src: "/travel/korea/glass-stone.jpg", place: "Korea", date: "", caption: "A glass stone in front of a tall window" },
+      { src: "/travel/korea/glass-stone.jpg", place: "Korea", date: "", caption: "A glass stone in front of a tall window", focus: "50% 72%" },
     ],
   },
   {
@@ -44,10 +45,10 @@ export const countries: Country[] = [
     lat: 35.68,
     lon: 139.69,
     photos: [
-      { src: "/travel/japan/shinjuku.jpg", place: "Shinjuku, Tokyo", date: "", caption: "The 3D cat billboard in the rain" },
-      { src: "/travel/japan/tsukemen.jpg", place: "Tokyo", date: "", caption: "Tsukemen" },
-      { src: "/travel/japan/peach-parfait.jpg", place: "Tokyo", date: "", caption: "A whole-peach parfait" },
-      { src: "/travel/japan/manhole.jpg", place: "Tokyo", date: "", caption: "A cherry blossom manhole cover" },
+      { src: "/travel/japan/shinjuku.jpg", place: "Shinjuku, Tokyo", date: "", caption: "The 3D cat billboard in the rain", focus: "50% 62%" },
+      { src: "/travel/japan/tsukemen.jpg", place: "Tokyo", date: "", caption: "Tsukemen", focus: "50% 30%" },
+      { src: "/travel/japan/peach-parfait.jpg", place: "Tokyo", date: "", caption: "A whole-peach parfait", focus: "50% 35%" },
+      { src: "/travel/japan/manhole.jpg", place: "Tokyo", date: "", caption: "A cherry blossom manhole cover", focus: "50% 58%" },
     ],
   },
   {
@@ -63,7 +64,7 @@ export const countries: Country[] = [
     lat: 22.32,
     lon: 114.17,
     photos: [
-      { src: "/travel/hong-kong/harbour-night.jpg", place: "Victoria Harbour", date: "Aug 2024", caption: "Hong Kong skyline at night" },
+      { src: "/travel/hong-kong/harbour-night.jpg", place: "Victoria Harbour", date: "Aug 2024", caption: "Hong Kong skyline at night", focus: "35% 50%" },
       { src: "/travel/hong-kong/escalator.jpg", place: "Mid-Levels escalator", date: "Aug 2024" },
     ],
   },
@@ -73,9 +74,9 @@ export const countries: Country[] = [
     lat: 51.51,
     lon: -0.13,
     photos: [
-      { src: "/travel/uk/st-pauls.jpg", place: "London", date: "Aug 2018", caption: "St Paul's Cathedral" },
-      { src: "/travel/uk/london-eye.jpg", place: "London", date: "Aug 2018", caption: "The London Eye" },
-      { src: "/travel/uk/tate-fountain.jpg", place: "Tate Modern, London", date: "Aug 2018", caption: "Duchamp's Fountain" },
+      { src: "/travel/uk/st-pauls.jpg", place: "London", date: "Aug 2018", caption: "St Paul's Cathedral", focus: "50% 55%" },
+      { src: "/travel/uk/london-eye.jpg", place: "London", date: "Aug 2018", caption: "The London Eye", focus: "50% 60%" },
+      { src: "/travel/uk/tate-fountain.jpg", place: "Tate Modern, London", date: "Aug 2018", caption: "Duchamp's Fountain", focus: "50% 62%" },
       { src: "/travel/uk/diner-polaroid.jpg", place: "England", date: "Jul 2019", caption: "A polaroid with friends" },
     ],
   },
@@ -85,7 +86,7 @@ export const countries: Country[] = [
     lat: 48.86,
     lon: 2.35,
     photos: [
-      { src: "/travel/france/mont-saint-michel.jpg", place: "Mont-Saint-Michel", date: "Jun 2019" },
+      { src: "/travel/france/mont-saint-michel.jpg", place: "Mont-Saint-Michel", date: "Jun 2019", focus: "50% 45%" },
     ],
   },
   {
@@ -94,10 +95,10 @@ export const countries: Country[] = [
     lat: 43.77,
     lon: 11.26,
     photos: [
-      { src: "/travel/italy/tre-cime.jpg", place: "Tre Cime, Dolomites", date: "", caption: "Hiking at Tre Cime di Lavaredo" },
+      { src: "/travel/italy/tre-cime.jpg", place: "Tre Cime, Dolomites", date: "", caption: "Hiking at Tre Cime di Lavaredo", focus: "50% 62%" },
       { src: "/travel/italy/venice.jpg", place: "Venice", date: "", caption: "Lunch by the Grand Canal" },
-      { src: "/travel/italy/milan-sempione.jpg", place: "Milan", date: "", caption: "Parco Sempione" },
-      { src: "/travel/italy/milan-espresso.jpg", place: "Milan", date: "", caption: "An espresso" },
+      { src: "/travel/italy/milan-sempione.jpg", place: "Milan", date: "", caption: "Parco Sempione", focus: "50% 50%" },
+      { src: "/travel/italy/milan-espresso.jpg", place: "Milan", date: "", caption: "An espresso", focus: "50% 35%" },
     ],
   },
   {
@@ -106,7 +107,7 @@ export const countries: Country[] = [
     lat: 41.9,
     lon: 12.45,
     photos: [
-      { src: "/travel/vatican/st-peters.jpg", place: "St Peter's Square", date: "", caption: "St Peter's Basilica" },
+      { src: "/travel/vatican/st-peters.jpg", place: "St Peter's Square", date: "", caption: "St Peter's Basilica", focus: "50% 80%" },
     ],
   },
   {
@@ -115,7 +116,7 @@ export const countries: Country[] = [
     lat: 52.52,
     lon: 13.4,
     photos: [
-      { src: "/travel/germany/dresden.jpg", place: "Dresden", date: "Feb 2019", caption: "Dresden Cathedral" },
+      { src: "/travel/germany/dresden.jpg", place: "Dresden", date: "Feb 2019", caption: "Dresden Cathedral", focus: "50% 35%" },
     ],
   },
   {
@@ -124,7 +125,7 @@ export const countries: Country[] = [
     lat: 48.21,
     lon: 16.37,
     photos: [
-      { src: "/travel/austria/hallstatt-swan.jpg", place: "Hallstatt", date: "Jan 2019", caption: "A swan on the lake in the snow" },
+      { src: "/travel/austria/hallstatt-swan.jpg", place: "Hallstatt", date: "Jan 2019", caption: "A swan on the lake in the snow", focus: "50% 65%" },
       { src: "/travel/austria/alps-road.jpg", place: "Salzkammergut", date: "Dec 2018", caption: "Snowy forest from the car" },
     ],
   },
@@ -141,12 +142,12 @@ export const countries: Country[] = [
     lat: 52.37,
     lon: 4.9,
     photos: [
-      { src: "/travel/netherlands/tulips.jpg", place: "Bulb fields", date: "Apr 2020", caption: "Pink tulip fields" },
+      { src: "/travel/netherlands/tulips.jpg", place: "Bulb fields", date: "Apr 2020", caption: "Pink tulip fields", focus: "50% 70%" },
       { src: "/travel/netherlands/binnenhof.jpg", place: "The Hague", date: "May 2021", caption: "The Binnenhof" },
       { src: "/travel/netherlands/golf.jpg", place: "Netherlands", date: "Jun 2021", caption: "Teeing off" },
       { src: "/travel/netherlands/park.jpg", place: "Netherlands", date: "Jun 2020", caption: "Jumping with friends in the park" },
-      { src: "/travel/netherlands/cat-piano.jpg", place: "Wassenaar", date: "Mar 2021", caption: "My cat by the piano" },
-      { src: "/travel/netherlands/flowers.jpg", place: "Wassenaar", date: "Feb 2019", caption: "Flowers at home" },
+      { src: "/travel/netherlands/cat-piano.jpg", place: "Wassenaar", date: "Mar 2021", caption: "My cat by the piano", focus: "50% 40%" },
+      { src: "/travel/netherlands/flowers.jpg", place: "Wassenaar", date: "Feb 2019", caption: "Flowers at home", focus: "50% 45%" },
     ],
   },
   {
@@ -155,7 +156,7 @@ export const countries: Country[] = [
     lat: 49.61,
     lon: 6.13,
     photos: [
-      { src: "/travel/luxembourg/grund.jpg", place: "Luxembourg City", date: "Jul 2018", caption: "The Grund and the old city walls" },
+      { src: "/travel/luxembourg/grund.jpg", place: "Luxembourg City", date: "Jul 2018", caption: "The Grund and the old city walls", focus: "50% 45%" },
     ],
   },
   {
@@ -164,7 +165,7 @@ export const countries: Country[] = [
     lat: 50.85,
     lon: 4.35,
     photos: [
-      { src: "/travel/belgium/brussels.jpg", place: "Brussels", date: "Aug 2018", caption: "Brussels Town Hall" },
+      { src: "/travel/belgium/brussels.jpg", place: "Brussels", date: "Aug 2018", caption: "Brussels Town Hall", focus: "50% 28%" },
     ],
   },
   {
@@ -180,10 +181,10 @@ export const countries: Country[] = [
     lat: 37.98,
     lon: 23.73,
     photos: [
-      { src: "/travel/greece/parthenon.jpg", place: "Athens", date: "Oct 2019", caption: "The Parthenon" },
-      { src: "/travel/greece/odeon.jpg", place: "Athens", date: "Oct 2019", caption: "Odeon of Herodes Atticus" },
-      { src: "/travel/greece/vouliagmeni.jpg", place: "Lake Vouliagmeni", date: "Oct 2019" },
-      { src: "/travel/greece/ginger-cat.jpg", place: "Greece", date: "Oct 2019", caption: "A ginger cat" },
+      { src: "/travel/greece/parthenon.jpg", place: "Athens", date: "Oct 2019", caption: "The Parthenon", focus: "50% 60%" },
+      { src: "/travel/greece/odeon.jpg", place: "Athens", date: "Oct 2019", caption: "Odeon of Herodes Atticus", focus: "50% 60%" },
+      { src: "/travel/greece/vouliagmeni.jpg", place: "Lake Vouliagmeni", date: "Oct 2019", focus: "50% 62%" },
+      { src: "/travel/greece/ginger-cat.jpg", place: "Greece", date: "Oct 2019", caption: "A ginger cat", focus: "50% 40%" },
     ],
   },
   {
@@ -192,7 +193,7 @@ export const countries: Country[] = [
     lat: 64.15,
     lon: -21.94,
     photos: [
-      { src: "/travel/iceland/aurora-three.jpg", place: "Iceland", date: "Dec 2019", caption: "Three of us under the northern lights" },
+      { src: "/travel/iceland/aurora-three.jpg", place: "Iceland", date: "Dec 2019", caption: "Three of us under the northern lights", focus: "45% 50%" },
       { src: "/travel/iceland/black-sand-beach.jpg", place: "Reynisfjara", date: "Dec 2019", caption: "Black sand beach" },
     ],
   },
@@ -213,7 +214,7 @@ export const countries: Country[] = [
     lon: 14.44,
     photos: [
       { src: "/travel/czechia/strahov-library.jpg", place: "Prague", date: "Feb 2019", caption: "Strahov Library" },
-      { src: "/travel/czechia/cesky-krumlov.jpg", place: "Český Krumlov", date: "Feb 2019" },
+      { src: "/travel/czechia/cesky-krumlov.jpg", place: "Český Krumlov", date: "Feb 2019", focus: "50% 70%" },
     ],
   },
   {
@@ -231,7 +232,7 @@ export const countries: Country[] = [
     lat: 52.23,
     lon: 21.01,
     photos: [
-      { src: "/travel/poland/krakow-wawel.jpg", place: "Kraków", date: "Feb 2020", caption: "Wawel Cathedral" },
+      { src: "/travel/poland/krakow-wawel.jpg", place: "Kraków", date: "Feb 2020", caption: "Wawel Cathedral", focus: "50% 40%" },
     ],
   },
   {
@@ -240,8 +241,8 @@ export const countries: Country[] = [
     lat: 55.76,
     lon: 37.62,
     photos: [
-      { src: "/travel/russia/st-basils.jpg", place: "Moscow", date: "Oct 2019", caption: "St Basil's Cathedral" },
-      { src: "/travel/russia/ballet.jpg", place: "Moscow", date: "Oct 2019", caption: "Curtain call at the ballet" },
+      { src: "/travel/russia/st-basils.jpg", place: "Moscow", date: "Oct 2019", caption: "St Basil's Cathedral", focus: "50% 66%" },
+      { src: "/travel/russia/ballet.jpg", place: "Moscow", date: "Oct 2019", caption: "Curtain call at the ballet", focus: "50% 75%" },
     ],
   },
   {
@@ -251,11 +252,11 @@ export const countries: Country[] = [
     lon: -79.99,
     note: "Pittsburgh for CMU, and New York next.",
     photos: [
-      { src: "/travel/us/la-jolla.jpg", place: "La Jolla", date: "Mar 2026", caption: "By the water in La Jolla" },
-      { src: "/travel/us/los-angeles.jpg", place: "Los Angeles", date: "Mar 2026" },
-      { src: "/travel/us/blue-note-la.jpg", place: "Blue Note, Los Angeles", date: "", caption: "Jazz at the Blue Note" },
+      { src: "/travel/us/la-jolla.jpg", place: "La Jolla", date: "Mar 2026", caption: "By the water in La Jolla", focus: "50% 30%" },
+      { src: "/travel/us/los-angeles.jpg", place: "Los Angeles", date: "Mar 2026", focus: "50% 45%" },
+      { src: "/travel/us/blue-note-la.jpg", place: "Blue Note, Los Angeles", date: "", caption: "Jazz at the Blue Note", focus: "50% 40%" },
       { src: "/travel/us/aquarium.jpg", place: "California", date: "", caption: "At an aquarium" },
-      { src: "/travel/us/chicago.jpg", place: "Chicago", date: "", caption: "A rainy Michigan Avenue" },
+      { src: "/travel/us/chicago.jpg", place: "Chicago", date: "", caption: "A rainy Michigan Avenue", focus: "50% 55%" },
     ],
   },
   {
@@ -271,9 +272,9 @@ export const countries: Country[] = [
     lat: 19.43,
     lon: -99.13,
     photos: [
-      { src: "/travel/mexico/el-arco-boat.jpg", place: "Cabo San Lucas", date: "", caption: "On a boat by El Arco with friends" },
-      { src: "/travel/mexico/cabo-night.jpg", place: "Cabo San Lucas", date: "", caption: "By the sea at night" },
-      { src: "/travel/mexico/cabo-snorkel.jpg", place: "Cabo San Lucas", date: "", caption: "Ready to snorkel" },
+      { src: "/travel/mexico/el-arco-boat.jpg", place: "Cabo San Lucas", date: "", caption: "On a boat by El Arco with friends", focus: "50% 58%" },
+      { src: "/travel/mexico/cabo-night.jpg", place: "Cabo San Lucas", date: "", caption: "By the sea at night", focus: "45% 50%" },
+      { src: "/travel/mexico/cabo-snorkel.jpg", place: "Cabo San Lucas", date: "", caption: "Ready to snorkel", focus: "50% 40%" },
     ],
   },
 ];

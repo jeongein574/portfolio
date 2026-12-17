@@ -13,7 +13,7 @@ export function HashRing() {
       <title id="ring-t">
         A consistent hash ring: six storage nodes on a circle, with cache entries mapped to the next node clockwise and copied to the one after it.
       </title>
-      <circle cx="160" cy="160" r={r} fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="160" cy="160" r={r} fill="none" stroke="#fff" strokeWidth="1.5" />
       {keys.map((k, i) => {
         const [x, y] = pt(k, r - 34);
         const owner = Math.ceil((k / 360) * nodes) % nodes;
@@ -29,7 +29,7 @@ export function HashRing() {
         const [x, y] = pt(i * 60);
         return (
           <g key={i}>
-            <circle cx={x} cy={y} r="15" fill="currentColor" />
+            <circle cx={x} cy={y} r="15" fill="#fff" />
             <text x={x} y={y + 4.5} textAnchor="middle" fontSize="13" fontWeight="600" fill="#000">
               {String.fromCharCode(65 + i)}
             </text>

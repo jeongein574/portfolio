@@ -99,7 +99,7 @@ export const stickers: Sticker[] = [
   {
     id: "music",
     image: "/stickers/music.png",
-    aspect: 1,
+    aspect: 0.862,
     x: -1.12,
     z: 1.62,
     size: 0.6,

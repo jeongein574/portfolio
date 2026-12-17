@@ -246,7 +246,7 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
                 {current.photos.map((ph) => (
                   <li key={ph.src}>
                     <button className="travel-thumb" onClick={() => setOpen({ ...ph, country: current.name })} aria-label={`Open photo: ${ph.caption ?? ph.place}`}>
-                      <Image src={ph.src} alt={ph.caption ?? `${ph.place}, ${current.name}`} width={400} height={300} sizes="200px" />
+                      <Image src={ph.src} alt={ph.caption ?? `${ph.place}, ${current.name}`} width={400} height={300} sizes="200px" style={ph.focus ? { objectPosition: ph.focus } : undefined} />
                     </button>
                     <span>{[ph.place, ph.date].filter(Boolean).join(", ")}</span>
                   </li>
