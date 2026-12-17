@@ -5,11 +5,11 @@ import { site } from "@/content";
 import { Nav, Footer } from "@/components/Chrome";
 import "./globals.css";
 
-// Instrument Sans (SIL Open Font License), self-hosted variable font.
+// Inter Tight (SIL Open Font License), self-hosted variable font.
 const sans = localFont({
-  src: "../fonts/instrument-sans.woff2",
+  src: "../fonts/inter-tight.woff2",
   variable: "--font-sans",
-  weight: "400 700",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   verification: { google: "_YJlO90eSoye2AQOhbkRAzNbejzCGiTgAD4RNR3NtHc" },
 };
 
-export const viewport: Viewport = { themeColor: "#efebe4" };
+export const viewport: Viewport = { themeColor: "#f7f7f7" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

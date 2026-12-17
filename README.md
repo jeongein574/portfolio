@@ -13,10 +13,14 @@ Open http://localhost:3000.
 
 ## How the home page works
 
-1. The **3D laptop** shows as soon as the page loads.
-2. **Controls** (`src/components/LaptopScene.tsx`, built with three.js via React Three Fiber): Drag to turn, right-drag to move, + and − to zoom. On phones, "Turn it around" turns on dragging.
-3. **Stickers:** hovering shows a speech bubble next to the cursor that flips sides to stay on screen; clicking keeps it open so its link can be clicked. They're defined in `stickers` in `src/content.ts` (position, size, tilt, card text, link).
-4. **Scrolling** opens the lid, plays the intro video (`public/intro.mp4`) on the laptop screen, moves the camera into the screen, then fades into the rest of the site.
+1. The **3D laptop** shows as soon as the page loads (`src/components/LaptopScene.tsx`, three.js via React Three Fiber). Drag to turn, right-drag to move, + and − to zoom. On phones, "Turn it around" turns on dragging.
+2. **Stickers:** hovering shows a speech bubble next to the cursor that flips sides to stay on screen; clicking keeps it open so its link works. Defined in `stickers` in `src/content.ts`.
+3. **Scrolling** opens the lid (the screen shows the white EJ mark on black) and moves the camera into the screen.
+4. When the camera is inside the screen, the **logo flickers** black and white, a pink and red glow blurs in, and the site opens with the **intro film** at the top (`public/intro.mp4`).
+
+## Design
+
+Styled after mouthwash.studio: near-white paper (#F7F7F7), black type, warm greys (#767773, #9B9C96), one tight grotesk (Inter Tight), and loud colour only in the media: red #FF3B1F, pink #FF4FB8, blue #2340FF, green #1F5A2E. Media sharpens from a blur as it scrolls in, the header inverts over whatever is behind it, and info pages are black. Tokens are at the top of `src/app/globals.css`.
 
 ## Updating content
 
@@ -36,15 +40,17 @@ Everything you read on the site lives in `src/content.ts`.
 
 ## Intro video
 
-`public/intro.mp4` (4.2 s, 1920×1080) is a re-timed version of the Ein Jeong animation: 정아인 appears, 아 and 인 drift away, the E and J of the 정/EJ mark move apart into "Ein Jeong", and it holds on the full name.
+`public/intro.mp4` (4.2 s, 1920×1080) is a re-timed version of the Ein Jeong animation, white on black with a drifting pink and red glow: 정아인 blurs in, 아 and 인 drift away, the E and J of the 정/EJ mark move apart into "Ein Jeong", and it holds on the full name.
 
 ## Pages
 
-- `/`: laptop, intro, experience, projects, about, contact
+- `/`: laptop, then the intro film, statement, selected work, experience
+- `/experience`: everything, grouped into industry, research and campus
+- `/about`: black information page
 - `/cmu`: campus activities (linked from the CMU sticker)
 - `/research`: the three labs (linked from the labs sticker)
 - `/travel`, `/travel/gallery`: travel map and photo gallery (linked from the globe sticker)
 
 ## Fonts
 
-Instrument Sans, self-hosted in `src/fonts` (SIL Open Font License).
+Inter Tight, self-hosted in `src/fonts` (SIL Open Font License).

@@ -8,10 +8,11 @@ export const metadata: Metadata = { title: "Travel photos | Ein Jeong" };
 export default function GalleryPage() {
   const withPhotos = countries.filter((c) => c.photos.length > 0);
   return (
-    <main className="subpage wrap">
-      <p className="back"><Link href="/travel">Back to the map</Link></p>
-      <h1 className="sub-title">Photos</h1>
-      <p className="sub-lead">Everything from the travel log, by country.</p>
+    <main className="page pad">
+      <h1 className="statement page-title">
+        Photos. <span className="grey">Everything from the travel log, by country, with where and when.</span>
+      </h1>
+      <p className="page-back"><Link href="/travel">Back to the map</Link></p>
 
       {withPhotos.length > 0 && (
         <nav className="gallery-jump" aria-label="Countries">
@@ -29,7 +30,7 @@ export default function GalleryPage() {
 
       {withPhotos.map((c) => (
         <section key={c.name} id={c.iso} className="gallery-country" aria-labelledby={`h-${c.iso}`}>
-          <h2 id={`h-${c.iso}`} className="h3">{c.name}</h2>
+          <h2 id={`h-${c.iso}`} className="group-h">{c.name}</h2>
           <ul className="gallery-grid">
             {c.photos.map((p) => (
               <li key={p.src}>

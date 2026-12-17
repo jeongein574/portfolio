@@ -70,7 +70,7 @@ export const stickers: Sticker[] = [
       "K-ISMS-P compliance reviews and data center audits for a global cloud service provider.",
       "Client deliverables on control gaps and remediation.",
     ],
-    link: { label: "All experience", href: "/#experience" },
+    link: { label: "All experience", href: "/experience" },
   },
   {
     id: "kis",
@@ -87,7 +87,7 @@ export const stickers: Sticker[] = [
       "Modeled department-level ROI of AI applications.",
       "Presented Korean real estate trends and 2025–26 asset forecasts.",
     ],
-    link: { label: "All experience", href: "/#experience" },
+    link: { label: "All experience", href: "/experience" },
   },
   {
     id: "labs",
@@ -117,15 +117,15 @@ export const stickers: Sticker[] = [
     title: "Jazz piano",
     subtitle: "Off the clock",
     lines: ["I play jazz piano and violin, and also play tennis, swim and take photos."],
-    link: { label: "About me", href: "/#about" },
+    link: { label: "About me", href: "/about" },
   },
   {
     id: "travel",
     image: "/stickers/travel.png",
-    aspect: 1.077,
+    aspect: 1,
     x: 1.3,
     z: 1.05,
-    size: 0.52,
+    size: 0.46,
     rot: 8,
     title: "Travel log",
     subtitle: "I love traveling",
@@ -143,7 +143,7 @@ export const stickers: Sticker[] = [
     title: "Ein Jeong",
     subtitle: "AI, security and operations",
     lines: ["Joining Surge AI in New York as a Product Operations Manager after graduation."],
-    link: { label: "Get in touch", href: "/#contact" },
+    link: { label: "About me", href: "/about" },
   },
 ];
 
@@ -309,11 +309,15 @@ export type Project = {
   built: string;
   visual?: "ring" | "raft" | { src: string; alt: string };
   links?: { label: string; href: string }[];
+  tags: string[];
+  color: string; // tile colour
 };
 
 export const projects: Project[] = [
   {
     slug: "prefixcache",
+    tags: ["Systems", "AI infrastructure", "Go"],
+    color: "#ff3b1f",
     name: "PrefixCache",
     what: "A distributed, fault-tolerant KV-cache store for LLM serving.",
     context: "15-440 Distributed Systems, Fall 2026, with Eugene Hwang",
@@ -324,6 +328,8 @@ export const projects: Project[] = [
   },
   {
     slug: "raft",
+    tags: ["Systems", "Fault tolerance", "Go"],
+    color: "#000000",
     name: "Raft",
     what: "The Raft consensus protocol, implemented from the paper.",
     context: "15-440 Distributed Systems, Fall 2026",
@@ -334,6 +340,8 @@ export const projects: Project[] = [
   },
   {
     slug: "opengym",
+    tags: ["Product", "Operations", "Hardware"],
+    color: "#1f5a2e",
     name: "OpenGym",
     what: "Live gym occupancy for CMU students.",
     context: "Business Technology Group, 2023–24, technical product manager",
@@ -348,6 +356,8 @@ export const projects: Project[] = [
   },
   {
     slug: "sippin",
+    tags: ["Web", "AI", "Django"],
+    color: "#2340ff",
     name: "Sippin",
     what: "A web app for finding cafés around Pittsburgh.",
     context: "Team project with Irine and Qian",

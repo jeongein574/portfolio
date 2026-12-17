@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { geoEqualEarth, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
@@ -25,17 +24,31 @@ function buildMap() {
     const [x, y] = projection([c.lon, c.lat]) ?? [0, 0];
     return { name: c.name, x: +x.toFixed(1), y: +y.toFixed(1) };
   });
-  return { shapes, pins };
+  const box = (w: number, s: number, e: number, n: number) => {
+    const [x0, y0] = projection([w, n]) ?? [0, 0];
+    const [x1, y1] = projection([e, s]) ?? [W, H];
+    const [x2] = projection([w, s]) ?? [0, 0];
+    const [x3] = projection([e, n]) ?? [W, 0];
+    const left = Math.min(x0, x2), right = Math.max(x1, x3);
+    return [+left.toFixed(1), +y0.toFixed(1), +(right - left).toFixed(1), +(y1 - y0).toFixed(1)] as [number, number, number, number];
+  };
+  const regions = {
+    World: [0, 0, W, H] as [number, number, number, number],
+    Europe: box(-26, 35, 42, 71),
+    Asia: box(95, 5, 150, 45),
+    Americas: box(-125, 10, -60, 55),
+  };
+  return { shapes, pins, regions };
 }
 
 export default function TravelPage() {
-  const { shapes, pins } = buildMap();
+  const { shapes, pins, regions } = buildMap();
   return (
-    <main className="subpage wrap">
-      <p className="back"><Link href="/">Back to the laptop</Link></p>
-      <h1 className="sub-title">Travel log</h1>
-      <p className="sub-lead">I love traveling. Each pin is a country I’ve been to, with the photos I took there.</p>
-      <TravelMap width={W} height={H} shapes={shapes} visited={countries.map((c) => c.iso)} pins={pins} countries={countries} />
+    <main className="page pad">
+      <h1 className="statement page-title">
+        Travel log. <span className="grey">I love traveling. {countries.length} countries so far; each pin holds the photos I took there.</span>
+      </h1>
+      <TravelMap width={W} height={H} shapes={shapes} visited={countries.map((c) => c.iso)} pins={pins} countries={countries} regions={regions} />
     </main>
   );
 }

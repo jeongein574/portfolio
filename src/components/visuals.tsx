@@ -20,8 +20,8 @@ export function HashRing() {
         const [nx, ny] = pt(owner * 60, r);
         return (
           <g key={i}>
-            <line x1={x} y1={y} x2={nx} y2={ny} stroke="var(--accent)" strokeWidth="1.25" />
-            <rect x={x - 5} y={y - 5} width="10" height="10" fill="var(--accent)" />
+            <line x1={x} y1={y} x2={nx} y2={ny} stroke="#000" strokeWidth="2" />
+            <rect x={x - 6} y={y - 6} width="12" height="12" fill="#000" />
           </g>
         );
       })}
@@ -29,8 +29,8 @@ export function HashRing() {
         const [x, y] = pt(i * 60);
         return (
           <g key={i}>
-            <circle cx={x} cy={y} r="15" fill="var(--paper)" stroke="currentColor" strokeWidth="1.5" />
-            <text x={x} y={y + 4.5} textAnchor="middle" fontSize="13" fill="currentColor">
+            <circle cx={x} cy={y} r="15" fill="#fff" stroke="#fff" strokeWidth="1.5" />
+            <text x={x} y={y + 4.5} textAnchor="middle" fontSize="13" fill="#000">
               {String.fromCharCode(65 + i)}
             </text>
           </g>
@@ -61,7 +61,7 @@ export function RaftLogs() {
           </text>
           {Array.from({ length: 9 }, (_, i) => {
             const has = i < row.n;
-            const fill = !has ? "none" : i < row.committed ? "var(--accent)" : "var(--accent-soft)";
+            const fill = !has ? "none" : i < row.committed ? "#ff4fb8" : "rgba(255,255,255,0.35)";
             return (
               <rect
                 key={i}
@@ -93,8 +93,8 @@ export function MapPins() {
       {[60, 140, 220, 300].map((x) => <line key={x} y1="0" y2="260" x1={x} x2={x} stroke="currentColor" strokeOpacity=".25" />)}
       {pins.map(([x, y], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
-          <path d="M0 0 C-12 -14 -12 -30 0 -30 C12 -30 12 -14 0 0Z" fill={i === 2 ? "var(--accent)" : "currentColor"} />
-          <circle cy="-20" r="4" fill="var(--paper)" />
+          <path d="M0 0 C-12 -14 -12 -30 0 -30 C12 -30 12 -14 0 0Z" fill={i === 2 ? "#ff3b1f" : "currentColor"} />
+          <circle cy="-20" r="4" fill="#2340ff" />
         </g>
       ))}
     </svg>

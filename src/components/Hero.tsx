@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { stickers } from "@/content";
 import type { SceneApi } from "./LaptopScene";
+import { LogoFlicker } from "./Motion";
 
 const LaptopScene = dynamic(() => import("./LaptopScene"), { ssr: false });
 
@@ -90,10 +91,30 @@ export default function Hero() {
   const [pinned, setPinned] = useState<Anchor | null>(null);
   const [exploring, setExploring] = useState(false);
   const coarse = useCoarsePointer();
+  const [flicker, setFlicker] = useState<"idle" | "playing" | "done">("idle");
 
   useEffect(() => {
-    document.documentElement.style.overflow = exploring ? "hidden" : "";
-  }, [exploring]);
+    document.documentElement.style.overflow = exploring || flicker === "playing" ? "hidden" : "";
+  }, [exploring, flicker]);
+
+  // Once the laptop is fully open and the camera is inside the screen, flicker the logo and open the site.
+  useEffect(() => {
+    if (p >= 0.97 && flicker === "idle") {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        setFlicker("done");
+        return;
+      }
+      setFlicker("playing");
+    }
+    if (p < 0.5 && flicker === "done") setFlicker("idle");
+  }, [p, flicker]);
+
+  const finishFlicker = useCallback(() => {
+    setFlicker("done");
+    const site = document.getElementById("site");
+    if (site) window.scrollTo({ top: site.offsetTop, behavior: "instant" as ScrollBehavior });
+  }, []);
 
   // Scroll progress through the tall hero wrapper drives the lid, camera and screen video.
   useEffect(() => {
@@ -191,7 +212,8 @@ export default function Hero() {
 
         {bubble && <StickerBubble key={bubble.id + (pinned ? "-pin" : "")} anchor={bubble} pinned={!!pinned} onClose={() => setPinned(null)} />}
 
-        <div className="hero3d-fade" style={{ opacity: Math.max(0, (p - 0.8) / 0.2) }} aria-hidden="true" />
+        <div className="hero3d-fade" style={{ opacity: Math.max(0, (p - 0.86) / 0.12) }} aria-hidden="true" />
+        {flicker === "playing" && <LogoFlicker onDone={finishFlicker} />}
       </div>
     </div>
   );

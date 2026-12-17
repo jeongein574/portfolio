@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { groups, about } from "@/content";
 import { Roles } from "@/components/Roles";
 
@@ -8,20 +7,24 @@ export const metadata: Metadata = { title: "Carnegie Mellon | Ein Jeong" };
 export default function CmuPage() {
   const campus = groups.find((g) => g.id === "campus")!;
   return (
-    <main className="subpage wrap">
-      <p className="back"><Link href="/">Back to the laptop</Link></p>
-      <h1 className="sub-title">Carnegie Mellon</h1>
-      <p className="sub-lead">
-        {about.education.degree}, {about.education.when}. Outside class, this is where I learned to lead teams and ship things with other people.
-      </p>
-      <h2 className="h3">Campus</h2>
-      <Roles roles={campus.roles} open />
-      <h2 className="h3">Courses I’ve taken</h2>
-      <p className="sub-body">{about.education.courses}.</p>
-      <h2 className="h3">Honors</h2>
-      {about.honors.map((h) => (
-        <p key={h.name} className="sub-body">{h.name}: {h.note}</p>
-      ))}
+    <main className="page pad">
+      <h1 className="statement page-title">
+        Carnegie Mellon. <span className="grey">{about.education.degree}, {about.education.when}. Outside class, this is where I learned to lead teams and ship things with other people.</span>
+      </h1>
+      <section className="page-group" aria-labelledby="campus-h">
+        <h2 id="campus-h" className="group-h">Campus</h2>
+        <Roles roles={campus.roles} open />
+      </section>
+      <section className="page-group" aria-labelledby="courses-h">
+        <h2 id="courses-h" className="group-h">Courses</h2>
+        <p className="page-body">{about.education.courses}.</p>
+      </section>
+      <section className="page-group" aria-labelledby="honors-h">
+        <h2 id="honors-h" className="group-h">Honors</h2>
+        {about.honors.map((h) => (
+          <p key={h.name} className="page-body">{h.name}. <span className="grey">{h.note}</span></p>
+        ))}
+      </section>
     </main>
   );
 }

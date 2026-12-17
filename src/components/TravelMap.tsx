@@ -15,9 +15,13 @@ type Props = {
   visited: string[];
   pins: MapPin[];
   countries: Country[];
+  regions: Record<string, [number, number, number, number]>;
 };
 
-export default function TravelMap({ width, height, shapes, visited, pins, countries }: Props) {
+export default function TravelMap({ width, height, shapes, visited, pins, countries, regions }: Props) {
+  const [region, setRegion] = useState("World");
+  const vb = regions[region] ?? [0, 0, width, height];
+  const k = vb[2] / width; // pin size follows the zoom
   const [active, setActive] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
   const current = countries.find((c) => c.name === (pinned ?? active));
@@ -25,7 +29,14 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
   return (
     <div className="travel">
       <div className="travel-map">
-        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="World map with a pin on each country I have visited">
+        <div className="travel-regions" role="group" aria-label="Zoom the map">
+          {Object.keys(regions).map((r) => (
+            <button key={r} className={r === region ? "is-on" : ""} aria-pressed={r === region} onClick={() => setRegion(r)}>
+              {r}
+            </button>
+          ))}
+        </div>
+        <svg viewBox={vb.join(" ")} style={{ aspectRatio: `${width} / ${height}` }} preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map with a pin on each country I have visited">
           <g>
             {shapes.map((s) => (
               <path key={s.id} d={s.d} className={visited.includes(s.id) ? "land visited" : "land"} />
@@ -37,7 +48,7 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
               <g
                 key={p.name}
                 className={`pin ${on ? "is-on" : ""}`}
-                transform={`translate(${p.x} ${p.y})`}
+                transform={`translate(${p.x} ${p.y}) scale(${Math.max(0.25, k)})`}
                 tabIndex={0}
                 role="button"
                 aria-label={`${p.name}: show photos`}

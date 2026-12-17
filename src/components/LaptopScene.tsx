@@ -87,43 +87,39 @@ function StickerMesh({ s, enabled, onPick, onHover }: StickerProps) {
   );
 }
 
-// The laptop screen plays the Ein Jeong intro video as the lid opens.
+// The laptop screen shows the white EJ mark on black, ready for the logo flicker.
 const SCREEN_W = W - 0.24;
 const SCREEN_H = D - 0.3;
 
-function useScreenVideo(progress: MutableRefObject<number>) {
-  const { video, texture } = useMemo(() => {
-    const v = document.createElement("video");
-    v.src = "/intro.mp4";
-    v.muted = true;
-    v.playsInline = true;
-    v.preload = "auto";
-    v.setAttribute("muted", "");
-    v.setAttribute("playsinline", "");
-    const t = new THREE.VideoTexture(v);
-    t.colorSpace = THREE.SRGBColorSpace;
-    // Cover-fit the 16:9 video onto the screen (crops a little at the sides).
-    const videoAspect = 16 / 9;
-    const screenAspect = SCREEN_W / SCREEN_H;
-    t.repeat.set(screenAspect / videoAspect, 1);
-    t.offset.set((1 - screenAspect / videoAspect) / 2, 0);
-    return { video: v, texture: t };
+function useScreenTexture() {
+  return useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = 1600;
+    c.height = Math.round((1600 * SCREEN_H) / SCREEN_W);
+    const ctx = c.getContext("2d")!;
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, c.width, c.height);
+    const img = new Image();
+    img.onload = () => {
+      const h = 150;
+      const w = (img.width / img.height) * h;
+      // draw the mark in white
+      const off = document.createElement("canvas");
+      off.width = w;
+      off.height = h;
+      const o = off.getContext("2d")!;
+      o.drawImage(img, 0, 0, w, h);
+      o.globalCompositeOperation = "source-in";
+      o.fillStyle = "#fff";
+      o.fillRect(0, 0, w, h);
+      ctx.drawImage(off, (c.width - w) / 2, (c.height - h) / 2);
+      tex.needsUpdate = true;
+    };
+    img.src = "/brand/EJ.svg";
+    return tex;
   }, []);
-
-  useEffect(() => () => video.pause(), [video]);
-
-  useFrame(() => {
-    const p = progress.current;
-    if (p > 0.04 && video.paused && !video.ended) {
-      video.play().catch(() => {});
-    } else if (p < 0.01 && (video.currentTime > 0 || !video.paused)) {
-      // Closed again: rewind so it plays from the start next time.
-      video.pause();
-      video.currentTime = 0;
-    }
-  });
-
-  return texture;
 }
 
 function Keyboard() {
@@ -168,7 +164,7 @@ function Keyboard() {
 
 function Laptop({ progress, interactive, onPick, onHover }: Pick<Props, "progress" | "interactive" | "onPick" | "onHover">) {
   const lid = useRef<THREE.Group>(null!);
-  const screenTex = useScreenVideo(progress);
+  const screenTex = useScreenTexture();
 
   useFrame(() => {
     const t = ease(clamp01(progress.current / 0.5));
@@ -217,7 +213,11 @@ function CameraRig({ progress, interactive, apiRef }: Pick<Props, "progress" | "
   // Pull the camera back on tall (phone) screens so the whole laptop fits.
   const fit = Math.max(1, 0.95 / (size.width / size.height));
   const closedCam = useMemo(
-    () => CLOSED_TARGET.clone().add(CLOSED_CAM.clone().sub(CLOSED_TARGET).multiplyScalar(fit)),
+    () => {
+      const v = CLOSED_TARGET.clone().add(CLOSED_CAM.clone().sub(CLOSED_TARGET).multiplyScalar(fit));
+      v.x = CLOSED_CAM.x / fit; // keep the laptop centred on narrow screens
+      return v;
+    },
     [fit],
   );
   useEffect(() => {
@@ -305,12 +305,12 @@ export default function LaptopScene({ progress, interactive, onPick, onHover, ap
       gl={{ antialias: true, alpha: true }}
       style={{ touchAction: interactive ? "none" : "pan-y" }}
     >
-      <hemisphereLight args={["#ffffff", "#8b8275", 0.9]} />
+      <hemisphereLight args={["#ffffff", "#bdbdb8", 0.9]} />
       <ambientLight intensity={0.35} />
       <directionalLight position={[3, 7, 5]} intensity={1.7} />
       <directionalLight position={[-4, 3, -3]} intensity={0.5} />
       <Laptop progress={progress} interactive={interactive} onPick={onPick} onHover={onHover} />
-      <ContactShadows position={[0, -0.001, 0]} opacity={0.45} scale={9} blur={2.6} far={3} color="#3a332c" />
+      <ContactShadows position={[0, -0.001, 0]} opacity={0.45} scale={9} blur={2.6} far={3} color="#2b2b2b" />
       <CameraRig progress={progress} interactive={interactive} apiRef={apiRef} />
     </Canvas>
   );
