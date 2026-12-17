@@ -252,6 +252,7 @@ export const countries: Country[] = [
     lon: -79.99,
     note: "Pittsburgh for CMU, and New York next.",
     photos: [
+      { src: "/travel/us/pittsburgh-friends.jpg", place: "Pittsburgh", date: "Apr 2025", caption: "Dressed up with friends", focus: "50% 45%" },
       { src: "/travel/us/la-jolla.jpg", place: "La Jolla", date: "Mar 2026", caption: "By the water in La Jolla", focus: "50% 30%" },
       { src: "/travel/us/los-angeles.jpg", place: "Los Angeles", date: "Mar 2026", focus: "50% 45%" },
       { src: "/travel/us/blue-note-la.jpg", place: "Blue Note, Los Angeles", date: "", caption: "Jazz at the Blue Note", focus: "50% 40%" },
@@ -272,6 +273,7 @@ export const countries: Country[] = [
     lat: 19.43,
     lon: -99.13,
     photos: [
+      { src: "/travel/mexico/cabo-sunset.jpg", place: "Cabo San Lucas", date: "", caption: "Sunset over the rooftops", focus: "50% 55%" },
       { src: "/travel/mexico/el-arco-boat.jpg", place: "Cabo San Lucas", date: "", caption: "On a boat by El Arco with friends", focus: "50% 58%" },
       { src: "/travel/mexico/cabo-night.jpg", place: "Cabo San Lucas", date: "", caption: "By the sea at night", focus: "45% 50%" },
       { src: "/travel/mexico/cabo-snorkel.jpg", place: "Cabo San Lucas", date: "", caption: "Ready to snorkel", focus: "50% 40%" },
