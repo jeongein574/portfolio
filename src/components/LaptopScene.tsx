@@ -26,11 +26,19 @@ export type SceneApi = { zoom: (factor: number) => void; reset: () => void };
 type Props = {
   progress: MutableRefObject<number>;
   interactive: boolean;
-  onPick: (id: string) => void;
+  onPick: (id: string, x: number, y: number) => void;
+  onHover: (id: string | null, x?: number, y?: number) => void;
   apiRef: MutableRefObject<SceneApi | null>;
 };
 
-function StickerMesh({ s, onPick, enabled }: { s: Sticker; onPick: (id: string) => void; enabled: boolean }) {
+type StickerProps = {
+  s: Sticker;
+  enabled: boolean;
+  onPick: Props["onPick"];
+  onHover: Props["onHover"];
+};
+
+function StickerMesh({ s, enabled, onPick, onHover }: StickerProps) {
   const tex = useTexture(s.image);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
@@ -55,15 +63,22 @@ function StickerMesh({ s, onPick, enabled }: { s: Sticker; onPick: (id: string) 
         e.stopPropagation();
         setHover(true);
         document.body.style.cursor = "pointer";
+        onHover(s.id, e.clientX, e.clientY);
+      }}
+      onPointerMove={(e) => {
+        if (!enabled) return;
+        e.stopPropagation();
+        onHover(s.id, e.clientX, e.clientY);
       }}
       onPointerOut={() => {
         setHover(false);
         document.body.style.cursor = "";
+        onHover(null);
       }}
       onClick={(e) => {
         if (!enabled) return;
         e.stopPropagation();
-        onPick(s.id);
+        onPick(s.id, e.clientX, e.clientY);
       }}
     >
       <planeGeometry args={[s.size, s.size * s.aspect]} />
@@ -72,37 +87,43 @@ function StickerMesh({ s, onPick, enabled }: { s: Sticker; onPick: (id: string) 
   );
 }
 
-function useScreenTexture() {
-  return useMemo(() => {
-    const c = document.createElement("canvas");
-    c.width = 1600;
-    c.height = 1060;
-    const ctx = c.getContext("2d")!;
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    const draw = (logo?: HTMLImageElement) => {
-      ctx.fillStyle = "#efebe4";
-      ctx.fillRect(0, 0, c.width, c.height);
-      if (logo) {
-        const h = 330;
-        const w = (logo.width / logo.height) * h;
-        ctx.drawImage(logo, (c.width - w) / 2, 250, w, h);
-      }
-      ctx.fillStyle = "#111";
-      ctx.textAlign = "center";
-      ctx.font = "500 64px 'Helvetica Neue', Arial, sans-serif";
-      ctx.fillText("Ein Jeong", c.width / 2, 700);
-      ctx.fillStyle = "#6b645b";
-      ctx.font = "400 40px 'Helvetica Neue', Arial, sans-serif";
-      ctx.fillText("AI, security and operations", c.width / 2, 770);
-      tex.needsUpdate = true;
-    };
-    draw();
-    const img = new Image();
-    img.onload = () => draw(img);
-    img.src = "/brand/EJ.svg";
-    return tex;
+// The laptop screen plays the Ein Jeong intro video as the lid opens.
+const SCREEN_W = W - 0.24;
+const SCREEN_H = D - 0.3;
+
+function useScreenVideo(progress: MutableRefObject<number>) {
+  const { video, texture } = useMemo(() => {
+    const v = document.createElement("video");
+    v.src = "/intro.mp4";
+    v.muted = true;
+    v.playsInline = true;
+    v.preload = "auto";
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    const t = new THREE.VideoTexture(v);
+    t.colorSpace = THREE.SRGBColorSpace;
+    // Cover-fit the 16:9 video onto the screen (crops a little at the sides).
+    const videoAspect = 16 / 9;
+    const screenAspect = SCREEN_W / SCREEN_H;
+    t.repeat.set(screenAspect / videoAspect, 1);
+    t.offset.set((1 - screenAspect / videoAspect) / 2, 0);
+    return { video: v, texture: t };
   }, []);
+
+  useEffect(() => () => video.pause(), [video]);
+
+  useFrame(() => {
+    const p = progress.current;
+    if (p > 0.04 && video.paused && !video.ended) {
+      video.play().catch(() => {});
+    } else if (p < 0.01 && (video.currentTime > 0 || !video.paused)) {
+      // Closed again: rewind so it plays from the start next time.
+      video.pause();
+      video.currentTime = 0;
+    }
+  });
+
+  return texture;
 }
 
 function Keyboard() {
@@ -145,9 +166,9 @@ function Keyboard() {
   );
 }
 
-function Laptop({ progress, interactive, onPick }: Pick<Props, "progress" | "interactive" | "onPick">) {
+function Laptop({ progress, interactive, onPick, onHover }: Pick<Props, "progress" | "interactive" | "onPick" | "onHover">) {
   const lid = useRef<THREE.Group>(null!);
-  const screenTex = useScreenTexture();
+  const screenTex = useScreenVideo(progress);
 
   useFrame(() => {
     const t = ease(clamp01(progress.current / 0.5));
@@ -177,12 +198,12 @@ function Laptop({ progress, interactive, onPick }: Pick<Props, "progress" | "int
           <meshStandardMaterial color="#141414" roughness={0.3} />
         </mesh>
         <mesh position={[0, -0.003, D / 2 + 0.02]} rotation={[Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[W - 0.24, D - 0.3]} />
-          <meshBasicMaterial map={screenTex} toneMapped={false} />
+          <planeGeometry args={[SCREEN_W, SCREEN_H]} />
+          <meshBasicMaterial map={screenTex} toneMapped={false} color="#ffffff" />
         </mesh>
         <Suspense fallback={null}>
           {stickers.map((s) => (
-            <StickerMesh key={s.id} s={s} onPick={onPick} enabled={interactive} />
+            <StickerMesh key={s.id} s={s} onPick={onPick} onHover={onHover} enabled={interactive} />
           ))}
         </Suspense>
       </group>
@@ -276,7 +297,7 @@ function CameraRig({ progress, interactive, apiRef }: Pick<Props, "progress" | "
   );
 }
 
-export default function LaptopScene({ progress, interactive, onPick, apiRef }: Props) {
+export default function LaptopScene({ progress, interactive, onPick, onHover, apiRef }: Props) {
   return (
     <Canvas
       dpr={[1, 2]}
@@ -288,7 +309,7 @@ export default function LaptopScene({ progress, interactive, onPick, apiRef }: P
       <ambientLight intensity={0.35} />
       <directionalLight position={[3, 7, 5]} intensity={1.7} />
       <directionalLight position={[-4, 3, -3]} intensity={0.5} />
-      <Laptop progress={progress} interactive={interactive} onPick={onPick} />
+      <Laptop progress={progress} interactive={interactive} onPick={onPick} onHover={onHover} />
       <ContactShadows position={[0, -0.001, 0]} opacity={0.45} scale={9} blur={2.6} far={3} color="#3a332c" />
       <CameraRig progress={progress} interactive={interactive} apiRef={apiRef} />
     </Canvas>

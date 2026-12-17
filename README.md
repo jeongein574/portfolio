@@ -13,10 +13,10 @@ Open http://localhost:3000.
 
 ## How the home page works
 
-1. **Intro video** (`public/intro.mp4`) plays once per visit. Skip button or Esc ends it. It's skipped for people who turn on reduced motion.
-2. **3D laptop** (`src/components/LaptopScene.tsx`, built with three.js via React Three Fiber). Drag to turn, right-drag to move, + and − to zoom. On phones, "Turn it around" turns on dragging.
-3. **Stickers** are clickable and open a card. They're defined in `stickers` in `src/content.ts` (position, size, tilt, card text, link).
-4. **Scrolling** opens the lid and moves the camera into the screen, then fades into the rest of the site.
+1. The **3D laptop** shows as soon as the page loads.
+2. **Controls** (`src/components/LaptopScene.tsx`, built with three.js via React Three Fiber): Drag to turn, right-drag to move, + and − to zoom. On phones, "Turn it around" turns on dragging.
+3. **Stickers:** hovering shows a speech bubble next to the cursor that flips sides to stay on screen; clicking keeps it open so its link can be clicked. They're defined in `stickers` in `src/content.ts` (position, size, tilt, card text, link).
+4. **Scrolling** opens the lid, plays the intro video (`public/intro.mp4`) on the laptop screen, moves the camera into the screen, then fades into the rest of the site.
 
 ## Updating content
 
