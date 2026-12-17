@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SoundButton from "./SoundButton";
+import { armAudioUnlock, whenAudio } from "@/lib/audio";
 
 /** A close-up of an electric guitar: pickups, bridge, end of the fingerboard and six strings.
  *  Click a string, or drag across them to strum. Each string bounces and plays its note. */
@@ -41,7 +42,7 @@ export default function GuitarStrings() {
     const c = canvas.current!;
     const ctx = c.getContext("2d")!;
     const strings: S[] = NOTES.map((_, i) => ({ amp: 0, t: 0, f: 13 + i * 2.2 }));
-    let ac: AudioContext | null = null;
+    const disarm = armAudioUnlock();
     let bufs: AudioBuffer[] = [];
     let W = 0;
     let H = 0;
@@ -122,10 +123,10 @@ export default function GuitarStrings() {
       strings[i].amp = Math.min(14, strings[i].amp + 6 + strength * 6);
       strings[i].t = 0;
       if (!soundRef.current) return;
-      if (!ac) {
-        ac = new AudioContext();
-        bufs = NOTES.map((f) => pluckBuffer(ac!, f));
-      }
+      whenAudio((ac) => pluck(ac, i, strength));
+    };
+    const pluck = (ac: AudioContext, i: number, strength: number) => {
+      if (!bufs.length) bufs = NOTES.map((f) => pluckBuffer(ac, f));
       const src = ac.createBufferSource();
       src.buffer = bufs[i];
       const gain = ac.createGain();
@@ -251,11 +252,11 @@ export default function GuitarStrings() {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      disarm();
       c.removeEventListener("pointerdown", onDown);
       c.removeEventListener("pointermove", onMove);
       c.removeEventListener("pointerup", onUp);
       c.removeEventListener("pointercancel", onUp);
-      ac?.close();
     };
   }, []);
 

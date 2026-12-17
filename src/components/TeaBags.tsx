@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SoundButton from "./SoundButton";
+import { armAudioUnlock, whenAudio } from "@/lib/audio";
 
 /** Three glassine tea bags filled with glass beads (flowers, leaves, stars, crystals).
  *  The beads drop into place once; after that nothing moves until a bag is clicked,
@@ -166,7 +167,7 @@ export default function TeaBags() {
     });
 
     // a few glassy notes, like a wind chime
-    let ac: AudioContext | null = null;
+    const disarm = armAudioUnlock();
     // each bag rings in its own register
     const SCALES = [
       [880, 987.8, 1174.7, 1318.5, 1480],
@@ -175,7 +176,9 @@ export default function TeaBags() {
     ];
     const chime = (bag: number) => {
       if (!soundRef.current) return;
-      ac = ac ?? new AudioContext();
+      whenAudio((ac) => ring(ac, bag));
+    };
+    const ring = (ac: AudioContext, bag: number) => {
       const scale = SCALES[bag];
       const n = 3 + ((Math.random() * 3) | 0);
       for (let k = 0; k < n; k++) {
@@ -450,6 +453,7 @@ export default function TeaBags() {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      disarm();
       c.removeEventListener("pointerdown", onDown);
       c.removeEventListener("pointermove", onMove);
     };
