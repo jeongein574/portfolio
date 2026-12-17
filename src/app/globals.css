@@ -714,7 +714,7 @@ a {
 }
 .lab-card.c0 {
   background: var(--butter);
-  color: var(--purple);
+  color: #000;
 }
 .lab-card.c1 {
   background: var(--surface);
@@ -722,7 +722,7 @@ a {
 }
 .lab-card.c2 {
   background: var(--purple);
-  color: var(--butter);
+  color: #fff;
 }
 /* a strip of polka dots across the top of each lab card */
 .lab-card {
@@ -834,13 +834,13 @@ a {
   --c: var(--coral);
   --flap: #c4512e;
   --flap-dot: var(--on-coral);
-  --ink-c: var(--espresso);
+  --ink-c: #000;
 }
 .env.k1 {
   --c: var(--citron);
   --flap: #b8c16f;
   --flap-dot: var(--on-citron);
-  --ink-c: var(--on-citron);
+  --ink-c: #000;
 }
 .env-body {
   position: relative;
@@ -1208,7 +1208,7 @@ a {
 }
 .travel-chips button:hover {
   background: var(--purple);
-  color: var(--on-purple);
+  color: #fff;
 }
 .music-years {
   position: relative;

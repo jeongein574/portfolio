@@ -30,7 +30,7 @@ export function HashRing() {
         return (
           <g key={i}>
             <circle cx={x} cy={y} r="15" fill="currentColor" />
-            <text x={x} y={y + 4.5} textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "var(--tile)" }}>
+            <text x={x} y={y + 4.5} textAnchor="middle" fontSize="13" fontWeight="600" fill="#000">
               {String.fromCharCode(65 + i)}
             </text>
           </g>
@@ -56,7 +56,7 @@ export function RaftLogs() {
       </title>
       {rows.map((row, r) => (
         <g key={r} transform={`translate(0 ${12 + r * 42})`}>
-          <text x="0" y="19" fontSize="13" fill="currentColor" fontWeight={r === 0 ? 700 : 400}>
+          <text x="0" y="19" fontSize="13" fill="#fff" fontWeight={r === 0 ? 700 : 400}>
             {row.name}
           </text>
           {Array.from({ length: 9 }, (_, i) => {
