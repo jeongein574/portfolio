@@ -35,9 +35,6 @@ export const countries: Country[] = [
       { src: "/travel/korea/kpmg-seoul.jpg", place: "Seoul", date: "Summer 2026", caption: "At KPMG" },
       { src: "/travel/korea/jeju-graduation.jpg", place: "Jeju", date: "Jun 2023", caption: "Graduation at NLCS Jeju" },
       { src: "/travel/korea/jeju-polaroids.jpg", place: "Jeju", date: "Dec 2022", caption: "Christmas polaroids" },
-      { src: "/travel/korea/world-ready.jpg", place: "Korea", date: "May 2022" },
-      { src: "/travel/korea/jeju-class.jpg", place: "Jeju", date: "" },
-      { src: "/travel/korea/monet-gallery.jpg", place: "Korea", date: "", caption: "Looking at a painting of Monet's garden" },
       { src: "/travel/korea/glass-stone.jpg", place: "Korea", date: "", caption: "A glass stone in front of a tall window" },
     ],
   },
@@ -68,7 +65,6 @@ export const countries: Country[] = [
     photos: [
       { src: "/travel/hong-kong/harbour-night.jpg", place: "Victoria Harbour", date: "Aug 2024", caption: "Hong Kong skyline at night" },
       { src: "/travel/hong-kong/escalator.jpg", place: "Mid-Levels escalator", date: "Aug 2024" },
-      { src: "/travel/hong-kong/red-taxi.jpg", place: "Sheung Wan", date: "Aug 2024", caption: "A red taxi on my camera screen" },
     ],
   },
   {
@@ -80,7 +76,6 @@ export const countries: Country[] = [
       { src: "/travel/uk/st-pauls.jpg", place: "London", date: "Aug 2018", caption: "St Paul's Cathedral" },
       { src: "/travel/uk/london-eye.jpg", place: "London", date: "Aug 2018", caption: "The London Eye" },
       { src: "/travel/uk/tate-fountain.jpg", place: "Tate Modern, London", date: "Aug 2018", caption: "Duchamp's Fountain" },
-      { src: "/travel/uk/poole.jpg", place: "Poole", date: "Jun 2019", caption: "Sunset over Poole Harbour" },
       { src: "/travel/uk/diner-polaroid.jpg", place: "England", date: "Jul 2019", caption: "A polaroid with friends" },
     ],
   },
@@ -91,7 +86,6 @@ export const countries: Country[] = [
     lon: 2.35,
     photos: [
       { src: "/travel/france/mont-saint-michel.jpg", place: "Mont-Saint-Michel", date: "Jun 2019" },
-      { src: "/travel/france/paris-eiffel.jpg", place: "Paris", date: "", caption: "Me as a kid at the Eiffel Tower" },
     ],
   },
   {
@@ -130,7 +124,6 @@ export const countries: Country[] = [
     lat: 48.21,
     lon: 16.37,
     photos: [
-      { src: "/travel/austria/hallstatt.jpg", place: "Hallstatt", date: "Jan 2019", caption: "A snowy street in Hallstatt" },
       { src: "/travel/austria/hallstatt-swan.jpg", place: "Hallstatt", date: "Jan 2019", caption: "A swan on the lake in the snow" },
       { src: "/travel/austria/alps-road.jpg", place: "Salzkammergut", date: "Dec 2018", caption: "Snowy forest from the car" },
     ],
@@ -150,10 +143,8 @@ export const countries: Country[] = [
     photos: [
       { src: "/travel/netherlands/tulips.jpg", place: "Bulb fields", date: "Apr 2020", caption: "Pink tulip fields" },
       { src: "/travel/netherlands/binnenhof.jpg", place: "The Hague", date: "May 2021", caption: "The Binnenhof" },
-      { src: "/travel/netherlands/madurodam.jpg", place: "Madurodam, The Hague", date: "Aug 2020" },
       { src: "/travel/netherlands/golf.jpg", place: "Netherlands", date: "Jun 2021", caption: "Teeing off" },
       { src: "/travel/netherlands/park.jpg", place: "Netherlands", date: "Jun 2020", caption: "Jumping with friends in the park" },
-      { src: "/travel/netherlands/ice-skating.jpg", place: "Netherlands", date: "", caption: "Ice skating with friends" },
       { src: "/travel/netherlands/cat-piano.jpg", place: "Wassenaar", date: "Mar 2021", caption: "My cat by the piano" },
       { src: "/travel/netherlands/flowers.jpg", place: "Wassenaar", date: "Feb 2019", caption: "Flowers at home" },
     ],
@@ -191,7 +182,6 @@ export const countries: Country[] = [
     photos: [
       { src: "/travel/greece/parthenon.jpg", place: "Athens", date: "Oct 2019", caption: "The Parthenon" },
       { src: "/travel/greece/odeon.jpg", place: "Athens", date: "Oct 2019", caption: "Odeon of Herodes Atticus" },
-      { src: "/travel/greece/metropolitan-cathedral.jpg", place: "Athens", date: "Oct 2019", caption: "Athens Metropolitan Cathedral" },
       { src: "/travel/greece/vouliagmeni.jpg", place: "Lake Vouliagmeni", date: "Oct 2019" },
       { src: "/travel/greece/ginger-cat.jpg", place: "Greece", date: "Oct 2019", caption: "A ginger cat" },
     ],
@@ -203,9 +193,7 @@ export const countries: Country[] = [
     lon: -21.94,
     photos: [
       { src: "/travel/iceland/aurora-three.jpg", place: "Iceland", date: "Dec 2019", caption: "Three of us under the northern lights" },
-      { src: "/travel/iceland/aurora.jpg", place: "Iceland", date: "Dec 2019", caption: "Northern lights" },
       { src: "/travel/iceland/black-sand-beach.jpg", place: "Reynisfjara", date: "Dec 2019", caption: "Black sand beach" },
-      { src: "/travel/iceland/blue-lagoon.jpg", place: "Blue Lagoon", date: "Jan 2020" },
     ],
   },
   {
@@ -225,7 +213,6 @@ export const countries: Country[] = [
     lon: 14.44,
     photos: [
       { src: "/travel/czechia/strahov-library.jpg", place: "Prague", date: "Feb 2019", caption: "Strahov Library" },
-      { src: "/travel/czechia/st-vitus.jpg", place: "Prague", date: "Feb 2019", caption: "Stained glass in St Vitus Cathedral" },
       { src: "/travel/czechia/cesky-krumlov.jpg", place: "Český Krumlov", date: "Feb 2019" },
     ],
   },
@@ -267,11 +254,8 @@ export const countries: Country[] = [
       { src: "/travel/us/la-jolla.jpg", place: "La Jolla", date: "Mar 2026", caption: "By the water in La Jolla" },
       { src: "/travel/us/los-angeles.jpg", place: "Los Angeles", date: "Mar 2026" },
       { src: "/travel/us/blue-note-la.jpg", place: "Blue Note, Los Angeles", date: "", caption: "Jazz at the Blue Note" },
-      { src: "/travel/us/california-beach.jpg", place: "California", date: "", caption: "Walking into the surf" },
       { src: "/travel/us/aquarium.jpg", place: "California", date: "", caption: "At an aquarium" },
-      { src: "/travel/us/new-york.jpg", place: "New York", date: "", caption: "Top of the Rock at night" },
       { src: "/travel/us/chicago.jpg", place: "Chicago", date: "", caption: "A rainy Michigan Avenue" },
-      { src: "/travel/us/pacific-sunset.jpg", place: "La Jolla", date: "Mar 2026", caption: "Sunset over the Pacific" },
     ],
   },
   {

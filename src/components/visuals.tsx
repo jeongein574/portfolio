@@ -20,8 +20,8 @@ export function HashRing() {
         const [nx, ny] = pt(owner * 60, r);
         return (
           <g key={i}>
-            <line x1={x} y1={y} x2={nx} y2={ny} stroke="#000" strokeWidth="2" />
-            <rect x={x - 6} y={y - 6} width="12" height="12" fill="#000" />
+            <line x1={x} y1={y} x2={nx} y2={ny} stroke="currentColor" strokeWidth="2" />
+            <rect x={x - 6} y={y - 6} width="12" height="12" fill="currentColor" />
           </g>
         );
       })}
@@ -29,8 +29,8 @@ export function HashRing() {
         const [x, y] = pt(i * 60);
         return (
           <g key={i}>
-            <circle cx={x} cy={y} r="15" fill="#fff" stroke="#fff" strokeWidth="1.5" />
-            <text x={x} y={y + 4.5} textAnchor="middle" fontSize="13" fill="#000">
+            <circle cx={x} cy={y} r="15" fill="currentColor" />
+            <text x={x} y={y + 4.5} textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "var(--tile)" }}>
               {String.fromCharCode(65 + i)}
             </text>
           </g>
@@ -61,7 +61,7 @@ export function RaftLogs() {
           </text>
           {Array.from({ length: 9 }, (_, i) => {
             const has = i < row.n;
-            const fill = !has ? "none" : i < row.committed ? "#cfd78c" : "rgba(255,255,255,0.35)";
+            const fill = !has ? "none" : i < row.committed ? "currentColor" : "color-mix(in srgb, currentColor 40%, transparent)";
             return (
               <rect
                 key={i}
@@ -93,8 +93,8 @@ export function MapPins() {
       {[60, 140, 220, 300].map((x) => <line key={x} y1="0" y2="260" x1={x} x2={x} stroke="currentColor" strokeOpacity=".25" />)}
       {pins.map(([x, y], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
-          <path d="M0 0 C-12 -14 -12 -30 0 -30 C12 -30 12 -14 0 0Z" fill={i === 2 ? "#df653f" : "currentColor"} />
-          <circle cy="-20" r="4" fill="#95dada" />
+          <path d="M0 0 C-12 -14 -12 -30 0 -30 C12 -30 12 -14 0 0Z" fill="currentColor" fillOpacity={i === 2 ? 1 : 0.55} />
+          <circle cy="-20" r="4" style={{ fill: "var(--tile)" }} />
         </g>
       ))}
     </svg>

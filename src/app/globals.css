@@ -15,6 +15,13 @@
   --butter: #f9f6bd;
   --citron: #cfd78c;
   --purple: #700143;
+  /* what goes on top of each background (from the palette card) */
+  --on-coral: var(--lagoon);
+  --on-espresso: var(--coral);
+  --on-lagoon: var(--espresso);
+  --on-butter: var(--citron);
+  --on-citron: var(--purple);
+  --on-purple: var(--butter);
   /* older names, now pointing at the palette */
   --red: var(--coral);
   --pink: var(--butter);
@@ -707,6 +714,7 @@ a {
 }
 .lab-card.c0 {
   background: var(--butter);
+  color: var(--purple);
 }
 .lab-card.c1 {
   background: var(--surface);
@@ -734,13 +742,13 @@ a {
   pointer-events: none;
 }
 .lab-card.c0 {
-  --dot: var(--citron);
+  --dot: var(--on-butter);
 }
 .lab-card.c1 {
   --dot: var(--lagoon);
 }
 .lab-card.c2 {
-  --dot: var(--coral);
+  --dot: var(--on-purple);
 }
 .lab-when {
   font-size: 12px;
@@ -819,20 +827,20 @@ a {
   position: relative;
   --c: var(--surface);
   --flap: var(--lagoon);
-  --flap-dot: var(--espresso);
+  --flap-dot: var(--on-lagoon);
   --ink-c: var(--ink);
 }
 .env.k0 {
   --c: var(--coral);
   --flap: #c4512e;
-  --flap-dot: var(--lagoon);
+  --flap-dot: var(--on-coral);
   --ink-c: var(--espresso);
 }
 .env.k1 {
   --c: var(--citron);
   --flap: #b8c16f;
-  --flap-dot: var(--purple);
-  --ink-c: var(--purple);
+  --flap-dot: var(--on-citron);
+  --ink-c: var(--on-citron);
 }
 .env-body {
   position: relative;
@@ -1199,8 +1207,8 @@ a {
   cursor: pointer;
 }
 .travel-chips button:hover {
-  background: var(--brown);
-  color: var(--paper);
+  background: var(--purple);
+  color: var(--on-purple);
 }
 .music-years {
   position: relative;
@@ -1927,7 +1935,7 @@ details[open] .toggle::after {
   fill: var(--ink);
 }
 .pin-dot {
-  fill: var(--paper);
+  fill: var(--on-coral);
 }
 .pin:hover path,
 .pin:focus-visible path,

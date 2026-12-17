@@ -28,7 +28,7 @@ function fisheye(m: THREE.Material) {
         float r2 = dot(ndc, ndc);
         ndc *= 1.0 / (1.0 + uLens * r2);
         // and squeeze the height toward the sides, so the middle is tall and the ends are short
-        ndc.y *= 1.0 / (1.0 + uLens * 2.4 * ndc.x * ndc.x);
+        ndc.y *= 1.0 / (1.0 + uLens * 1.6 * ndc.x * ndc.x);
         gl_Position.xy = ndc * gl_Position.w;
       }`,
     );
@@ -161,7 +161,7 @@ function Rig({ R }: { R: number }) {
     const cam = camera as THREE.PerspectiveCamera;
     const aspect = size.width / size.height;
     // stand back by a set amount, then pick the lens so the drum's ends stay just outside the frame
-    lens.value = aspect < 1.4 ? 0.08 : 0.12;
+    lens.value = aspect < 1.4 ? 0.05 : 0.07;
     const dist = R * (aspect < 1.4 ? 1.55 : 1.3);
     const tanH = R / (dist * 1.02 * (1 + lens.value));
     cam.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanH / aspect));

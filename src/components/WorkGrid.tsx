@@ -8,6 +8,16 @@ import { Reveal } from "./Motion";
 
 const FOCUS = ["All", "Systems", "AI", "Product", "Operations", "Web"];
 
+// what goes on top of each background colour (from the palette card)
+const ON: Record<string, string> = {
+  "#df653f": "#95dada", // lagoon on coral
+  "#3a2f2b": "#df653f", // coral on espresso
+  "#95dada": "#3a2f2b", // espresso on lagoon
+  "#f9f6bd": "#cfd78c", // citron on butter
+  "#cfd78c": "#700143", // purple on citron
+  "#700143": "#f9f6bd", // butter on purple
+};
+
 export default function WorkGrid({ projects }: { projects: Project[] }) {
   const [focus, setFocus] = useState("All");
   const shown = projects.filter((p) => focus === "All" || p.tags.some((t) => t.includes(focus)));
@@ -33,7 +43,7 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
         {shown.map((p, i) => (
           <article key={p.slug} className={`work-item w${i % 4}`}>
             <Reveal className="work-media" >
-              <div className={`work-tile ${typeof p.visual === "object" ? "is-shot" : ""}`} style={{ backgroundColor: p.color, ["--dot" as string]: p.dot }}>
+              <div className={`work-tile ${typeof p.visual === "object" ? "is-shot" : ""}`} style={{ backgroundColor: p.color, color: ON[p.color.toLowerCase()] ?? "#fff", ["--tile" as string]: p.color, ["--dot" as string]: p.dot }}>
                 {p.visual === "ring" && <HashRing />}
                 {p.visual === "raft" && <RaftLogs />}
                 {!p.visual && <MapPins />}
