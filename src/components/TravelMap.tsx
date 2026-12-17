@@ -136,6 +136,13 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
 
   const [active, setActive] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
+  const [open, setOpen] = useState<(Country["photos"][number] & { country: string }) | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [open]);
   const current = countries.find((c) => c.name === (pinned ?? active));
   const focus = (name: string) => {
     const p = pins.find((q) => q.name === name);
@@ -238,10 +245,10 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
               <ul className="travel-thumbs">
                 {current.photos.map((ph) => (
                   <li key={ph.src}>
-                    <Image src={ph.src} alt={ph.caption ?? `${ph.place}, ${current.name}`} width={400} height={300} sizes="160px" />
-                    <span>
-                      {ph.place}, {ph.date}
-                    </span>
+                    <button className="travel-thumb" onClick={() => setOpen({ ...ph, country: current.name })} aria-label={`Open photo: ${ph.caption ?? ph.place}`}>
+                      <Image src={ph.src} alt={ph.caption ?? `${ph.place}, ${current.name}`} width={400} height={300} sizes="200px" />
+                    </button>
+                    <span>{[ph.place, ph.date].filter(Boolean).join(", ")}</span>
                   </li>
                 ))}
               </ul>
@@ -262,6 +269,19 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
           </ul>
         )}
       </aside>
+
+      {open && (
+        <div className="travel-lightbox" role="dialog" aria-modal="true" aria-label={open.caption ?? open.place} onClick={() => setOpen(null)}>
+          <figure onClick={(e) => e.stopPropagation()}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={open.src} alt={open.caption ?? `${open.place}, ${open.country}`} />
+            <figcaption>
+              {[open.caption, [open.place, open.country].filter((v, i, a) => a.indexOf(v) === i).join(", "), open.date].filter(Boolean).join(". ")}
+            </figcaption>
+            <button className="travel-lightbox-close" onClick={() => setOpen(null)} aria-label="Close photo">×</button>
+          </figure>
+        </div>
+      )}
     </div>
   );
 }
