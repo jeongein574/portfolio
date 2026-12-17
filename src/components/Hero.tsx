@@ -98,7 +98,30 @@ export default function Hero() {
   }, [exploring, flicker]);
 
   // Once the laptop is fully open and the camera is inside the screen, flicker the logo and open the site.
+  // Remember when the person last scrolled by hand, so jumping to a section link
+  // (which also scrolls past the laptop) doesn't set off the flicker.
+  const lastInput = useRef(0);
   useEffect(() => {
+    const mark = () => (lastInput.current = performance.now());
+    const keys = (e: KeyboardEvent) => ["ArrowDown", "PageDown", " ", "End", "ArrowUp", "PageUp"].includes(e.key) && mark();
+    window.addEventListener("wheel", mark, { passive: true });
+    window.addEventListener("touchmove", mark, { passive: true });
+    window.addEventListener("keydown", keys);
+    return () => {
+      window.removeEventListener("wheel", mark);
+      window.removeEventListener("touchmove", mark);
+      window.removeEventListener("keydown", keys);
+    };
+  }, []);
+  const prevP = useRef(0);
+  useEffect(() => {
+    const byHand = performance.now() - lastInput.current < 1200;
+    const scrolledThrough = prevP.current > 0.4 && byHand;
+    prevP.current = p;
+    if (p >= 0.97 && flicker === "idle" && !scrolledThrough) {
+      if (p >= 1) setFlicker("done");
+      return;
+    }
     if (p >= 0.97 && flicker === "idle") {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) {
@@ -173,6 +196,7 @@ export default function Hero() {
     const el = wrap.current;
     if (!el) return;
     setExploring(false);
+    lastInput.current = performance.now() + 2500; // the button counts as scrolling by hand
     window.scrollTo({ top: el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.55, behavior: "smooth" });
   };
 

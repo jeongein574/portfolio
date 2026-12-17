@@ -585,13 +585,53 @@ a {
 .pro-list {
   border-top: 1px solid var(--ink);
 }
-.pro-list li {
+.pro-list > li {
+  border-bottom: 1px solid #dededb;
+}
+.pro-list summary {
+  list-style: none;
+  cursor: pointer;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 5fr) minmax(0, 1fr);
   gap: var(--pad);
   align-items: baseline;
   padding-block: 22px 24px;
-  border-bottom: 1px solid #dededb;
+}
+.pro-list summary::-webkit-details-marker {
+  display: none;
+}
+.pro-list summary:hover .pro-org {
+  color: var(--grey);
+}
+.pro-place {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.pro-more {
+  display: grid;
+  gap: 5px;
+  margin: -8px 0 22px;
+  padding-left: calc((100% - 3 * var(--pad)) * 6 / 12 + 2 * var(--pad));
+  font-size: 14px;
+  max-width: 100%;
+}
+.pro-more li,
+.lab-points li {
+  position: relative;
+  padding-left: 12px;
+}
+.pro-more li::before,
+.lab-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
 }
 .pro-when {
   font-size: 13px;
@@ -662,27 +702,167 @@ a {
   font-size: 13px;
   font-weight: 500;
 }
-.lab-line {
-  margin-top: 6px;
+.lab-points {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
   font-size: 13px;
-  opacity: 0.75;
-  max-width: 30em;
+  opacity: 0.8;
 }
-.campus {
-  margin-top: clamp(80px, 9vw, 130px);
+.lab-link {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.campus-sec {
+  margin-top: clamp(110px, 13vw, 190px);
+}
+.campus-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pad);
+}
+.campus-card {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(280px, 27vw, 380px);
+  padding: 20px;
+  border-radius: 4px;
+  background: #fff;
+}
+.campus-card.k0 {
+  background: var(--red);
+  color: #000;
+}
+.campus-card.k1 {
+  background: var(--green);
+  color: #fff;
+}
+.campus-card h3 {
+  margin-top: auto;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-weight: 450;
+}
+.campus-extra {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
   gap: var(--pad);
-  align-items: start;
+  margin-top: clamp(40px, 5vw, 64px);
+  font-size: 14px;
 }
-.campus-h {
+.campus-extra > div:first-child {
+  grid-column: 2;
+}
+.campus-extra h3 {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+/* ---------- hobbies ---------- */
+
+.hob-jump {
+  display: flex;
+  gap: 4px;
+  margin-top: 24px;
+}
+.hob-jump a {
+  background: var(--pill);
+  border-radius: 3px;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+.hob-jump a:hover {
+  background: #000;
+  color: #fff;
+}
+.hob-sec {
+  margin-top: clamp(90px, 11vw, 160px);
+  scroll-margin-top: 80px;
+}
+.music-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pad);
+}
+.music-card {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  padding: 20px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.music-card h3 {
+  position: relative;
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  font-weight: 450;
+}
+.music-card.piano {
+  background: #000;
+  color: #fff;
+}
+.music-card.violin {
+  background: var(--pink);
+}
+.keys {
+  position: absolute;
+  inset: 0 0 45% 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 14 - 2px), #000 calc(100% / 14 - 2px) calc(100% / 14)),
+    #f7f7f7;
+}
+.keys::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 40% 0;
+  background: repeating-linear-gradient(90deg, transparent 0 4.5%, #000 4.5% 9.5%, transparent 9.5% 14.3%);
+  opacity: 0.95;
+}
+.strings {
+  position: absolute;
+  inset: 0 18% 0 18%;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(0, 0, 0, 0.7) calc(25% - 1px) 25%);
+  transform: skewX(-8deg);
+}
+.insta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: clamp(24px, 3vw, 40px);
+  min-height: clamp(220px, 24vw, 340px);
+  border-radius: 4px;
+  color: #fff;
+  background:
+    radial-gradient(60% 80% at 20% 100%, var(--red), transparent 70%),
+    radial-gradient(60% 80% at 80% 0%, var(--pink), transparent 70%),
+    var(--blue);
+}
+.insta-handle {
+  font-size: clamp(40px, 7vw, 110px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-weight: 450;
+}
+.insta-cta {
   font-size: 14px;
   font-weight: 500;
+  background: #fff;
+  color: #000;
+  padding: 7px 14px;
+  border-radius: 999px;
 }
-.campus ul {
-  display: grid;
-  gap: 4px;
-  font-size: 14px;
+.insta:hover .insta-cta {
+  background: #000;
+  color: #fff;
 }
 
 /* ---------- information blocks (black, like a studio info page) ---------- */
@@ -1153,14 +1333,22 @@ details[open] .toggle::after {
     padding: 0;
   }
   .sec-head,
-  .campus,
+  .campus-cards,
+  .campus-extra,
+  .music-cards,
   .lab-cards {
     grid-template-columns: 1fr;
+  }
+  .campus-extra > div:first-child {
+    grid-column: 1;
+  }
+  .pro-more {
+    padding-left: 0;
   }
   .sec-link {
     justify-self: start;
   }
-  .pro-list li {
+  .pro-list summary {
     grid-template-columns: 1fr auto;
     row-gap: 6px;
   }

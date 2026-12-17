@@ -9,11 +9,9 @@ export function Logo({ className = "", word = false }: { className?: string; wor
 }
 
 const links = [
-  { label: "Work", href: "/#work" },
-  { label: "Experience", href: "/experience" },
-  { label: "Research", href: "/research" },
-  { label: "Travel", href: "/travel" },
+  { label: "Work", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Hobbies", href: "/hobbies" },
 ];
 
 export function Nav() {
@@ -26,7 +24,7 @@ export function Nav() {
       <nav aria-label="Main">
         <ul>
           {links.map((l) => {
-            const active = l.href !== "/#work" && path.startsWith(l.href);
+            const active = l.href === "/" ? path === "/" : path.startsWith(l.href);
             return (
               <li key={l.href}>
                 <Link href={l.href} className={active ? "is-active" : ""} aria-current={active ? "page" : undefined}>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { site } from "@/content";
 import { useState } from "react";
 import type { Country } from "@/travel";
 
@@ -141,9 +141,9 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
             </ul>
           </>
         )}
-        <Link href="/travel/gallery" className="travel-gallery-link">
-          See every photo
-        </Link>
+        <a href={site.instagram} target="_blank" rel="noreferrer" className="travel-gallery-link">
+          More photos on Instagram
+        </a>
       </aside>
     </div>
   );

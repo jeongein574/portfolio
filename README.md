@@ -35,8 +35,7 @@ Everything you read on the site lives in `src/content.ts`.
 
 - `src/travel.ts` holds the countries and photos. Each country has an ISO numeric code (shades it on the map), a pin location, a short note and a list of photos.
 - Put photos in `public/travel/<country>/` and list each one with `src`, `date`, `place` and an optional `caption`.
-- `/travel` shows the map: hover over a pin to see that country's photos, click to keep them open.
-- `/travel/gallery` shows every photo, grouped by country, with place and date.
+- The map is on `/hobbies#travel`: hover over a pin to see that country's photos, click to keep them open. In the world view, crowded areas are dots that zoom in when clicked.
 
 ## Intro video
 
@@ -44,12 +43,13 @@ Everything you read on the site lives in `src/content.ts`.
 
 ## Pages
 
-- `/`: laptop, then the intro film, statement, selected work, experience
-- `/experience`: everything, grouped into industry, research and campus
+- `/` (Work): the laptop, then the intro film, statement, selected work, professional experience, research labs and At CMU
 - `/about`: black information page
-- `/cmu`: campus activities (linked from the CMU sticker)
-- `/research`: the three labs (linked from the labs sticker)
-- `/travel`, `/travel/gallery`: travel map and photo gallery (linked from the globe sticker)
+- `/hobbies`: travel map, music, and photos (links to Instagram @catraisonne)
+
+Old addresses (`/experience`, `/research`, `/cmu`, `/travel`) redirect to the matching section (see `next.config.ts`).
+
+**After pulling new changes, run `npm install` before `npm run dev`** whenever `package.json` changed, or you'll see "Module not found".
 
 ## Fonts
 

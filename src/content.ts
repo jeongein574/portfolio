@@ -9,6 +9,8 @@ export const site = {
   // Put your current résumé at public/resume.pdf and set this to "/resume.pdf".
   // While it is null, the Résumé link is hidden.
   resume: null as string | null,
+  instagram: "https://www.instagram.com/catraisonne/",
+  instagramHandle: "@catraisonne",
   description:
     "Ein Jeong works where AI, security and operations meet. Incoming Product Operations Manager at Surge AI; researching LLM elicitation and steering at CMU CyLab.",
 };
@@ -54,7 +56,7 @@ export const stickers: Sticker[] = [
       "Business Technology Group: Technical Product Manager (OpenGym)",
       "American Marketing Association: Campus Marketing Manager",
     ],
-    link: { label: "My CMU page", href: "/cmu" },
+    link: { label: "See my CMU activities", href: "/#campus" },
   },
   {
     id: "kpmg",
@@ -70,7 +72,7 @@ export const stickers: Sticker[] = [
       "K-ISMS-P compliance reviews and data center audits for a global cloud service provider.",
       "Client deliverables on control gaps and remediation.",
     ],
-    link: { label: "All experience", href: "/experience" },
+    link: { label: "See my experience", href: "/#experience" },
   },
   {
     id: "kis",
@@ -87,7 +89,7 @@ export const stickers: Sticker[] = [
       "Modeled department-level ROI of AI applications.",
       "Presented Korean real estate trends and 2025–26 asset forecasts.",
     ],
-    link: { label: "All experience", href: "/experience" },
+    link: { label: "See my experience", href: "/#experience" },
   },
   {
     id: "labs",
@@ -104,7 +106,7 @@ export const stickers: Sticker[] = [
       "Prof. Brian Railing’s 15-213 lab: exam data research, 2025",
       "ISS Lab, Korea University: LLM jailbreaks and backdoors, 2024",
     ],
-    link: { label: "My research page", href: "/research" },
+    link: { label: "See my research", href: "/#labs" },
   },
   {
     id: "jazz",
@@ -117,7 +119,7 @@ export const stickers: Sticker[] = [
     title: "Jazz piano",
     subtitle: "Off the clock",
     lines: ["I play jazz piano and violin, and also play tennis, swim and take photos."],
-    link: { label: "About me", href: "/about" },
+    link: { label: "My hobbies", href: "/hobbies#music" },
   },
   {
     id: "travel",
@@ -130,7 +132,7 @@ export const stickers: Sticker[] = [
     title: "Travel log",
     subtitle: "I love traveling",
     lines: ["A map of every country I’ve been to. Hover over a pin to see the photos I took there."],
-    link: { label: "Open my travel log", href: "/travel" },
+    link: { label: "Open my travel log", href: "/hobbies#travel" },
   },
   {
     id: "ej",

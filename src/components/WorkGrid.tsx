@@ -15,7 +15,7 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
     <>
       <div className="work-head">
         <h2 className="statement-h">Selected<br />work</h2>
-        <a className="grey work-all" href="/experience">Experience</a>
+        <a className="grey work-all" href="#experience">Experience below</a>
         <div className="work-filter">
           <span>Focus</span>
           <ul>

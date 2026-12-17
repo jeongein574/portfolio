@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { intro, thread, groups, projects } from "@/content";
+import { intro, thread, groups, projects, about } from "@/content";
 import Hero from "@/components/Hero";
 import WorkGrid from "@/components/WorkGrid";
 import { HeroVideo } from "@/components/Motion";
@@ -39,30 +38,39 @@ export default function Home() {
           <WorkGrid projects={projects} />
         </section>
 
-        <section className="pad pro" aria-labelledby="pro-h">
+        <section id="experience" className="pad pro" aria-labelledby="pro-h">
           <div className="sec-head">
             <h2 id="pro-h" className="statement-h">Professional<br />experience</h2>
             <p className="grey">Consulting, research and operations roles at companies.</p>
-            <Link href="/experience" className="sec-link">All experience</Link>
           </div>
           <ol className="pro-list">
             {industry.roles.map((r) => (
               <li key={r.org}>
-                <span className={`pro-when ${r.upcoming ? "upcoming" : ""}`}>{r.when}</span>
-                <span className="pro-org">{r.org}</span>
-                <span className="pro-role">{r.title}<span className="grey">{r.points[0]}</span></span>
-                <span className="pro-place grey">{r.place}</span>
+                <details>
+                  <summary>
+                    <span className={`pro-when ${r.upcoming ? "upcoming" : ""}`}>{r.when}</span>
+                    <span className="pro-org">{r.org}</span>
+                    <span className="pro-role">{r.title}<span className="grey">{r.points[0]}</span></span>
+                    <span className="pro-place grey">{r.place}<span className="toggle" aria-hidden="true" /></span>
+                  </summary>
+                  {r.points.length > 1 && (
+                    <ul className="pro-more">
+                      {r.points.slice(1).map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
+                  )}
+                </details>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className="labs dark" aria-labelledby="labs-h">
+        <section id="labs" className="labs dark" aria-labelledby="labs-h">
           <div className="pad">
             <div className="sec-head">
               <h2 id="labs-h" className="statement-h">Research<br />labs</h2>
               <p className="grey">Three labs, from attacking language models to steering them.</p>
-              <Link href="/research" className="sec-link">Research page</Link>
             </div>
             <ol className="lab-cards">
               {research.roles.map((r, i) => (
@@ -70,23 +78,49 @@ export default function Home() {
                   <span className="lab-when">{r.when}</span>
                   <h3>{r.org}</h3>
                   <p className="lab-role">{r.title}</p>
-                  <p className="lab-line">{r.points[0]}</p>
+                  <ul className="lab-points">
+                    {r.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  {r.link && <a className="lab-link" href={r.link.href}>{r.link.label}</a>}
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section className="pad campus" aria-labelledby="campus-h">
-          <h2 id="campus-h" className="campus-h">At CMU</h2>
-          <ul>
-            {campus.roles.map((r) => (
-              <li key={r.org}>
-                <span>{r.org}</span> <span className="grey">{r.title.split(",")[0]}</span>
+        <section id="campus" className="pad campus-sec" aria-labelledby="campus-h">
+          <div className="sec-head">
+            <h2 id="campus-h" className="statement-h">At CMU</h2>
+            <p className="grey">{about.education.degree}, {about.education.when}. Outside class, this is where I learned to lead teams and ship things with other people.</p>
+          </div>
+          <ol className="campus-cards">
+            {campus.roles.map((r, i) => (
+              <li key={r.org} className={`campus-card k${i}`}>
+                <span className="lab-when">{r.when}</span>
+                <h3>{r.org}</h3>
+                <p className="lab-role">{r.title}</p>
+                <ul className="lab-points">
+                  {r.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
               </li>
             ))}
-          </ul>
-          <Link href="/cmu" className="sec-link">My CMU page</Link>
+          </ol>
+          <div className="campus-extra">
+            <div>
+              <h3>Courses</h3>
+              <p className="grey">{about.education.courses}</p>
+            </div>
+            <div>
+              <h3>Honors</h3>
+              {about.honors.map((h) => (
+                <p key={h.name} className="grey">{h.name}: {h.note}</p>
+              ))}
+            </div>
+          </div>
         </section>
       </div>
     </main>
