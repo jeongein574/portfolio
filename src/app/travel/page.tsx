@@ -20,9 +20,20 @@ function buildMap() {
   const projection = geoEqualEarth().fitExtent([[0, 8], [W, H - 4]], fc);
   const path = geoPath(projection);
   const shapes = fc.features.map((f, i) => ({ id: String(f.id ?? `x${i}`), d: path(f) ?? "" }));
+  // lon/lat boxes for the zoom buttons: [west, south, east, north]
+  const lonLat: Record<string, [number, number, number, number]> = {
+    Europe: [-26, 35, 42, 71],
+    Asia: [95, 5, 150, 45],
+    Americas: [-125, 10, -60, 55],
+  };
+  const regionOf = (lon: number, lat: number) =>
+    Object.keys(lonLat).find((r) => {
+      const [w, s, e, n] = lonLat[r];
+      return lon >= w && lon <= e && lat >= s && lat <= n;
+    }) ?? "World";
   const pins = countries.map((c) => {
     const [x, y] = projection([c.lon, c.lat]) ?? [0, 0];
-    return { name: c.name, x: +x.toFixed(1), y: +y.toFixed(1) };
+    return { name: c.name, x: +x.toFixed(1), y: +y.toFixed(1), region: regionOf(c.lon, c.lat) };
   });
   const box = (w: number, s: number, e: number, n: number) => {
     const [x0, y0] = projection([w, n]) ?? [0, 0];
@@ -34,9 +45,9 @@ function buildMap() {
   };
   const regions = {
     World: [0, 0, W, H] as [number, number, number, number],
-    Europe: box(-26, 35, 42, 71),
-    Asia: box(95, 5, 150, 45),
-    Americas: box(-125, 10, -60, 55),
+    Europe: box(...lonLat.Europe),
+    Asia: box(...lonLat.Asia),
+    Americas: box(...lonLat.Americas),
   };
   return { shapes, pins, regions };
 }

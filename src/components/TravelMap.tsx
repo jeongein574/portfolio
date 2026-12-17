@@ -6,7 +6,7 @@ import { useState } from "react";
 import type { Country } from "@/travel";
 
 export type MapShape = { id: string; d: string };
-export type MapPin = { name: string; x: number; y: number };
+export type MapPin = { name: string; x: number; y: number; region: string };
 
 type Props = {
   width: number;
@@ -21,7 +21,8 @@ type Props = {
 export default function TravelMap({ width, height, shapes, visited, pins, countries, regions }: Props) {
   const [region, setRegion] = useState("World");
   const vb = regions[region] ?? [0, 0, width, height];
-  const k = vb[2] / width; // pin size follows the zoom
+  const pinScale = (vb[2] / width) * 1.1; // pins shrink with the zoom so neighbours don't overlap
+  const regionOf = (name: string) => pins.find((p) => p.name === name)?.region ?? "World";
   const [active, setActive] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
   const current = countries.find((c) => c.name === (pinned ?? active));
@@ -44,29 +45,48 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
           </g>
           {pins.map((p) => {
             const on = (pinned ?? active) === p.name;
+            const world = region === "World";
+            // In the world view crowded areas (Europe) are dots that zoom in when clicked.
+            const crowded = world && p.region !== "World" && pins.filter((q) => q.region === p.region).length > 3;
+            const choose = () => {
+              if (crowded) {
+                setRegion(p.region);
+                setPinned(p.name);
+              } else setPinned((cur) => (cur === p.name ? null : p.name));
+            };
             return (
               <g
                 key={p.name}
                 className={`pin ${on ? "is-on" : ""}`}
-                transform={`translate(${p.x} ${p.y}) scale(${Math.max(0.25, k)})`}
+                transform={`translate(${p.x} ${p.y})`}
                 tabIndex={0}
                 role="button"
-                aria-label={`${p.name}: show photos`}
+                aria-label={crowded ? `${p.name}: zoom to ${p.region}` : `${p.name}: show photos`}
                 aria-pressed={pinned === p.name}
                 onMouseEnter={() => setActive(p.name)}
                 onMouseLeave={() => setActive(null)}
                 onFocus={() => setActive(p.name)}
                 onBlur={() => setActive(null)}
-                onClick={() => setPinned((cur) => (cur === p.name ? null : p.name))}
+                onClick={choose}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setPinned((cur) => (cur === p.name ? null : p.name));
+                    choose();
                   }
                 }}
               >
-                <path d="M0 0 C-9 -11 -9 -24 0 -24 C9 -24 9 -11 0 0Z" />
-                <circle cy="-16" r="3.4" className="pin-dot" />
+                {world ? (
+                  <>
+                    <circle r={8} className="pin-hit" />
+                    <circle r={on ? 4.2 : 3.2} className="pin-dot-world" />
+                  </>
+                ) : (
+                  <g transform={`scale(${pinScale})`}>
+                    <circle cy={-14} r={14} className="pin-hit" />
+                    <path d="M0 0 C-9 -11 -9 -24 0 -24 C9 -24 9 -11 0 0Z" />
+                    <circle cy="-16" r="3.4" className="pin-dot" />
+                  </g>
+                )}
               </g>
             );
           })}
@@ -107,7 +127,12 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
             <ul className="travel-list">
               {countries.map((c) => (
                 <li key={c.name}>
-                  <button onClick={() => setPinned(c.name)}>
+                  <button
+                    onClick={() => {
+                      setRegion(regionOf(c.name));
+                      setPinned(c.name);
+                    }}
+                  >
                     {c.name}
                     <span>{c.photos.length} photos</span>
                   </button>

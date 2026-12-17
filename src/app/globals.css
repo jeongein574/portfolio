@@ -93,6 +93,10 @@ a {
   mix-blend-mode: difference;
   font-size: 14px;
   font-weight: 500;
+  pointer-events: none;
+}
+.nav > * {
+  pointer-events: auto;
 }
 .nav-logo .logo {
   height: 30px;
@@ -136,17 +140,12 @@ a {
   background: #fff;
   color: #000;
 }
-.flicker.is-glow,
-.flicker.is-out {
-  color: #fff;
-  background:
-    radial-gradient(38% 48% at 60% 46%, rgba(255, 79, 184, 0.9), transparent 72%),
-    radial-gradient(34% 44% at 40% 56%, rgba(255, 59, 31, 0.8), transparent 72%),
-    #ececea;
-  backdrop-filter: blur(30px);
+.flicker.is-black {
+  background: #000;
+  color: transparent;
 }
-.flicker.is-out {
-  opacity: 0;
+.flicker.is-shrinking {
+  transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 /* ---------- 3D laptop stage ---------- */
@@ -559,6 +558,133 @@ a {
   text-decoration: underline;
 }
 
+/* ---------- home: professional experience / labs / campus ---------- */
+
+.sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  gap: var(--pad);
+  align-items: start;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.sec-head p {
+  font-size: 14px;
+  padding-top: 6px;
+  max-width: 26em;
+}
+.sec-link {
+  justify-self: end;
+  font-size: 14px;
+  padding-top: 6px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.pro {
+  margin-top: clamp(120px, 14vw, 210px);
+}
+.pro-list {
+  border-top: 1px solid var(--ink);
+}
+.pro-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 5fr) minmax(0, 1fr);
+  gap: var(--pad);
+  align-items: baseline;
+  padding-block: 22px 24px;
+  border-bottom: 1px solid #dededb;
+}
+.pro-when {
+  font-size: 13px;
+  color: var(--grey-2);
+}
+.pro-when.upcoming {
+  color: var(--red);
+  font-weight: 500;
+}
+.pro-org {
+  font-size: clamp(26px, 2.8vw, 40px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.pro-role {
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.pro-role .grey {
+  font-weight: 400;
+  font-size: 13px;
+}
+.pro-place {
+  font-size: 13px;
+  justify-self: end;
+}
+.labs {
+  margin-top: clamp(110px, 13vw, 190px);
+  padding-block: clamp(72px, 9vw, 130px);
+}
+.lab-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pad);
+}
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(260px, 26vw, 360px);
+  padding: 20px;
+  border-radius: 4px;
+  color: #000;
+}
+.lab-card.c0 {
+  background: var(--pink);
+}
+.lab-card.c1 {
+  background: #fff;
+}
+.lab-card.c2 {
+  background: var(--blue);
+  color: #fff;
+}
+.lab-when {
+  font-size: 12px;
+}
+.lab-card h3 {
+  margin-top: auto;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-weight: 450;
+}
+.lab-role {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.lab-line {
+  margin-top: 6px;
+  font-size: 13px;
+  opacity: 0.75;
+  max-width: 30em;
+}
+.campus {
+  margin-top: clamp(80px, 9vw, 130px);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  gap: var(--pad);
+  align-items: start;
+}
+.campus-h {
+  font-size: 14px;
+  font-weight: 500;
+}
+.campus ul {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
 /* ---------- information blocks (black, like a studio info page) ---------- */
 
 .info {
@@ -840,7 +966,6 @@ details[open] .toggle::after {
   width: 100%;
   height: auto;
   display: block;
-  transition: all 0.6s ease;
 }
 .land {
   fill: #e2e2df;
@@ -858,7 +983,19 @@ details[open] .toggle::after {
   fill: var(--red);
   stroke: #fff;
   stroke-width: 1.5;
-  transition: transform 0.15s;
+}
+.pin-hit {
+  fill: transparent;
+}
+.pin-dot-world {
+  fill: var(--red);
+  stroke: #fff;
+  stroke-width: 1;
+}
+.pin:hover .pin-dot-world,
+.pin:focus-visible .pin-dot-world,
+.pin.is-on .pin-dot-world {
+  fill: #000;
 }
 .pin-dot {
   fill: #fff;
@@ -936,6 +1073,7 @@ details[open] .toggle::after {
   font-size: 12px;
 }
 .travel-clear {
+  display: block;
   margin-top: 12px;
   font: inherit;
   font-size: 13px;
@@ -1013,6 +1151,28 @@ details[open] .toggle::after {
   }
   .top-media {
     padding: 0;
+  }
+  .sec-head,
+  .campus,
+  .lab-cards {
+    grid-template-columns: 1fr;
+  }
+  .sec-link {
+    justify-self: start;
+  }
+  .pro-list li {
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+  }
+  .pro-org {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .pro-role {
+    grid-column: 1 / -1;
+  }
+  .lab-card {
+    min-height: 220px;
   }
   .thread,
   .work-head,

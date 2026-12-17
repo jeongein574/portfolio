@@ -105,15 +105,19 @@ export default function Hero() {
         setFlicker("done");
         return;
       }
+      window.__ejIntroPending = true;
       setFlicker("playing");
     }
     if (p < 0.5 && flicker === "done") setFlicker("idle");
   }, [p, flicker]);
 
-  const finishFlicker = useCallback(() => {
-    setFlicker("done");
+  const prepareSite = useCallback(() => {
     const site = document.getElementById("site");
     if (site) window.scrollTo({ top: site.offsetTop, behavior: "instant" as ScrollBehavior });
+  }, []);
+  const finishFlicker = useCallback(() => {
+    window.__ejIntroPending = false;
+    setFlicker("done");
   }, []);
 
   // Scroll progress through the tall hero wrapper drives the lid, camera and screen video.
@@ -213,7 +217,7 @@ export default function Hero() {
         {bubble && <StickerBubble key={bubble.id + (pinned ? "-pin" : "")} anchor={bubble} pinned={!!pinned} onClose={() => setPinned(null)} />}
 
         <div className="hero3d-fade" style={{ opacity: Math.max(0, (p - 0.86) / 0.12) }} aria-hidden="true" />
-        {flicker === "playing" && <LogoFlicker onDone={finishFlicker} />}
+        {flicker === "playing" && <LogoFlicker onPrepare={prepareSite} onDone={finishFlicker} />}
       </div>
     </div>
   );
