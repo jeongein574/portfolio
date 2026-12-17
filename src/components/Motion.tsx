@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Grain from "./Grain";
 
 /** Media and blocks come into focus (blur to sharp) as they scroll into view. */
 export function Reveal({ children, className = "", as: Tag = "div" }: { children: ReactNode; className?: string; as?: "div" | "figure" | "section" }) {
@@ -86,29 +85,57 @@ export function HeroVideo() {
 }
 
 /** After the laptop opens: the EJ mark flickers black and white, then the screen goes black. */
+const POOL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ&ÆŒÞabdefghjkqrß";
+const FACES = [
+  "Georgia, serif",
+  "'Times New Roman', Times, serif",
+  "Didot, 'Bodoni 72', 'Bodoni MT', serif",
+  "Baskerville, 'Baskerville Old Face', serif",
+  "Garamond, 'EB Garamond', serif",
+  "'Hoefler Text', 'Palatino Linotype', Palatino, serif",
+];
+type Glyph = { ch: string; face: number; italic: boolean };
+const rand = (locked?: string): Glyph => ({
+  ch: locked ?? POOL[(Math.random() * POOL.length) | 0],
+  face: (Math.random() * FACES.length) | 0,
+  italic: Math.random() < 0.4,
+});
+
 export function LogoFlicker({ onDone }: { onDone: () => void }) {
-  // A soft, vintage flicker: grain over the black screen while the logo dims,
-  // tears sideways a couple of times and fades out. The same grain carries on
-  // over the Work page intro, so it reads as one film.
-  const [step, setStep] = useState(0);
+  // The logo on the laptop screen breaks into a jumble of serif letters,
+  // they settle on E and J, turn back into the EJ logo, and the screen goes black.
+  const [glyphs, setGlyphs] = useState<[Glyph, Glyph]>(() => [rand(), rand()]);
+  const [phase, setPhase] = useState<"jumble" | "logo" | "out">("jumble");
   useEffect(() => {
-    const at = (ms: number, fn: () => void) => window.setTimeout(fn, ms);
+    const t0 = performance.now();
+    const tick = window.setInterval(() => {
+      const t = performance.now() - t0;
+      setGlyphs(([a, b]) => [
+        t > 430 ? { ch: "E", face: a.ch === "E" ? a.face : 0, italic: false } : rand(),
+        t > 560 ? { ch: "J", face: b.ch === "J" ? b.face : 0, italic: false } : rand(),
+      ]);
+    }, 55);
     const ids = [
-      ...[120, 200, 290, 380, 470, 560].map((t, i) => at(t, () => setStep(i + 1))),
-      at(660, () => setStep(7)),
-      at(940, onDone),
+      window.setTimeout(() => window.clearInterval(tick), 620),
+      window.setTimeout(() => setPhase("logo"), 760),
+      window.setTimeout(() => setPhase("out"), 1180),
+      window.setTimeout(onDone, 1450),
     ];
-    return () => ids.forEach(clearTimeout);
+    return () => {
+      window.clearInterval(tick);
+      ids.forEach(clearTimeout);
+    };
   }, [onDone]);
-  const logo = [1, 0.62, 0.92, 0.48, 0.8, 0.32, 0.55, 0][step];
-  const tear = step === 2 || step === 5;
   return (
-    <div className="flicker" aria-hidden="true">
-      <Grain className="grain-flicker" />
-      <span className="flicker-logo-wrap" style={{ opacity: logo }}>
-        <span className="logo flicker-logo" />
-        {tear && <span className="logo flicker-logo flicker-tear" />}
+    <div className={`flicker is-${phase}`} aria-hidden="true">
+      <span className="jumble">
+        {glyphs.map((g, i) => (
+          <span key={i} style={{ fontFamily: FACES[g.face], fontStyle: g.italic ? "italic" : "normal" }}>
+            {g.ch}
+          </span>
+        ))}
       </span>
+      <span className="logo flicker-logo" />
     </div>
   );
 }

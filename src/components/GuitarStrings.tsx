@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
  *  Click a string, or drag across them to strum. Each string bounces and plays its note. */
 
 const NOTES = [82.41, 110, 146.83, 196, 246.94, 329.63]; // E A D G B E, low to high
-const WIDTH = [3.4, 2.9, 2.4, 1.7, 1.3, 1.0];
+const WIDTH = [2.2, 1.9, 1.6, 1.25, 1.0, 0.8];
 const WOUND = [true, true, true, false, false, false];
 
 type S = { amp: number; t: number; f: number };
@@ -59,119 +59,49 @@ export default function GuitarStrings() {
       bg.height = H * dpr;
       const g = bg.getContext("2d")!;
       g.scale(dpr, dpr);
-      // glossy cherry body
-      const body = g.createLinearGradient(0, 0, W, H);
-      body.addColorStop(0, "#7a0a10");
-      body.addColorStop(0.45, "#c3151f");
-      body.addColorStop(1, "#5c070c");
-      g.fillStyle = body;
+      // a plain, matte body
+      g.fillStyle = "#ebe8e1";
       g.fillRect(0, 0, W, H);
-      const shine = g.createLinearGradient(0, 0, 0, H);
-      shine.addColorStop(0, "rgba(255,255,255,0.22)");
-      shine.addColorStop(0.35, "rgba(255,255,255,0)");
-      shine.addColorStop(1, "rgba(0,0,0,0.25)");
-      g.fillStyle = shine;
+      const soft = g.createRadialGradient(W * 0.55, H * 0.45, 0, W * 0.55, H * 0.45, W * 0.7);
+      soft.addColorStop(0, "rgba(255,255,255,0.55)");
+      soft.addColorStop(1, "rgba(0,0,0,0.04)");
+      g.fillStyle = soft;
       g.fillRect(0, 0, W, H);
-      // pickguard
-      const pgx = W * 0.2;
-      g.fillStyle = "#f4f1ea";
-      g.strokeStyle = "rgba(0,0,0,0.25)";
-      g.lineWidth = 1.5;
-      g.beginPath();
-      g.roundRect(pgx, H * 0.12, W * 0.52, H * 0.76, 26);
-      g.fill();
-      g.stroke();
-      g.fillStyle = "rgba(0,0,0,0.06)";
-      g.fillRect(pgx, H * 0.12 + H * 0.76 - 6, W * 0.52, 4);
-      // end of a maple fingerboard with frets and dots
-      const fy0 = H * 0.2;
-      const fy1 = H * 0.8;
-      const fb = g.createLinearGradient(0, fy0, 0, fy1);
-      fb.addColorStop(0, "#f0d39d");
-      fb.addColorStop(0.5, "#f6dfb0");
-      fb.addColorStop(1, "#e2c084");
-      g.fillStyle = "rgba(0,0,0,0.3)";
-      g.fillRect(0, fy0 + 5, W * 0.2 + 4, fy1 - fy0);
-      g.fillStyle = fb;
-      g.fillRect(0, fy0, W * 0.2, fy1 - fy0);
-      for (const fx of [W * 0.045, W * 0.115, W * 0.18]) {
-        g.fillStyle = "#b9bdc2";
-        g.fillRect(fx, fy0, 3, fy1 - fy0);
-        g.fillStyle = "rgba(255,255,255,0.8)";
-        g.fillRect(fx, fy0, 1, fy1 - fy0);
-      }
-      g.fillStyle = "#1c1c1c";
-      g.beginPath();
-      g.arc(W * 0.08, (fy0 + fy1) / 2, 5.5, 0, Math.PI * 2);
-      g.fill();
-      // two humbuckers with pole pieces under each string
       const Y = ys();
-      const hum = (cx: number) => {
-        const hw = Math.max(70, W * 0.085);
-        const hh = (Y[5] - Y[0]) + 44;
-        const top = Y[0] - 22;
-        g.fillStyle = "#1a1a1a";
+      // end of the neck: a dark strip with two thin frets
+      const fy0 = Y[0] - 30;
+      const fy1 = Y[5] + 30;
+      g.fillStyle = "#1c1c1c";
+      g.fillRect(0, fy0, W * 0.16, fy1 - fy0);
+      g.fillStyle = "#8d8d8d";
+      for (const fx of [W * 0.05, W * 0.12]) g.fillRect(fx, fy0, 1.5, fy1 - fy0);
+      // two slim pickups
+      const pick = (cx: number) => {
+        const pw = 16;
+        g.fillStyle = "#151515";
         g.beginPath();
-        g.roundRect(cx - hw / 2 - 6, top - 6, hw + 12, hh + 12, 8);
+        g.roundRect(cx - pw / 2, Y[0] - 22, pw, Y[5] - Y[0] + 44, pw / 2);
         g.fill();
-        const cover = g.createLinearGradient(cx - hw / 2, 0, cx + hw / 2, 0);
-        cover.addColorStop(0, "#8e9399");
-        cover.addColorStop(0.35, "#eef1f4");
-        cover.addColorStop(0.6, "#b8bdc3");
-        cover.addColorStop(1, "#7d8288");
-        g.fillStyle = cover;
-        g.beginPath();
-        g.roundRect(cx - hw / 2, top, hw, hh, 6);
-        g.fill();
-        for (const off of [-hw * 0.22, hw * 0.22]) {
-          for (const y of Y) {
-            const pole = g.createRadialGradient(cx + off - 1.5, y - 1.5, 0.5, cx + off, y, 5);
-            pole.addColorStop(0, "#ffffff");
-            pole.addColorStop(1, "#6e7378");
-            g.fillStyle = pole;
-            g.beginPath();
-            g.arc(cx + off, y, 4.5, 0, Math.PI * 2);
-            g.fill();
-          }
+        g.fillStyle = "#6b6b6b";
+        for (const y of Y) {
+          g.beginPath();
+          g.arc(cx, y, 2.2, 0, Math.PI * 2);
+          g.fill();
         }
       };
-      hum(W * 0.34);
-      hum(W * 0.57);
-      // bridge with saddles, and a stop tailpiece
-      const chrome = (x: number, w: number) => {
-        const c2 = g.createLinearGradient(x, 0, x + w, 0);
-        c2.addColorStop(0, "#7c8187");
-        c2.addColorStop(0.5, "#f2f4f6");
-        c2.addColorStop(1, "#80858b");
-        return c2;
-      };
-      const by0 = Y[0] - 26;
-      const by1 = Y[5] + 26;
-      g.fillStyle = "rgba(0,0,0,0.35)";
-      g.fillRect(W * 0.78 + 4, by0 + 5, 22, by1 - by0);
-      g.fillStyle = chrome(W * 0.78, 22);
+      pick(W * 0.42);
+      pick(W * 0.6);
+      // a thin bridge
+      g.fillStyle = "#b7b4ad";
       g.beginPath();
-      g.roundRect(W * 0.78, by0, 22, by1 - by0, 6);
+      g.roundRect(W * 0.8, Y[0] - 18, 6, Y[5] - Y[0] + 36, 3);
       g.fill();
-      for (const y of Y) {
-        g.fillStyle = chrome(W * 0.78 + 3, 16);
-        g.fillRect(W * 0.78 + 3, y - 5, 16, 10);
-      }
-      g.fillStyle = chrome(W * 0.88, 26);
+      // one small volume knob
+      g.strokeStyle = "#151515";
+      g.lineWidth = 1.5;
       g.beginPath();
-      g.roundRect(W * 0.88, by0 + 4, 26, by1 - by0 - 8, 10);
-      g.fill();
-      // volume and tone knobs
-      for (const [kx, ky] of [[W * 0.8, H * 0.9], [W * 0.92, H * 0.86]]) {
-        const k = g.createRadialGradient(kx - 5, ky - 5, 2, kx, ky, 18);
-        k.addColorStop(0, "#fff4c9");
-        k.addColorStop(0.6, "#d4b25c");
-        k.addColorStop(1, "#8c6c22");
-        g.fillStyle = k;
-        g.beginPath();
-        g.arc(kx, ky, 17, 0, Math.PI * 2);
-        g.fill();
-      }
+      g.arc(W * 0.9, H * 0.82, 11, 0, Math.PI * 2);
+      g.stroke();
     };
 
     const resize = () => {
@@ -275,7 +205,7 @@ export default function GuitarStrings() {
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(bg, 0, 0, W, H);
       const Y = ys();
-      const SL = W * 0.895; // strings end at the tailpiece
+      const SL = W * 0.805; // strings end at the bridge
       strings.forEach((s, i) => {
         s.t += dt;
         s.amp *= Math.exp(-dt * 1.6);
@@ -284,7 +214,7 @@ export default function GuitarStrings() {
         const wob = s.amp * Math.cos(2 * Math.PI * s.f * s.t);
         const wob2 = s.amp * 0.35 * Math.cos(2 * Math.PI * s.f * 2.01 * s.t);
         // shadow on the wood
-        ctx.strokeStyle = "rgba(0, 0, 0, 0.28)";
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.08)";
         ctx.lineWidth = WIDTH[i] + 1;
         ctx.beginPath();
         for (let x = 0; x <= SL; x += 6) {
@@ -297,13 +227,11 @@ export default function GuitarStrings() {
         // the string
         const grad = ctx.createLinearGradient(0, y0 - WIDTH[i], 0, y0 + WIDTH[i]);
         if (WOUND[i]) {
-          grad.addColorStop(0, "#ffffff");
-          grad.addColorStop(0.5, "#b9bec4");
-          grad.addColorStop(1, "#5e6368");
+          grad.addColorStop(0, "#9a9a9a");
+          grad.addColorStop(1, "#4a4a4a");
         } else {
-          grad.addColorStop(0, "#ffffff");
-          grad.addColorStop(0.5, "#d6dade");
-          grad.addColorStop(1, "#8a9096");
+          grad.addColorStop(0, "#a8a8a8");
+          grad.addColorStop(1, "#5c5c5c");
         }
         ctx.strokeStyle = grad;
         ctx.lineWidth = WIDTH[i];

@@ -35,10 +35,6 @@ function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null
     textures.forEach((t) => {
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = gl.capabilities.getMaxAnisotropy();
-      // three's cylinder maps the picture mirrored when seen from outside
-      t.wrapS = THREE.RepeatWrapping;
-      t.repeat.x = -1;
-      t.offset.x = 1;
       t.needsUpdate = true;
     });
   }, [textures, gl]);
@@ -87,7 +83,7 @@ function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null
       {photos.map((p, i) => {
         const { start, len } = layout.segs[i];
         return (
-          <group key={p.file}>
+          <group key={`${p.file}-${i}`}>
             {/* outside: the photo */}
             <mesh
               onPointerOver={(e) => {
@@ -124,21 +120,32 @@ function Ring({ photos, onHover }: { photos: Photo[]; onHover: (i: number | null
 function Rig({ R }: { R: number }) {
   const { camera, size } = useThree();
   useEffect(() => {
-    // stand back far enough to see the whole drum, a little above it
+    // close enough that the drum is wider than the frame, so its ends never show
     const cam = camera as THREE.PerspectiveCamera;
-    const narrow = size.width < 760;
-    const dist = R * (narrow ? 2.2 : 1.78) + 1.3;
-    cam.position.set(0, dist * 0.32, dist);
-    cam.lookAt(0, -0.12, 0);
+    const aspect = size.width / size.height;
+    cam.fov = aspect < 1.4 ? 46 : 30;
+    const tanH = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * aspect;
+    const dist = R / (tanH * 1.1);
+    cam.position.set(0, dist * 0.12, dist);
+    cam.lookAt(0, -1.25, 0);
     cam.updateProjectionMatrix();
   }, [camera, size, R]);
   return null;
 }
 
-export default function PhotoStrip({ photos }: { photos: Photo[] }) {
+export default function PhotoStrip({ photos: list }: { photos: Photo[] }) {
   const [hover, setHover] = useState<number | null>(null);
   const [inView, setInView] = useState(false);
+  const [wide, setWide] = useState(true);
   const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const fit = () => setWide(window.innerWidth >= 760);
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+  // on wide screens every photo goes around three times, which makes the drum much bigger
+  const photos = useMemo(() => (wide ? [...list, ...list, ...list] : list), [list, wide]);
   const R = useMemo(() => photos.reduce((a, p) => a + (p.w / p.h) * H + GAP, 0) / (2 * Math.PI), [photos]);
 
   useEffect(() => {
@@ -161,10 +168,10 @@ export default function PhotoStrip({ photos }: { photos: Photo[] }) {
         <Rig R={R} />
       </Canvas>
       <p className="cyl-label" aria-live="polite">
-        {hover !== null ? `${String(hover + 1).padStart(2, "0")} ${photos[hover].label}` : "Drag to spin"}
+        {hover !== null ? `${String((hover % list.length) + 1).padStart(2, "0")} ${photos[hover].label}` : "Drag to spin"}
       </p>
       <ul className="sr-only">
-        {photos.map((p) => (
+        {list.map((p) => (
           <li key={p.file}>
             <a href={p.href}>{p.label}</a>
           </li>

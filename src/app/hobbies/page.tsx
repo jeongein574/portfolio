@@ -42,7 +42,7 @@ export default function HobbiesPage() {
         <GuitarStrings />
         <div className="hob-text">
           <h2 id="music-h" className="statement-h hob-h">Music</h2>
-          <p className="grey">I played piano and violin, and now I’m learning guitar. I enjoy going to jazz bars.</p>
+          <p className="grey">Piano and violin, now guitar. Jazz bars.</p>
           <p className="hob-hint">Click a string, or drag across them to strum.</p>
         </div>
       </section>

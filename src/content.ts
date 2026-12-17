@@ -47,7 +47,7 @@ export const stickers: Sticker[] = [
   {
     id: "cmu",
     image: "/stickers/cmu.png",
-    aspect: 1.072,
+    aspect: 1,
     x: -0.95,
     z: 0.72,
     size: 0.72,

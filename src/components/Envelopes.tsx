@@ -33,8 +33,8 @@ export default function Envelopes({ roles }: { roles: Role[] }) {
                   aria-label={isOpen ? `Put the ${r.org} photos back` : `Open ${r.org} photos`}
                   onClick={() => setOpen((o) => ({ ...o, [r.org]: !o[r.org] }))}
                 >
-                  <svg viewBox="0 0 12 8" aria-hidden="true">
-                    <path d="M0 0h12L6 8z" fill="currentColor" />
+                  <svg viewBox="0 0 14 8" aria-hidden="true">
+                    <path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </button>
               )}

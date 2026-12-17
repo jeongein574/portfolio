@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 
 type Kind = "round" | "frost" | "flower" | "leaf" | "star" | "bicone" | "pearl";
 type Bead = { x: number; y: number; vx: number; vy: number; r: number; a: number; va: number; kind: Kind; c: string; c2: string };
-type Bag = { name: string; px: number; len: number; th: number; om: number; beads: Bead[]; awake: number };
+type Bag = { name: string; px: number; len: number; th: number; om: number; beads: Bead[]; awake: number; left: number };
 
 const BW = 150;
 const BH = 200;
@@ -173,6 +173,7 @@ export default function TeaBags() {
       om: 0,
       beads: makeBeads(set),
       awake: 1,
+      left: 2.2,
     }));
     let W = 0;
     let H = 0;
@@ -214,6 +215,7 @@ export default function TeaBags() {
         d.va += (Math.random() - 0.5) * 14;
       }
       b.awake = 1;
+      b.left = 3;
       wake();
     };
     const onMove = (e: PointerEvent) => {
@@ -286,13 +288,24 @@ export default function TeaBags() {
         }
         energy += Math.abs(d.vx) + Math.abs(d.vy);
       }
-      // nothing moves once the bag has settled
-      if (energy / L.length < 6) b.awake = Math.max(0, b.awake - dt * 2);
-      else b.awake = 1;
-      if (!b.awake) {
+      // each shake (and the first fall) gets a few seconds; in the last second
+      // everything is damped to a stop, and then the bag is frozen until clicked
+      b.left -= dt;
+      if (b.left < 1) {
+        b.om *= 0.92;
+        b.th *= 0.94;
+        for (const d of L) {
+          d.vx *= 0.9;
+          d.vy *= 0.9;
+          d.va *= 0.8;
+        }
+      }
+      if (b.left <= 0) {
+        b.awake = 0;
         b.th = b.om = 0;
         for (const d of L) d.vx = d.vy = d.va = 0;
       }
+      void energy;
     };
 
     const bagPath = () => {
@@ -402,10 +415,6 @@ export default function TeaBags() {
       ctx.strokeStyle = "#d8d3c6";
       ctx.lineWidth = 0.6;
       ctx.stroke();
-      ctx.fillStyle = "#9a9588";
-      ctx.font = "500 8.5px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(b.name, 0, ty + th - 14);
       ctx.restore();
     };
 
