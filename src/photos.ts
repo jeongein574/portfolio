@@ -10,6 +10,7 @@ export const photos: Photo[] = [
   { file: "dusk.jpg", href: "https://www.instagram.com/p/DeqZR11Db2a/", label: "Dusk", w: 923, h: 1200 },
   { file: "omurice.jpg", href: "https://www.instagram.com/p/DUdlGGqjSQe/", label: "Omurice", w: 874, h: 1200 },
   { file: "ej.jpg", href: "https://www.instagram.com/p/DJxuJ32NnN5/", label: "EJ", w: 678, h: 887 },
+  { file: "trumpet.jpg", href: "https://www.instagram.com/p/DKU5bAItjZ5/", label: "Trumpet", w: 1032, h: 1373 },
   { file: "warhol.jpg", href: "https://www.instagram.com/p/DcLeUcyB73N/", label: "Warhol", w: 909, h: 1200 },
   { file: "sculpture.jpg", href: "https://www.instagram.com/p/DMuJCmotNI5/", label: "Sculpture", w: 1200, h: 900 },
   { file: "lunch.jpg", href: "https://www.instagram.com/p/DLDIoGrsRZO/", label: "Lunch", w: 910, h: 1200 },

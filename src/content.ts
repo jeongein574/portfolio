@@ -356,10 +356,10 @@ export const about = {
   // Where I've lived, in order.
   places: [
     { place: "Seoul", country: "South Korea", iso: "410", lat: 37.57, lon: 126.98, from: 2005, to: 2017, note: "" },
-    { place: "Wassenaar", country: "Netherlands", iso: "528", lat: 52.14, lon: 4.4, from: 2017, to: 2021, note: "" },
-    { place: "Jeju", country: "South Korea", iso: "410", lat: 33.5, lon: 126.53, from: 2021, to: 2023, note: "" },
+    { place: "Wassenaar", country: "Netherlands", iso: "528", lat: 52.14, lon: 4.4, from: 2017, to: 2021, note: "British School in the Netherlands" },
+    { place: "Jeju", country: "South Korea", iso: "410", lat: 33.5, lon: 126.53, from: 2021, to: 2023, note: "North London Collegiate School Jeju" },
     { place: "Pittsburgh", country: "United States", iso: "840", lat: 40.44, lon: -79.99, from: 2023, to: 2027, note: "Carnegie Mellon" },
-    { place: "New York", country: "United States", iso: "840", lat: 40.71, lon: -74.0, from: 2027, to: null, note: "Surge AI" },
+    { place: "New York", country: "United States", iso: "840", lat: 40.71, lon: -74.0, from: 2027, to: null, note: "" },
   ] as { place: string; country: string; iso: string; lat: number; lon: number; from: number; to: number | null; note: string }[],
 
 };

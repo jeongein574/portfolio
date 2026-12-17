@@ -33,8 +33,6 @@ export default function AboutPage() {
               <dd><a href={site.linkedin} target="_blank" rel="noreferrer">{site.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></dd>
               <dt>GitHub</dt>
               <dd><a href={site.github} target="_blank" rel="noreferrer">{site.github.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></dd>
-              <dt>Instagram</dt>
-              <dd><a href={site.instagram} target="_blank" rel="noreferrer">{site.instagramHandle}</a></dd>
             </dl>
           </div>
           <div className="info-block">
@@ -45,16 +43,18 @@ export default function AboutPage() {
               <dd>{about.education.when}</dd>
             </dl>
           </div>
-          {about.tools.map((t) => (
-            <div key={t.group} className="info-block">
-              <h3>{t.group}</h3>
-              <ul>
-                {t.items.split(",").map((x) => (
-                  <li key={x}>{x.trim()}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="info-block info-pair">
+            {about.tools.map((t) => (
+              <div key={t.group}>
+                <h3>{t.group}</h3>
+                <ul>
+                  {t.items.split(",").map((x) => (
+                    <li key={x}>{x.trim()}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
           <div className="info-block">
             <h3>Off the clock</h3>
             <ul>

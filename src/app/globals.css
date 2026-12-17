@@ -156,7 +156,7 @@ a {
   background: #000;
 }
 .intro-cover.is-shrinking {
-  transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1);
+  transition: clip-path 0.62s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 /* ---------- 3D laptop stage ---------- */
@@ -1097,6 +1097,11 @@ a {
   letter-spacing: -0.02em;
   font-weight: 450;
 }
+.info-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pad);
+}
 .info-block dt {
   color: #fff;
 }
@@ -1137,14 +1142,12 @@ a {
   font-size: clamp(20px, 2.2vw, 30px);
   line-height: 1.15;
   font-weight: 450;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
 }
 .photos-line a {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.15em;
-  text-transform: none;
 }
 .photos-line a:hover {
   color: var(--pink);
@@ -1189,9 +1192,8 @@ a {
 .strip-track span {
   display: block;
   margin-top: 10px;
-  font-size: clamp(16px, 1.5vw, 22px);
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  font-size: 14px;
+  color: var(--grey-2);
 }
 @media (prefers-reduced-motion: reduce) {
   .strip {
