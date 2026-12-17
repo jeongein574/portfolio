@@ -45,7 +45,6 @@ export function Footer() {
     <footer id="contact" className="footer">
       <div className="footer-cols">
         <p className="footer-lead">
-          Say hello about a role, research, or anything security.{" "}
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
         <ul>

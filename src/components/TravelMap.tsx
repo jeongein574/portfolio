@@ -97,7 +97,6 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
         {current ? (
           <>
             <h2>{current.name}</h2>
-            {current.note && <p className="muted">{current.note}</p>}
             {current.photos.length > 0 ? (
               <ul className="travel-thumbs">
                 {current.photos.map((ph) => (
@@ -110,39 +109,32 @@ export default function TravelMap({ width, height, shapes, visited, pins, countr
                 ))}
               </ul>
             ) : (
-              <p className="travel-empty">Photos from {current.name} are coming soon.</p>
+              <p className="travel-empty">No photos yet.</p>
             )}
             {pinned && (
               <button className="travel-clear" onClick={() => setPinned(null)}>
-                Close
+                All countries
               </button>
             )}
           </>
         ) : (
-          <>
-            <h2>
-              {countries.length} countries so far
-            </h2>
-            <p className="muted">Hover over a pin to see photos from that country. Click a pin to keep it open.</p>
-            <ul className="travel-list">
-              {countries.map((c) => (
-                <li key={c.name}>
-                  <button
-                    onClick={() => {
-                      setRegion(regionOf(c.name));
-                      setPinned(c.name);
-                    }}
-                  >
-                    {c.name}
-                    <span>{c.photos.length} photos</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </>
+          <ul className="travel-chips">
+            {countries.map((c) => (
+              <li key={c.name}>
+                <button
+                  onClick={() => {
+                    setRegion(regionOf(c.name));
+                    setPinned(c.name);
+                  }}
+                >
+                  {c.name}
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
         <a href={site.instagram} target="_blank" rel="noreferrer" className="travel-gallery-link">
-          More photos on Instagram
+          Instagram
         </a>
       </aside>
     </div>

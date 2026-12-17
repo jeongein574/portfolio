@@ -51,6 +51,16 @@ Old addresses (`/experience`, `/research`, `/cmu`, `/travel`) redirect to the ma
 
 **After pulling new changes, run `npm install` before `npm run dev`** whenever `package.json` changed, or you'll see "Module not found".
 
+## Hobbies page
+
+- **Travel:** the map, with the country list beside it.
+- **Music:** piano and violin cards, plus a Jazz card. To embed a playlist, set `jazzEmbed` in `src/content.ts` to a Spotify or YouTube embed link.
+- **Photos:** save pictures from Instagram into `public/photos/` and list them in `src/photos.ts`. They float around the section and link to Instagram. Until you add some, a big link to @catraisonne shows instead.
+
+## About page
+
+The "Where I've lived" timeline comes from `about.places` in `src/content.ts`. Add years in `when` if you like.
+
 ## Fonts
 
 Inter Tight, self-hosted in `src/fonts` (SIL Open Font License).

@@ -1,4 +1,4 @@
-import { intro, thread, groups, projects, about } from "@/content";
+import { intro, thread, groups, projects } from "@/content";
 import Hero from "@/components/Hero";
 import WorkGrid from "@/components/WorkGrid";
 import { HeroVideo } from "@/components/Motion";
@@ -41,7 +41,7 @@ export default function Home() {
         <section id="experience" className="pad pro" aria-labelledby="pro-h">
           <div className="sec-head">
             <h2 id="pro-h" className="statement-h">Professional<br />experience</h2>
-            <p className="grey">Consulting, research and operations roles at companies.</p>
+            <p className="grey">Security consulting, quantitative research and AI operations.</p>
           </div>
           <ol className="pro-list">
             {industry.roles.map((r) => (
@@ -51,7 +51,7 @@ export default function Home() {
                     <span className={`pro-when ${r.upcoming ? "upcoming" : ""}`}>{r.when}</span>
                     <span className="pro-org">{r.org}</span>
                     <span className="pro-role">{r.title}<span className="grey">{r.points[0]}</span></span>
-                    <span className="pro-place grey">{r.place}<span className="toggle" aria-hidden="true" /></span>
+                    <span className="pro-place grey">{r.place}{r.points.length > 1 && <span className="toggle" aria-hidden="true" />}</span>
                   </summary>
                   {r.points.length > 1 && (
                     <ul className="pro-more">
@@ -70,13 +70,13 @@ export default function Home() {
           <div className="pad">
             <div className="sec-head">
               <h2 id="labs-h" className="statement-h">Research<br />labs</h2>
-              <p className="grey">Three labs, from attacking language models to steering them.</p>
+              <p className="grey">From attacking language models to steering them.</p>
             </div>
             <ol className="lab-cards">
               {research.roles.map((r, i) => (
                 <li key={r.org} className={`lab-card c${i}`}>
                   <span className="lab-when">{r.when}</span>
-                  <h3>{r.org}</h3>
+                  <h3>{r.org}{r.school && <span className="lab-school">{r.school}</span>}</h3>
                   <p className="lab-role">{r.title}</p>
                   <ul className="lab-points">
                     {r.points.map((pt) => (
@@ -93,7 +93,7 @@ export default function Home() {
         <section id="campus" className="pad campus-sec" aria-labelledby="campus-h">
           <div className="sec-head">
             <h2 id="campus-h" className="statement-h">At CMU</h2>
-            <p className="grey">{about.education.degree}, {about.education.when}. Outside class, this is where I learned to lead teams and ship things with other people.</p>
+            <p className="grey">Business Administration and Computer Science, class of 2027.</p>
           </div>
           <ol className="campus-cards">
             {campus.roles.map((r, i) => (
@@ -109,18 +109,6 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <div className="campus-extra">
-            <div>
-              <h3>Courses</h3>
-              <p className="grey">{about.education.courses}</p>
-            </div>
-            <div>
-              <h3>Honors</h3>
-              {about.honors.map((h) => (
-                <p key={h.name} className="grey">{h.name}: {h.note}</p>
-              ))}
-            </div>
-          </div>
         </section>
       </div>
     </main>
