@@ -56,8 +56,8 @@ body {
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--butter);
+  color: #000;
 }
 
 a {
@@ -135,7 +135,13 @@ a {
 }
 .nav ul a:hover,
 .nav ul a.is-active {
-  background: #fff;
+  /* the nav uses mix-blend-mode: difference; these values come out as butter yellow with black text */
+  background: #060943;
+  color: #fff;
+}
+.nav.over-dark ul a:hover,
+.nav.over-dark ul a.is-active {
+  background: var(--butter);
   color: #000;
 }
 .nav-contact:hover {

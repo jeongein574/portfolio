@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/content";
 
 export function Logo({ className = "", word = false }: { className?: string; word?: boolean }) {
@@ -16,8 +17,35 @@ const links = [
 
 export function Nav() {
   const path = usePathname();
+  // The nav blends with what's under it, so the butter highlight needs to know if that's dark or light.
+  const ref = useRef<HTMLElement>(null);
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const el = ref.current;
+      if (!el) return;
+      const y = el.getBoundingClientRect().height / 2;
+      for (const n of document.elementsFromPoint(window.innerWidth / 2, y)) {
+        if (el.contains(n)) continue;
+        const c = getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
+        if (!c || (c.length > 3 && +c[3] < 0.5)) continue;
+        setDark(0.299 * +c[0] + 0.587 * +c[1] + 0.114 * +c[2] < 128);
+        return;
+      }
+      setDark(false);
+    };
+    check();
+    const t = setTimeout(check, 400);
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [path]);
   return (
-    <header className="nav">
+    <header className={`nav ${dark ? "over-dark" : ""}`} ref={ref}>
       <Link href="/" className="nav-logo" aria-label="Ein Jeong, home">
         <Logo />
       </Link>
